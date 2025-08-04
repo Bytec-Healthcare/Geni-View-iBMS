@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <?define Geni-View Engineer_TargetDir=$(var.Geni-View Engineer.TargetDir)?>
+
+  <!--Conditionally set product name and other relevant params-->
+  <?define ProductConfiguration=$(var.Geni-View Engineer.Configuration)?>
+  <?if $(var.ProductConfiguration) = Release-ENGINEER ?>
+    <?define ProductName="Geni-View Engineer"?>
+  <?elseif $(var.ProductConfiguration) = Release-USER?>
+    <?define ProductName="Geni-View User"?>
+  <?else?>
+    <?error Unsupported build configuration, must be either Release-ENGINEER or Release-USER. ?>
+  <?endif?>
+
+  <Product Id="*" Name="$(var.ProductName)" Language="1033" Version="1.0.0.0" Manufacturer="Bytec" UpgradeCode="8e9870dd-cd65-41a4-a358-f6984bc1f066">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+
+    <Icon Id="ProgramIcon" SourceFile="gv_icon.ico" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="ProductFeature" Title="$(var.ProductName)" Level="1">
+      <!--Geni-View Agent. Located in separate setup library-->
+      <ComponentGroupRef Id="GVAgentComponents" />
+      <ComponentGroupRef Id="GVEngineerComponents" />
+      <ComponentRef Id="ProgramShortcut" />
+    </Feature>
+  </Product>
+
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="ROOTINSTALLFOLDER">
+          <Directory Id="BYTECINSTALLFOLDER" Name="Bytec">
+            <Directory Id="GVAPPINSTALLFOLDER" Name="$(var.ProductName)" />
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder" />
+    </Directory>
+  </Fragment>
+
+  <Fragment>
+    <Component Id="ProgramShortcut" Directory="ProgramMenuFolder">
+      <Shortcut Id="StartMenuShortcut" Name="$(var.ProductName)" Target="[GVAPPINSTALLFOLDER]GeniView.Application.exe" Icon="ProgramIcon" />
+      <RegistryValue Root="HKCU" Key="Software\Microsoft\$(var.ProductName)" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="GVEngineerComponents" Directory="GVAPPINSTALLFOLDER">
+      <!-- TODO: Insert files, registry keys, and other resources here. -->
+      <Component Id="GeniView.Application.exe" Guid="61f9d880-9dfd-499e-b422-74468f72205e">
+        <File Id="GeniView.Application.exe" Name="GeniView.Application.exe" Source="$(var.Geni-View Engineer_TargetDir)GeniView.Application.exe" />
+      </Component>
+      <Component Id="GeniView.Application.exe.config" Guid="3817bf5c-3885-49eb-8386-e63fd27e8ffb">
+        <File Id="GeniView.Application.exe.config" Name="GeniView.Application.exe.config" Source="$(var.Geni-View Engineer_TargetDir)GeniView.Application.exe.config" />
+      </Component>
+      <Component Id="Microsoft.Expression.Interactions.dll" Guid="51040533-f480-45e6-a4ea-8b6317585199">
+        <File Id="Microsoft.Expression.Interactions.dll" Name="Microsoft.Expression.Interactions.dll" Source="$(var.Geni-View Engineer_TargetDir)Microsoft.Expression.Interactions.dll" />
+      </Component>
+      
+      <Component Id="EntityFramework.dll" Guid="6c734836-7a38-4131-a3ca-3bad6024ae0b">
+        <File Id="EntityFramework.dll" Name="EntityFramework.dll" Source="$(var.Geni-View Engineer_TargetDir)EntityFramework.dll" />
+      </Component>
+      <Component Id="EntityFramework.SqlServer.dll" Guid="2ed826cb-8161-4cce-94c5-638296b8f278">
+        <File Id="EntityFramework.SqlServer.dll" Name="EntityFramework.SqlServer.dll" Source="$(var.Geni-View Engineer_TargetDir)EntityFramework.SqlServer.dll" />
+      </Component>
+      <Component Id="FontAwesome.WPF.dll" Guid="528e32da-f4c2-42f2-b980-6661bbb73df7">
+        <File Id="FontAwesome.WPF.dll" Name="FontAwesome.WPF.dll" Source="$(var.Geni-View Engineer_TargetDir)FontAwesome.WPF.dll" />
+      </Component>
+      <Component Id="Hardcodet.Wpf.TaskbarNotification.dll" Guid="28e5a4c3-a68c-4b62-9b87-9fd999e5c4f6">
+        <File Id="Hardcodet.Wpf.TaskbarNotification.dll" Name="Hardcodet.Wpf.TaskbarNotification.dll" Source="$(var.Geni-View Engineer_TargetDir)Hardcodet.Wpf.TaskbarNotification.dll" />
+      </Component>
+      <Component Id="GalaSoft.MvvmLight.dll" Guid="9f9209f2-9b77-4a78-8d2c-1c61f3f273d7">
+        <File Id="GalaSoft.MvvmLight.dll" Name="GalaSoft.MvvmLight.dll" Source="$(var.Geni-View Engineer_TargetDir)GalaSoft.MvvmLight.dll" />
+      </Component>
+      <Component Id="GalaSoft.MvvmLight.Extras.dll" Guid="48212373-3790-441c-a00d-db5ba43afb17">
+        <File Id="GalaSoft.MvvmLight.Extras.dll" Name="GalaSoft.MvvmLight.Extras.dll" Source="$(var.Geni-View Engineer_TargetDir)GalaSoft.MvvmLight.Extras.dll" />
+      </Component>
+      <Component Id="GalaSoft.MvvmLight.Platform.dll" Guid="ba92548f-d376-42a8-8887-701522026120">
+        <File Id="GalaSoft.MvvmLight.Platform.dll" Name="GalaSoft.MvvmLight.Platform.dll" Source="$(var.Geni-View Engineer_TargetDir)GalaSoft.MvvmLight.Platform.dll" />
+      </Component>
+      <Component Id="System.Windows.Interactivity.dll" Guid="aa627d16-b075-47b1-8188-03e3abef5281">
+        <File Id="System.Windows.Interactivity.dll" Name="System.Windows.Interactivity.dll" Source="$(var.Geni-View Engineer_TargetDir)System.Windows.Interactivity.dll" />
+      </Component>
+      <Component Id="NLog.dll" Guid="4f5e04bf-ec0a-4eda-8210-2fa3e3da9e37">
+        <File Id="NLog.dll" Name="NLog.dll" Source="$(var.Geni-View Engineer_TargetDir)NLog.dll" />
+      </Component>
+      <Component Id="OxyPlot.dll" Guid="cbaa1e80-32bd-46cf-b51c-4a3ce5e4be33">
+        <File Id="OxyPlot.dll" Name="OxyPlot.dll" Source="$(var.Geni-View Engineer_TargetDir)OxyPlot.dll" />
+      </Component>
+      <Component Id="OxyPlot.Wpf.dll" Guid="feabc800-ad9c-4a04-a65f-0a01bda71a47">
+        <File Id="OxyPlot.Wpf.dll" Name="OxyPlot.Wpf.dll" Source="$(var.Geni-View Engineer_TargetDir)OxyPlot.Wpf.dll" />
+      </Component>
+      <Component Id="OxyPlot.Xps.dll" Guid="8fe1d895-7d19-4581-bc46-09aaf761872e">
+        <File Id="OxyPlot.Xps.dll" Name="OxyPlot.Xps.dll" Source="$(var.Geni-View Engineer_TargetDir)OxyPlot.Xps.dll" />
+      </Component>
+      <Component Id="SimpleInjector.dll" Guid="2f980a93-c689-4bb1-a7b0-17dfda22f4f4">
+        <File Id="SimpleInjector.dll" Name="SimpleInjector.dll" Source="$(var.Geni-View Engineer_TargetDir)SimpleInjector.dll" />
+      </Component>
+      <Component Id="GeniView.Data.dll" Guid="47cf46a3-5c90-40cf-96a3-e48536f15c77">
+        <File Id="GeniView.Data.dll" Name="GeniView.Data.dll" Source="$(var.Geni-View Engineer_TargetDir)GeniView.Data.dll" />
+      </Component>
+      <Component Id="NLog.config" Guid="6e0bf0c9-b550-4df3-9292-601e2edeea4d">
+        <File Id="NLog.config" Name="NLog.config" Source="$(var.Geni-View Engineer_TargetDir)NLog.config" />
+      </Component>
+      <Component Id="Xceed.Wpf.Toolkit.dll" Guid="f5a17504-b4d8-46a6-8d5c-6b92653b1834">
+        <File Id="Xceed.Wpf.Toolkit.dll" Name="Xceed.Wpf.Toolkit.dll" Source="$(var.Geni-View Engineer_TargetDir)Xceed.Wpf.Toolkit.dll" />
+      </Component>
+      <Component Id="GeniView.WidgetHost.dll" Guid="b6984064-9323-4c1a-98e8-dfd451a850a9">
+        <File Id="GeniView.WidgetHost.dll" Name="GeniView.WidgetHost.dll" Source="$(var.Geni-View Engineer_TargetDir)GeniView.WidgetHost.dll" />
+      </Component>
+      <Component Id="CommonServiceLocator.dll" Guid="3859bc20-1c23-4413-8c5a-0af3cdac6deb">
+        <File Id="CommonServiceLocator.dll" Name="CommonServiceLocator.dll" Source="$(var.Geni-View Engineer_TargetDir)CommonServiceLocator.dll" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

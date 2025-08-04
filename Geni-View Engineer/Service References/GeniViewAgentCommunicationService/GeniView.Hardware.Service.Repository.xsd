@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service.Repository" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service.Repository" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="DeviceDataFilters">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="FilterByDate" type="xs:boolean" />
+      <xs:element minOccurs="0" name="FromDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ToDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeviceDataFilters" nillable="true" type="tns:DeviceDataFilters" />
+  <xs:complexType name="DeviceDataRepositoryStats">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AgentDeviceDataLoggingEnabled" type="xs:boolean" />
+      <xs:element minOccurs="0" name="AgentDeviceDataLoggingIntervalSeconds" type="xs:unsignedInt" />
+      <xs:element minOccurs="0" name="InternalDeviceLogRetrievalEnabled" type="xs:boolean" />
+      <xs:element minOccurs="0" name="InternalDeviceLogRetrievalIntervalMinutes" type="xs:unsignedInt" />
+      <xs:element minOccurs="0" name="LogFileSizeKiloBytes" type="xs:double" />
+      <xs:element minOccurs="0" name="LoggedBatteryCount" type="xs:int" />
+      <xs:element minOccurs="0" name="LoggedDeviceCount" type="xs:int" />
+      <xs:element minOccurs="0" name="NewestAgentBatteryLogDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="NewestAgentDeviceLogDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="NewestInternalBatteryLogDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="NewestInternalDeviceLogDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OldestAgentBatteryLogDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OldestAgentDeviceLogDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OldestInternalBatteryLogDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OldestInternalDeviceLogDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TotalAgentBatteryLogsCount" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalAgentBatteryLogsInCloudCount" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalAgentDeviceLogsCount" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalAgentDeviceLogsInCloudCount" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalInternalBatteryLogsCount" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalInternalBatteryLogsInCloudCount" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalInternalBatteryLogsOnBatteryCount" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="TotalInternalDeviceLogsCount" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalInternalDeviceLogsInCloudCount" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalInternalDeviceLogsOnDeviceCount" nillable="true" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeviceDataRepositoryStats" nillable="true" type="tns:DeviceDataRepositoryStats" />
+  <xs:complexType name="DeviceChartDataModel">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChartSeries" nillable="true" type="tns:ArrayOfChartSeries" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeviceChartDataModel" nillable="true" type="tns:DeviceChartDataModel" />
+  <xs:complexType name="ArrayOfChartSeries">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ChartSeries" nillable="true" type="tns:ChartSeries" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfChartSeries" nillable="true" type="tns:ArrayOfChartSeries" />
+  <xs:complexType name="ChartSeries">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" nillable="true" type="tns:ArrayOfChartSeries.ChartDataPoint" />
+      <xs:element minOccurs="0" name="Title" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ChartSeries" nillable="true" type="tns:ChartSeries" />
+  <xs:complexType name="ArrayOfChartSeries.ChartDataPoint">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ChartSeries.ChartDataPoint" nillable="true" type="tns:ChartSeries.ChartDataPoint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfChartSeries.ChartDataPoint" nillable="true" type="tns:ArrayOfChartSeries.ChartDataPoint" />
+  <xs:complexType name="ChartSeries.ChartDataPoint">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="X" nillable="true" type="xs:anyType" />
+      <xs:element minOccurs="0" name="Y" nillable="true" type="xs:anyType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ChartSeries.ChartDataPoint" nillable="true" type="tns:ChartSeries.ChartDataPoint" />
+</xs:schema>

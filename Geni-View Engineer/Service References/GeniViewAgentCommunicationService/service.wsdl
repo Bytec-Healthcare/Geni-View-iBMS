@@ -1,0 +1,826 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="AgentCommunicationService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="NetTcpBinding_IAgentCommunicationService_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <msb:BinaryEncoding xmlns:msb="http://schemas.microsoft.com/ws/06/2004/mspolicy/netbinary1">
+        </msb:BinaryEncoding>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <msf:WindowsTransportSecurity xmlns:msf="http://schemas.microsoft.com/ws/2006/05/framing/policy">
+                  <msf:ProtectionLevel>EncryptAndSign</msf:ProtectionLevel>
+                </msf:WindowsTransportSecurity>
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256>
+                </sp:Basic256>
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict>
+                </sp:Strict>
+              </wsp:Policy>
+            </sp:Layout>
+          </wsp:Policy>
+        </sp:TransportBinding>
+        <wsaw:UsingAddressing>
+        </wsaw:UsingAddressing>
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import namespace="http://tempuri.org/" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Web" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Event" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service.Repository" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IAgentCommunicationService_GetPhysicallyConnectedDevices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPhysicallyConnectedDevices" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetPhysicallyConnectedDevices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPhysicallyConnectedDevicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetDevices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDevices" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetDevices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDevicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetAgentDeviceData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAgentDeviceData" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetAgentDeviceData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAgentDeviceDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetActiveDeviceEvents_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveDeviceEvents" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetActiveDeviceEvents_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveDeviceEventsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_ExecuteDeviceCommand_InputMessage">
+    <wsdl:part name="parameters" element="tns:ExecuteDeviceCommand" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_ExecuteDeviceCommand_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ExecuteDeviceCommandResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetBatteryServiceSettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetBatteryServiceSettings" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetBatteryServiceSettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetBatteryServiceSettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceToFirmwareUpdateMode_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceToFirmwareUpdateMode" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceToFirmwareUpdateMode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceToFirmwareUpdateModeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceChargingMode_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceChargingMode" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceChargingMode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceChargingModeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceDischargingMode_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceDischargingMode" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceDischargingMode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceDischargingModeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDevicePowerOutputSettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDevicePowerOutputSettings" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDevicePowerOutputSettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDevicePowerOutputSettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetBatteryStateOfChargeSettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetBatteryStateOfChargeSettings" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetBatteryStateOfChargeSettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetBatteryStateOfChargeSettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceDateTime_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceDateTime" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceDateTime_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceDateTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceStandbySettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceStandbySettings" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceStandbySettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceStandbySettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceUserInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceUserInfo" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceUserInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceUserInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceSystemInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceSystemInfo" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceSystemInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceSystemInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceAlertSettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceAlertSettings" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceAlertSettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceAlertSettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceBargraphDimming_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceBargraphDimming" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceBargraphDimming_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceBargraphDimmingResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceBayCount_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceBayCount" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceBayCount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceBayCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceLoggingInterval_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceLoggingInterval" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SetDeviceLoggingInterval_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeviceLoggingIntervalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SaveDeviceFactoryDefaults_InputMessage">
+    <wsdl:part name="parameters" element="tns:SaveDeviceFactoryDefaults" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SaveDeviceFactoryDefaults_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SaveDeviceFactoryDefaultsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_ResetDeviceToFactoryDefaults_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResetDeviceToFactoryDefaults" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_ResetDeviceToFactoryDefaults_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResetDeviceToFactoryDefaultsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_ResetDevice_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResetDevice" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_ResetDevice_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResetDeviceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_EraseBatteryLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:EraseBatteryLogs" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_EraseBatteryLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EraseBatteryLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_EraseDeviceLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:EraseDeviceLogs" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_EraseDeviceLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EraseDeviceLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetLoggedDevices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoggedDevices" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetLoggedDevices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoggedDevicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetDeviceEvents_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeviceEvents" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetDeviceEvents_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeviceEventsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetInternalDeviceLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetInternalDeviceLogs" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetInternalDeviceLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetInternalDeviceLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetLoggedBatteries_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoggedBatteries" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetLoggedBatteries_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoggedBatteriesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetInternalBatteryLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetInternalBatteryLogs" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetInternalBatteryLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetInternalBatteryLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetDeviceDataRepositoryStats_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeviceDataRepositoryStats" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetDeviceDataRepositoryStats_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeviceDataRepositoryStatsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_DeleteDeviceDataRepository_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDeviceDataRepository" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_DeleteDeviceDataRepository_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDeviceDataRepositoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetDeviceChartsData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeviceChartsData" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetDeviceChartsData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeviceChartsDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetAgentSettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAgentSettings" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetAgentSettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAgentSettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SaveAgentSettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:SaveAgentSettings" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_SaveAgentSettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SaveAgentSettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_ResetAgentSettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResetAgentSettings" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_ResetAgentSettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResetAgentSettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_StartAgentServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:StartAgentServices" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_StartAgentServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:StartAgentServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_StopAgentServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:StopAgentServices" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_StopAgentServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:StopAgentServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetAgentServiceStatuses_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAgentServiceStatuses" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_GetAgentServiceStatuses_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAgentServiceStatusesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_DeviceChangedCallback_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:DeviceChangedCallback" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_AgentDeviceDataAvailableCallback_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:AgentDeviceDataAvailableCallback" />
+  </wsdl:message>
+  <wsdl:message name="IAgentCommunicationService_ActiveDeviceEventsChangedCallback_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:ActiveDeviceEventsChangedCallback" />
+  </wsdl:message>
+  <wsdl:portType msc:usingSession="true" name="IAgentCommunicationService">
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetPhysicallyConnectedDevices">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetPhysicallyConnectedDevices" message="tns:IAgentCommunicationService_GetPhysicallyConnectedDevices_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetPhysicallyConnectedDevicesResponse" message="tns:IAgentCommunicationService_GetPhysicallyConnectedDevices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetDevices">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetDevices" message="tns:IAgentCommunicationService_GetDevices_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetDevicesResponse" message="tns:IAgentCommunicationService_GetDevices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetAgentDeviceData">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetAgentDeviceData" message="tns:IAgentCommunicationService_GetAgentDeviceData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetAgentDeviceDataResponse" message="tns:IAgentCommunicationService_GetAgentDeviceData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetActiveDeviceEvents">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetActiveDeviceEvents" message="tns:IAgentCommunicationService_GetActiveDeviceEvents_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetActiveDeviceEventsResponse" message="tns:IAgentCommunicationService_GetActiveDeviceEvents_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="ExecuteDeviceCommand">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/ExecuteDeviceCommand" message="tns:IAgentCommunicationService_ExecuteDeviceCommand_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/ExecuteDeviceCommandResponse" message="tns:IAgentCommunicationService_ExecuteDeviceCommand_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetBatteryServiceSettings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetBatteryServiceSettings" message="tns:IAgentCommunicationService_SetBatteryServiceSettings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetBatteryServiceSettingsResponse" message="tns:IAgentCommunicationService_SetBatteryServiceSettings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDeviceToFirmwareUpdateMode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceToFirmwareUpdateMode" message="tns:IAgentCommunicationService_SetDeviceToFirmwareUpdateMode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceToFirmwareUpdateModeResponse" message="tns:IAgentCommunicationService_SetDeviceToFirmwareUpdateMode_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDeviceChargingMode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceChargingMode" message="tns:IAgentCommunicationService_SetDeviceChargingMode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceChargingModeResponse" message="tns:IAgentCommunicationService_SetDeviceChargingMode_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDeviceDischargingMode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceDischargingMode" message="tns:IAgentCommunicationService_SetDeviceDischargingMode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceDischargingModeResponse" message="tns:IAgentCommunicationService_SetDeviceDischargingMode_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDevicePowerOutputSettings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDevicePowerOutputSettings" message="tns:IAgentCommunicationService_SetDevicePowerOutputSettings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDevicePowerOutputSettingsResponse" message="tns:IAgentCommunicationService_SetDevicePowerOutputSettings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetBatteryStateOfChargeSettings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetBatteryStateOfChargeSettings" message="tns:IAgentCommunicationService_SetBatteryStateOfChargeSettings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetBatteryStateOfChargeSettingsResponse" message="tns:IAgentCommunicationService_SetBatteryStateOfChargeSettings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDeviceDateTime">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceDateTime" message="tns:IAgentCommunicationService_SetDeviceDateTime_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceDateTimeResponse" message="tns:IAgentCommunicationService_SetDeviceDateTime_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDeviceStandbySettings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceStandbySettings" message="tns:IAgentCommunicationService_SetDeviceStandbySettings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceStandbySettingsResponse" message="tns:IAgentCommunicationService_SetDeviceStandbySettings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDeviceUserInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceUserInfo" message="tns:IAgentCommunicationService_SetDeviceUserInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceUserInfoResponse" message="tns:IAgentCommunicationService_SetDeviceUserInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDeviceSystemInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceSystemInfo" message="tns:IAgentCommunicationService_SetDeviceSystemInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceSystemInfoResponse" message="tns:IAgentCommunicationService_SetDeviceSystemInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDeviceAlertSettings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceAlertSettings" message="tns:IAgentCommunicationService_SetDeviceAlertSettings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceAlertSettingsResponse" message="tns:IAgentCommunicationService_SetDeviceAlertSettings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDeviceBargraphDimming">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceBargraphDimming" message="tns:IAgentCommunicationService_SetDeviceBargraphDimming_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceBargraphDimmingResponse" message="tns:IAgentCommunicationService_SetDeviceBargraphDimming_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDeviceBayCount">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceBayCount" message="tns:IAgentCommunicationService_SetDeviceBayCount_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceBayCountResponse" message="tns:IAgentCommunicationService_SetDeviceBayCount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SetDeviceLoggingInterval">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceLoggingInterval" message="tns:IAgentCommunicationService_SetDeviceLoggingInterval_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SetDeviceLoggingIntervalResponse" message="tns:IAgentCommunicationService_SetDeviceLoggingInterval_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SaveDeviceFactoryDefaults">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SaveDeviceFactoryDefaults" message="tns:IAgentCommunicationService_SaveDeviceFactoryDefaults_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SaveDeviceFactoryDefaultsResponse" message="tns:IAgentCommunicationService_SaveDeviceFactoryDefaults_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="ResetDeviceToFactoryDefaults">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/ResetDeviceToFactoryDefaults" message="tns:IAgentCommunicationService_ResetDeviceToFactoryDefaults_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/ResetDeviceToFactoryDefaultsResponse" message="tns:IAgentCommunicationService_ResetDeviceToFactoryDefaults_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="ResetDevice">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/ResetDevice" message="tns:IAgentCommunicationService_ResetDevice_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/ResetDeviceResponse" message="tns:IAgentCommunicationService_ResetDevice_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="EraseBatteryLogs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/EraseBatteryLogs" message="tns:IAgentCommunicationService_EraseBatteryLogs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/EraseBatteryLogsResponse" message="tns:IAgentCommunicationService_EraseBatteryLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="EraseDeviceLogs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/EraseDeviceLogs" message="tns:IAgentCommunicationService_EraseDeviceLogs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/EraseDeviceLogsResponse" message="tns:IAgentCommunicationService_EraseDeviceLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetLoggedDevices">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetLoggedDevices" message="tns:IAgentCommunicationService_GetLoggedDevices_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetLoggedDevicesResponse" message="tns:IAgentCommunicationService_GetLoggedDevices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetDeviceEvents">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetDeviceEvents" message="tns:IAgentCommunicationService_GetDeviceEvents_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetDeviceEventsResponse" message="tns:IAgentCommunicationService_GetDeviceEvents_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetInternalDeviceLogs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetInternalDeviceLogs" message="tns:IAgentCommunicationService_GetInternalDeviceLogs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetInternalDeviceLogsResponse" message="tns:IAgentCommunicationService_GetInternalDeviceLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetLoggedBatteries">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetLoggedBatteries" message="tns:IAgentCommunicationService_GetLoggedBatteries_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetLoggedBatteriesResponse" message="tns:IAgentCommunicationService_GetLoggedBatteries_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetInternalBatteryLogs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetInternalBatteryLogs" message="tns:IAgentCommunicationService_GetInternalBatteryLogs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetInternalBatteryLogsResponse" message="tns:IAgentCommunicationService_GetInternalBatteryLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetDeviceDataRepositoryStats">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetDeviceDataRepositoryStats" message="tns:IAgentCommunicationService_GetDeviceDataRepositoryStats_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetDeviceDataRepositoryStatsResponse" message="tns:IAgentCommunicationService_GetDeviceDataRepositoryStats_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="DeleteDeviceDataRepository">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/DeleteDeviceDataRepository" message="tns:IAgentCommunicationService_DeleteDeviceDataRepository_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/DeleteDeviceDataRepositoryResponse" message="tns:IAgentCommunicationService_DeleteDeviceDataRepository_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetDeviceChartsData">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetDeviceChartsData" message="tns:IAgentCommunicationService_GetDeviceChartsData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetDeviceChartsDataResponse" message="tns:IAgentCommunicationService_GetDeviceChartsData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetAgentSettings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetAgentSettings" message="tns:IAgentCommunicationService_GetAgentSettings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetAgentSettingsResponse" message="tns:IAgentCommunicationService_GetAgentSettings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="SaveAgentSettings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/SaveAgentSettings" message="tns:IAgentCommunicationService_SaveAgentSettings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/SaveAgentSettingsResponse" message="tns:IAgentCommunicationService_SaveAgentSettings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="ResetAgentSettings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/ResetAgentSettings" message="tns:IAgentCommunicationService_ResetAgentSettings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/ResetAgentSettingsResponse" message="tns:IAgentCommunicationService_ResetAgentSettings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="StartAgentServices">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/StartAgentServices" message="tns:IAgentCommunicationService_StartAgentServices_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/StartAgentServicesResponse" message="tns:IAgentCommunicationService_StartAgentServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="StopAgentServices">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/StopAgentServices" message="tns:IAgentCommunicationService_StopAgentServices_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/StopAgentServicesResponse" message="tns:IAgentCommunicationService_StopAgentServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="GetAgentServiceStatuses">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetAgentServiceStatuses" message="tns:IAgentCommunicationService_GetAgentServiceStatuses_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/GetAgentServiceStatusesResponse" message="tns:IAgentCommunicationService_GetAgentServiceStatuses_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="DeviceChangedCallback">
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/DeviceChangedCallback" message="tns:IAgentCommunicationService_DeviceChangedCallback_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="AgentDeviceDataAvailableCallback">
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/AgentDeviceDataAvailableCallback" message="tns:IAgentCommunicationService_AgentDeviceDataAvailableCallback_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="ActiveDeviceEventsChangedCallback">
+      <wsdl:output wsaw:Action="http://tempuri.org/IAgentCommunicationService/ActiveDeviceEventsChangedCallback" message="tns:IAgentCommunicationService_ActiveDeviceEventsChangedCallback_OutputCallbackMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="NetTcpBinding_IAgentCommunicationService" type="tns:IAgentCommunicationService">
+    <wsp:PolicyReference URI="#NetTcpBinding_IAgentCommunicationService_policy">
+    </wsp:PolicyReference>
+    <soap12:binding transport="http://schemas.microsoft.com/soap/tcp" />
+    <wsdl:operation name="GetPhysicallyConnectedDevices">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetPhysicallyConnectedDevices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDevices">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetDevices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAgentDeviceData">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetAgentDeviceData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveDeviceEvents">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetActiveDeviceEvents" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExecuteDeviceCommand">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/ExecuteDeviceCommand" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetBatteryServiceSettings">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetBatteryServiceSettings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeviceToFirmwareUpdateMode">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDeviceToFirmwareUpdateMode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeviceChargingMode">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDeviceChargingMode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeviceDischargingMode">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDeviceDischargingMode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDevicePowerOutputSettings">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDevicePowerOutputSettings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetBatteryStateOfChargeSettings">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetBatteryStateOfChargeSettings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeviceDateTime">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDeviceDateTime" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeviceStandbySettings">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDeviceStandbySettings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeviceUserInfo">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDeviceUserInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeviceSystemInfo">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDeviceSystemInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeviceAlertSettings">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDeviceAlertSettings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeviceBargraphDimming">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDeviceBargraphDimming" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeviceBayCount">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDeviceBayCount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeviceLoggingInterval">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SetDeviceLoggingInterval" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveDeviceFactoryDefaults">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SaveDeviceFactoryDefaults" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetDeviceToFactoryDefaults">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/ResetDeviceToFactoryDefaults" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetDevice">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/ResetDevice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EraseBatteryLogs">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/EraseBatteryLogs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EraseDeviceLogs">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/EraseDeviceLogs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoggedDevices">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetLoggedDevices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeviceEvents">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetDeviceEvents" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInternalDeviceLogs">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetInternalDeviceLogs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoggedBatteries">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetLoggedBatteries" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInternalBatteryLogs">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetInternalBatteryLogs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeviceDataRepositoryStats">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetDeviceDataRepositoryStats" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDeviceDataRepository">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/DeleteDeviceDataRepository" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeviceChartsData">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetDeviceChartsData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAgentSettings">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetAgentSettings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveAgentSettings">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/SaveAgentSettings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetAgentSettings">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/ResetAgentSettings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartAgentServices">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/StartAgentServices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StopAgentServices">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/StopAgentServices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAgentServiceStatuses">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/GetAgentServiceStatuses" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeviceChangedCallback">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/DeviceChangedCallback" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AgentDeviceDataAvailableCallback">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/AgentDeviceDataAvailableCallback" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActiveDeviceEventsChangedCallback">
+      <soap12:operation soapAction="http://tempuri.org/IAgentCommunicationService/ActiveDeviceEventsChangedCallback" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AgentCommunicationService">
+    <wsdl:port name="NetTcpBinding_IAgentCommunicationService" binding="tns:NetTcpBinding_IAgentCommunicationService">
+      <soap12:address location="net.tcp://localhost:8080/GeniView/Agent" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>net.tcp://localhost:8080/GeniView/Agent</wsa10:Address>
+        <Identity xmlns="http://schemas.xmlsoap.org/ws/2006/02/addressingidentity">
+          <Upn>KOTTA-PC\Kotta</Upn>
+        </Identity>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

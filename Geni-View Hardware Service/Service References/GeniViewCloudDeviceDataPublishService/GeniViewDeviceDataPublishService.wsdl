@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="GeniViewDeviceDataPublishService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="CustomBinding_IDeviceDataPublishService_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <msb:BinaryEncoding xmlns:msb="http://schemas.microsoft.com/ws/06/2004/mspolicy/netbinary1" />
+        <wsaw:UsingAddressing />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/GeniView.Cloud.Services" />
+      <xsd:import schemaLocation="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" />
+      <xsd:import schemaLocation="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" />
+      <xsd:import schemaLocation="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" />
+      <xsd:import schemaLocation="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Web" />
+      <xsd:import schemaLocation="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Event" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedAgentDeviceLogsInformation_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedAgentDeviceLogsInformation" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedAgentDeviceLogsInformation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedAgentDeviceLogsInformationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedAgentBatteryLogsInformation_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedAgentBatteryLogsInformation" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedAgentBatteryLogsInformation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedAgentBatteryLogsInformationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedDeviceSettingsInformation_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedDeviceSettingsInformation" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedDeviceSettingsInformation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedDeviceSettingsInformationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedBatterySettingsInformation_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedBatterySettingsInformation" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedBatterySettingsInformation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedBatterySettingsInformationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedInternalDeviceLogsInformation_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedInternalDeviceLogsInformation" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedInternalDeviceLogsInformation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedInternalDeviceLogsInformationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedInternalBatteryLogsInformation_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedInternalBatteryLogsInformation" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedInternalBatteryLogsInformation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedInternalBatteryLogsInformationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedDeviceEventsInformation_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedDeviceEventsInformation" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetPublishedDeviceEventsInformation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublishedDeviceEventsInformationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingAgentDeviceLogDates_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingAgentDeviceLogDates" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingAgentDeviceLogDates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingAgentDeviceLogDatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingAgentBatteryLogDates_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingAgentBatteryLogDates" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingAgentBatteryLogDates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingAgentBatteryLogDatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingDeviceSettingsDates_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingDeviceSettingsDates" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingDeviceSettingsDates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingDeviceSettingsDatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingBatterySettingsDates_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingBatterySettingsDates" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingBatterySettingsDates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingBatterySettingsDatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingInternalDeviceLogIndices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingInternalDeviceLogIndices" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingInternalDeviceLogIndices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingInternalDeviceLogIndicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingInternalBatteryLogUniqueIndices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingInternalBatteryLogUniqueIndices" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingInternalBatteryLogUniqueIndices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingInternalBatteryLogUniqueIndicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingDeviceEventDates_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingDeviceEventDates" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_GetMissingDeviceEventDates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMissingDeviceEventDatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_PublishDeviceData_InputMessage">
+    <wsdl:part name="parameters" element="tns:PublishDeviceData" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_PublishDeviceData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PublishDeviceDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_PublishBatteryData_InputMessage">
+    <wsdl:part name="parameters" element="tns:PublishBatteryData" />
+  </wsdl:message>
+  <wsdl:message name="IDeviceDataPublishService_PublishBatteryData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PublishBatteryDataResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IDeviceDataPublishService">
+    <wsdl:operation name="GetPublishedAgentDeviceLogsInformation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedAgentDeviceLogsInformation" message="tns:IDeviceDataPublishService_GetPublishedAgentDeviceLogsInformation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedAgentDeviceLogsInformationResponse" message="tns:IDeviceDataPublishService_GetPublishedAgentDeviceLogsInformation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedAgentBatteryLogsInformation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedAgentBatteryLogsInformation" message="tns:IDeviceDataPublishService_GetPublishedAgentBatteryLogsInformation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedAgentBatteryLogsInformationResponse" message="tns:IDeviceDataPublishService_GetPublishedAgentBatteryLogsInformation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedDeviceSettingsInformation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedDeviceSettingsInformation" message="tns:IDeviceDataPublishService_GetPublishedDeviceSettingsInformation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedDeviceSettingsInformationResponse" message="tns:IDeviceDataPublishService_GetPublishedDeviceSettingsInformation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedBatterySettingsInformation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedBatterySettingsInformation" message="tns:IDeviceDataPublishService_GetPublishedBatterySettingsInformation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedBatterySettingsInformationResponse" message="tns:IDeviceDataPublishService_GetPublishedBatterySettingsInformation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedInternalDeviceLogsInformation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedInternalDeviceLogsInformation" message="tns:IDeviceDataPublishService_GetPublishedInternalDeviceLogsInformation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedInternalDeviceLogsInformationResponse" message="tns:IDeviceDataPublishService_GetPublishedInternalDeviceLogsInformation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedInternalBatteryLogsInformation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedInternalBatteryLogsInformation" message="tns:IDeviceDataPublishService_GetPublishedInternalBatteryLogsInformation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedInternalBatteryLogsInformationResponse" message="tns:IDeviceDataPublishService_GetPublishedInternalBatteryLogsInformation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedDeviceEventsInformation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedDeviceEventsInformation" message="tns:IDeviceDataPublishService_GetPublishedDeviceEventsInformation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetPublishedDeviceEventsInformationResponse" message="tns:IDeviceDataPublishService_GetPublishedDeviceEventsInformation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingAgentDeviceLogDates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingAgentDeviceLogDates" message="tns:IDeviceDataPublishService_GetMissingAgentDeviceLogDates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingAgentDeviceLogDatesResponse" message="tns:IDeviceDataPublishService_GetMissingAgentDeviceLogDates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingAgentBatteryLogDates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingAgentBatteryLogDates" message="tns:IDeviceDataPublishService_GetMissingAgentBatteryLogDates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingAgentBatteryLogDatesResponse" message="tns:IDeviceDataPublishService_GetMissingAgentBatteryLogDates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingDeviceSettingsDates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingDeviceSettingsDates" message="tns:IDeviceDataPublishService_GetMissingDeviceSettingsDates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingDeviceSettingsDatesResponse" message="tns:IDeviceDataPublishService_GetMissingDeviceSettingsDates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingBatterySettingsDates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingBatterySettingsDates" message="tns:IDeviceDataPublishService_GetMissingBatterySettingsDates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingBatterySettingsDatesResponse" message="tns:IDeviceDataPublishService_GetMissingBatterySettingsDates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingInternalDeviceLogIndices">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingInternalDeviceLogIndices" message="tns:IDeviceDataPublishService_GetMissingInternalDeviceLogIndices_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingInternalDeviceLogIndicesResponse" message="tns:IDeviceDataPublishService_GetMissingInternalDeviceLogIndices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingInternalBatteryLogUniqueIndices">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingInternalBatteryLogUniqueIndices" message="tns:IDeviceDataPublishService_GetMissingInternalBatteryLogUniqueIndices_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingInternalBatteryLogUniqueIndicesResponse" message="tns:IDeviceDataPublishService_GetMissingInternalBatteryLogUniqueIndices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingDeviceEventDates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingDeviceEventDates" message="tns:IDeviceDataPublishService_GetMissingDeviceEventDates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/GetMissingDeviceEventDatesResponse" message="tns:IDeviceDataPublishService_GetMissingDeviceEventDates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PublishDeviceData">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/PublishDeviceData" message="tns:IDeviceDataPublishService_PublishDeviceData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/PublishDeviceDataResponse" message="tns:IDeviceDataPublishService_PublishDeviceData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PublishBatteryData">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDeviceDataPublishService/PublishBatteryData" message="tns:IDeviceDataPublishService_PublishBatteryData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDeviceDataPublishService/PublishBatteryDataResponse" message="tns:IDeviceDataPublishService_PublishBatteryData_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CustomBinding_IDeviceDataPublishService" type="tns:IDeviceDataPublishService">
+    <wsp:PolicyReference URI="#CustomBinding_IDeviceDataPublishService_policy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetPublishedAgentDeviceLogsInformation">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetPublishedAgentDeviceLogsInformation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedAgentBatteryLogsInformation">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetPublishedAgentBatteryLogsInformation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedDeviceSettingsInformation">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetPublishedDeviceSettingsInformation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedBatterySettingsInformation">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetPublishedBatterySettingsInformation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedInternalDeviceLogsInformation">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetPublishedInternalDeviceLogsInformation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedInternalBatteryLogsInformation">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetPublishedInternalBatteryLogsInformation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPublishedDeviceEventsInformation">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetPublishedDeviceEventsInformation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingAgentDeviceLogDates">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetMissingAgentDeviceLogDates" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingAgentBatteryLogDates">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetMissingAgentBatteryLogDates" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingDeviceSettingsDates">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetMissingDeviceSettingsDates" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingBatterySettingsDates">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetMissingBatterySettingsDates" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingInternalDeviceLogIndices">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetMissingInternalDeviceLogIndices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingInternalBatteryLogUniqueIndices">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetMissingInternalBatteryLogUniqueIndices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMissingDeviceEventDates">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/GetMissingDeviceEventDates" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishDeviceData">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/PublishDeviceData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishBatteryData">
+      <soap12:operation soapAction="http://tempuri.org/IDeviceDataPublishService/PublishBatteryData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="GeniViewDeviceDataPublishService">
+    <wsdl:port name="CustomBinding_IDeviceDataPublishService" binding="tns:CustomBinding_IDeviceDataPublishService">
+      <soap12:address location="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

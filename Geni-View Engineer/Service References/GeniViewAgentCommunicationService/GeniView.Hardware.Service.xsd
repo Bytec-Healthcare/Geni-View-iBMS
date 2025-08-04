@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ArrayOfAgentServiceStatusInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AgentServiceStatusInfo" nillable="true" type="tns:AgentServiceStatusInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAgentServiceStatusInfo" nillable="true" type="tns:ArrayOfAgentServiceStatusInfo" />
+  <xs:complexType name="AgentServiceStatusInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Status" type="tns:TaskStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AgentServiceStatusInfo" nillable="true" type="tns:AgentServiceStatusInfo" />
+  <xs:simpleType name="TaskStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Starting" />
+      <xs:enumeration value="Started" />
+      <xs:enumeration value="Stopping" />
+      <xs:enumeration value="Stopped" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TaskStatus" nillable="true" type="tns:TaskStatus" />
+</xs:schema>

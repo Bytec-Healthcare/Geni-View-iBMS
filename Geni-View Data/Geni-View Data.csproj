@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{EE32CF6A-67D7-490E-8D67-AEE6CAAC1BA3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GeniView.Data</RootNamespace>
+    <AssemblyName>GeniView.Data</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Agent\AgentSettings.cs" />
+    <Compile Include="Hardware\BatteryTimeEstimate.cs" />
+    <Compile Include="Hardware\DeviceLocation.cs" />
+    <Compile Include="DataHelpers.cs" />
+    <Compile Include="Hardware\Battery.cs" />
+    <Compile Include="Hardware\CommandResponse\BatteryConstantData.cs" />
+    <Compile Include="Hardware\CommandResponse\BatteryDisplayBoardStatus.cs" />
+    <Compile Include="Hardware\CommandResponse\InternalBatteryLog.cs" />
+    <Compile Include="Hardware\BatterySettings.cs" />
+    <Compile Include="Hardware\CommandResponse\BatterySlowChangingDataB.cs" />
+    <Compile Include="Hardware\CommandResponse\BatterySlowChangingDataA.cs" />
+    <Compile Include="Hardware\CommandResponse\BatteryStateOfChargeSettings.cs" />
+    <Compile Include="Hardware\CommandResponse\BatteryOperatingStatus.cs" />
+    <Compile Include="Hardware\CommandResponse\BatteryOperatingData.cs" />
+    <Compile Include="Hardware\CommandResponse\InternalDeviceLog.cs" />
+    <Compile Include="Hardware\CommandResponse\DeviceSystemInfo.cs" />
+    <Compile Include="Hardware\DeviceAlertSettings.cs" />
+    <Compile Include="Hardware\DeviceSettings.cs" />
+    <Compile Include="Hardware\DeviceTimeEstimate.cs" />
+    <Compile Include="Hardware\Enumeration\DisplayModes.cs" />
+    <Compile Include="Hardware\Enumeration\InternalBatteryLogSources.cs" />
+    <Compile Include="Hardware\Enumeration\BatteryStates.cs" />
+    <Compile Include="Hardware\Enumeration\BatteryTimeEstimateModes.cs" />
+    <Compile Include="Hardware\Enumeration\DeviceTimeEstimateModes.cs" />
+    <Compile Include="Hardware\Enumeration\SystemModes.cs" />
+    <Compile Include="Hardware\Enumeration\InternalDeviceLogEventCodes.cs" />
+    <Compile Include="Hardware\Enumeration\FuelGaugeChargeModes.cs" />
+    <Compile Include="Hardware\CommandResponse\LogInfo.cs" />
+    <Compile Include="Hardware\CommandResponse\BatteryServiceSettings.cs" />
+    <Compile Include="Agent\Agent.cs" />
+    <Compile Include="Hardware\Event\ActiveDeviceEventsChangedEventArgs.cs" />
+    <Compile Include="Hardware\Event\DeviceEvent.cs" />
+    <Compile Include="Hardware\Event\DeviceEventChecker.cs" />
+    <Compile Include="Hardware\Event\DeviceEventDefinitions.cs" />
+    <Compile Include="Web\Address.cs" />
+    <Compile Include="Web\Community.cs" />
+    <Compile Include="Web\Group.cs" />
+    <Compile Include="Hardware\DeviceBay.cs" />
+    <Compile Include="Hardware\AgentDeviceLog.cs" />
+    <Compile Include="Hardware\CommandResponse\DevicePowerOutputSettings.cs" />
+    <Compile Include="Hardware\Enumeration\Batteries.cs" />
+    <Compile Include="Hardware\Enumeration\DeviceAlertTypes.cs" />
+    <Compile Include="Hardware\CommandResponse\DeviceUserInfo.cs" />
+    <Compile Include="Hardware\Enumeration\BatteryOperatingStatesB.cs" />
+    <Compile Include="Hardware\Enumeration\BatteryOperatingStatesA.cs" />
+    <Compile Include="Hardware\Enumeration\BatterySystemStates.cs" />
+    <Compile Include="Hardware\AgentBatteryLog.cs" />
+    <Compile Include="Hardware\Enumeration\ChargingDischargingModes.cs" />
+    <Compile Include="Hardware\Abstract\Data.cs" />
+    <Compile Include="Hardware\DeviceChangedEventArgs.cs" />
+    <Compile Include="Hardware\Enumeration\DeviceChangedEventTypes.cs" />
+    <Compile Include="Hardware\DeviceException.cs" />
+    <Compile Include="Hardware\Device.cs" />
+    <Compile Include="Hardware\CommandResponse\DeviceInfo.cs" />
+    <Compile Include="Hardware\CommandResponse\DeviceStatus.cs" />
+    <Compile Include="Hardware\Enumeration\DeviceStates.cs" />
+    <Compile Include="Hardware\Enumeration\DeviceTypes.cs" />
+    <Compile Include="Hardware\Enumeration\FaultCodes.cs" />
+    <Compile Include="Hardware\CommandResponse\DevicePower.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Hardware\CommandResponse\DeviceStandbySettings.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

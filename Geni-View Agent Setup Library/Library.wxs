@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <?define Geni-View Agent_TargetDir=$(var.Geni-View Agent.TargetDir)?>
+  <Fragment>
+    <!--Reference to Bytec install folder in Engineer/User setup projects.-->
+    <DirectoryRef Id="BYTECINSTALLFOLDER">
+      <Directory Id="GVAGENTINSTALLFOLDER" Name="Geni-View Agent" />
+    </DirectoryRef>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="GVAgentComponents" Directory="GVAGENTINSTALLFOLDER">
+      <!-- TODO: Insert files, registry keys, and other resources here. -->
+      <!--Adding "GVA_" prefix to avoid Component/File Id duplicate error when added to Setup project.-->
+
+      <Component Id="GVA_GeniView.Agent.exe" Guid="8d0f0c69-f5a2-457e-8042-0d36bd8dba9a">
+        <File Id="GVA_GeniView.Agent.exe" Name="GeniView.Agent.exe" Source="$(var.Geni-View Agent_TargetDir)GeniView.Agent.exe" />
+        <!--Install the service.-->
+        <ServiceInstall Name="gvagent" Type="ownProcess" Start="auto" ErrorControl="normal" Vital="yes" DisplayName="Geni-View Agent" Description="Monitors and manages your Geni-Tec devices." />
+        <ServiceControl Id="GVAgentServiceControl" Name="gvagent" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
+      </Component>
+
+      <Component Id="GVA_EntityFramework.dll" Guid="86964160-cfba-41c9-8bf7-3ffbd8f9e9fb">
+        <File Id="GVA_EntityFramework.dll" Name="EntityFramework.dll" Source="$(var.Geni-View Agent_TargetDir)EntityFramework.dll" />
+      </Component>
+      <Component Id="GVA_EntityFramework.SqlServer.dll" Guid="ce3704f9-dba0-47b2-b5e6-9b9ca50a3030">
+        <File Id="GVA_EntityFramework.SqlServer.dll" Name="EntityFramework.SqlServer.dll" Source="$(var.Geni-View Agent_TargetDir)EntityFramework.SqlServer.dll" />
+      </Component>
+      <Component Id="GVA_EntityFramework.SqlServerCompact.dll" Guid="4fc9df89-6030-487a-8d5a-a397ba154e93">
+        <File Id="GVA_EntityFramework.SqlServerCompact.dll" Name="EntityFramework.SqlServerCompact.dll" Source="$(var.Geni-View Agent_TargetDir)EntityFramework.SqlServerCompact.dll" />
+      </Component>
+      <Component Id="GVA_HidSharp.dll" Guid="cfceb8b6-5b81-4b37-8f7d-2725d1c819cb">
+        <File Id="GVA_HidSharp.dll" Name="HidSharp.dll" Source="$(var.Geni-View Agent_TargetDir)HidSharp.dll" />
+      </Component>
+      <Component Id="GVA_System.Data.SqlServerCe.dll" Guid="c9b64908-5410-4395-a49b-9f3be77a3c0c">
+        <File Id="GVA_System.Data.SqlServerCe.dll" Name="System.Data.SqlServerCe.dll" Source="$(var.Geni-View Agent_TargetDir)System.Data.SqlServerCe.dll" />
+      </Component>
+      <Component Id="GVA_NLog.dll" Guid="34387819-3a69-4bb6-8c7c-6124a62e2cea">
+        <File Id="GVA_NLog.dll" Name="NLog.dll" Source="$(var.Geni-View Agent_TargetDir)NLog.dll" />
+      </Component>
+      <Component Id="GVA_GeniView.Agent.exe.config" Guid="1bbff36c-f210-4d66-89f7-8e09d7bbf68f">
+        <File Id="GVA_GeniView.Agent.exe.config" Name="GeniView.Agent.exe.config" Source="$(var.Geni-View Agent_TargetDir)GeniView.Agent.exe.config" />
+      </Component>
+      <Component Id="GVA_GeniView.Data.dll" Guid="58ed4db6-c8b8-4402-805f-ccc062581c78">
+        <File Id="GVA_GeniView.Data.dll" Name="GeniView.Data.dll" Source="$(var.Geni-View Agent_TargetDir)GeniView.Data.dll" />
+      </Component>
+      <Component Id="GVA_GeniView.Hardware.dll" Guid="56e5ea8a-d8b8-4df0-9e64-1eec47e1eb67">
+        <File Id="GVA_GeniView.Hardware.dll" Name="GeniView.Hardware.dll" Source="$(var.Geni-View Agent_TargetDir)GeniView.Hardware.dll" />
+      </Component>
+      <Component Id="GVA_GeniView.Hardware.Service.dll" Guid="64f5936b-fbfa-4af3-9bad-5e998731fd3a">
+        <File Id="GVA_GeniView.Hardware.Service.dll" Name="GeniView.Hardware.Service.dll" Source="$(var.Geni-View Agent_TargetDir)GeniView.Hardware.Service.dll" />
+      </Component>
+      <Component Id="GVA_NLog.config" Guid="7c44d1db-220e-46c4-b2f6-3419c3e82fea">
+        <File Id="GVA_NLog.config" Name="NLog.config" Source="$(var.Geni-View Agent_TargetDir)NLog.config" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

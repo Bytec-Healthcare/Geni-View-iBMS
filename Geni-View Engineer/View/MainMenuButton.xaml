@@ -1,0 +1,22 @@
+﻿<UserControl x:Name="Control" x:Class="GeniView.Engineer.View.MainMenuButton"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GeniView.Engineer"
+             xmlns:fa="http://schemas.fontawesome.io/icons/"
+             mc:Ignorable="d" 
+             d:DesignHeight="30" d:DesignWidth="135">
+    <Grid>
+        <RadioButton x:Name="Button" Style="{DynamicResource MainMenuButtonStyle}" GroupName="MainMenuButton">
+            <Grid Margin="20,0,30,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="MainMenuButtonIconColumn"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <fa:ImageAwesome Icon="{Binding Icon, ElementName=Control}" Margin="10,9,10,7" Foreground="{Binding Foreground, ElementName=Button}" />
+                <TextBlock Text="{Binding Text, ElementName=Control}" VerticalAlignment="Center" Grid.Column="1"/>
+            </Grid>
+        </RadioButton>
+    </Grid>
+</UserControl>

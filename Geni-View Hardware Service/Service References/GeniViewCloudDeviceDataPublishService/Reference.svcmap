@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="7569f7fd-efc7-4ebe-ac27-b8998c60ce90" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="GeniViewDeviceDataPublishService.wsdl" MetadataType="Wsdl" ID="6aa69725-9a27-42e4-b5b8-8ed708bf309d" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?wsdl" />
+    <MetadataFile FileName="GeniViewDeviceDataPublishService.xsd" MetadataType="Schema" ID="0abef198-7cb9-4c65-9042-56a0ec58ce57" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd6" />
+    <MetadataFile FileName="GeniViewDeviceDataPublishService1.xsd" MetadataType="Schema" ID="8060517d-61d0-4184-a5da-f5134e045d56" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd0" />
+    <MetadataFile FileName="GeniViewDeviceDataPublishService2.xsd" MetadataType="Schema" ID="6de303e6-fc88-4114-842f-906d1ca4a289" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd3" />
+    <MetadataFile FileName="GeniViewDeviceDataPublishService3.xsd" MetadataType="Schema" ID="9fda5323-9f76-483e-8abf-d77af7d9609d" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd2" />
+    <MetadataFile FileName="GeniViewDeviceDataPublishService.disco" MetadataType="Disco" ID="a1e316e5-a64e-4e6e-8e7e-fd0e79e6fef4" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?disco" />
+    <MetadataFile FileName="GeniViewDeviceDataPublishService4.xsd" MetadataType="Schema" ID="d8b429ea-3f40-48dc-909c-2ea05dd97980" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd4" />
+    <MetadataFile FileName="GeniViewDeviceDataPublishService5.xsd" MetadataType="Schema" ID="beff0740-3a2d-45ac-8faf-4221bd781b77" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd5" />
+    <MetadataFile FileName="GeniViewDeviceDataPublishService6.xsd" MetadataType="Schema" ID="04c9102e-bd4f-4f1c-b1e3-088e30d133c8" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd1" />
+    <MetadataFile FileName="GeniViewDeviceDataPublishService7.xsd" MetadataType="Schema" ID="be7e70dc-910c-4f2f-961e-fc5597a35d78" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd7" />
+    <MetadataFile FileName="GeniViewDeviceDataPublishService8.xsd" MetadataType="Schema" ID="4f8f66ba-15db-412d-b6cd-ccd9f35c6641" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewDeviceDataPublishService.svc?xsd=xsd8" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,13 @@
+﻿<UserControl x:Name="Control" x:Class="GeniView.Engineer.View.ServiceConnectionIndicator"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid x:Name="LayoutRoot">
+        <Border Style="{DynamicResource PanelBorderStyle}" Margin="{DynamicResource PanelOverlayMargin}">
+            <TextBlock Text="Could not connect to the Geni-View Agent Service" FontSize="18.667" FontWeight="Bold" TextWrapping="Wrap" Foreground="{Binding Foreground, ElementName=Control}" Margin="{DynamicResource PanelItemMargin}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+    </Grid>
+</UserControl>

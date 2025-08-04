@@ -1,0 +1,9 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="NotificationTitleBackground" Color="#FF293846"/>
+    <SolidColorBrush x:Key="NotificationMainForeground" Color="#FF676A6C"/>
+    <SolidColorBrush x:Key="NotificationTitleForeground" Color="White"/>
+    <SolidColorBrush x:Key="NotificationBorderBrush" Color="#FF293846"/>
+
+</ResourceDictionary>

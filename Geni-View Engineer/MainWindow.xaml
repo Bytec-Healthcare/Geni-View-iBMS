@@ -1,0 +1,70 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:app="clr-namespace:GeniView.Engineer"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:View="clr-namespace:GeniView.Engineer.View" 
+        Title="{x:Static Member=app:App.APP_TITLE}" 
+        Height="800" Width="1200" RenderOptions.BitmapScalingMode="Fant" 
+        TextElement.Foreground="{DynamicResource MainForeground}" 
+        TextElement.FontSize="{DynamicResource DefaultFontSize}" 
+        TextElement.FontWeight="Normal"
+        Background="{DynamicResource MainBackground}" 
+        SnapsToDevicePixels="True"
+        x:Class="GeniView.Engineer.MainWindow"
+
+        xmlns:engineer="condition:ENGINEER"
+        xmlns:user="condition:USER"
+        mc:Ignorable="d engineer user"
+        mc:ProcessContent="engineer:* user:*"
+    
+        MinWidth="800" MinHeight="600" >
+    <Window.Resources>
+        <View:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" FalseValue="Collapsed"/>
+    </Window.Resources>
+    <Grid x:Name="LayoutRoot" DataContext="{Binding MainWindowViewModel, Mode=OneWay, Source={StaticResource ViewModelLocator}}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid x:Name="SidePanel" TextElement.FontSize="{DynamicResource PageTitleFontSize}" Background="{DynamicResource SidePanelBackground}" Grid.IsSharedSizeScope="True">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid>
+                    <user:Image Source="Resources/gvu_logo.png" Margin="15" Width="150"/>
+                    <engineer:Image Source="Resources/gve_logo.png" Margin="15" Width="150"/>
+                </Grid>
+                <StackPanel Grid.Row="1" >
+                    <Label Content="Devices" Foreground="White" Margin="{DynamicResource MainMenuGroupTitleMargin}"/>
+                    <StackPanel x:Name="DeviceButtonList" Orientation="Vertical">
+                        <View:MainMenuButton Text="Dock 12345"/>
+                        <View:MainMenuButton Text="Charger 12345"/>
+                    </StackPanel>
+                    <Label Content="Information" Foreground="White" Margin="{DynamicResource MainMenuGroupTitleMargin}"/>
+                    <View:MainMenuButton x:Name="DeviceEventsButton" Text="Device Events" Icon="ListAlt" Selected="DeviceEventsButton_Select"/>
+                    <View:MainMenuButton x:Name="DeviceLogsButton" Text="Device Logs" Selected="DeviceLogsButton_Select" Icon="ListUl"/>
+                    <View:MainMenuButton x:Name="ChartsButton" Text="Charts" Icon="BarChart" Selected="ChartsButton_Select"/>
+                    <engineer:StackPanel>
+                        <Label Content="Tools" Foreground="White" Margin="{DynamicResource MainMenuGroupTitleMargin}"/>
+                        <View:MainMenuButton x:Name="AgentControlButton" Text="Agent Control" Icon="Laptop" Selected="AgentControlButton_Selected"/>
+                    </engineer:StackPanel>
+                    <Label Content="Application" Foreground="White" Margin="{DynamicResource MainMenuGroupTitleMargin}"/>
+                    <View:MainMenuButton x:Name="SettingsButton" Text="Settings" Icon="Cogs" Selected="SettingsButton_Selected"/>
+                    <View:MainMenuButton x:Name="AboutButton" Text="About" Icon="InfoCircle" Selected="AboutButton_Select"/>
+                </StackPanel>
+                <user:Button x:Name="ExitAdminModeButton" Content="Exit Admin Mode" Grid.Row="2" Style="{DynamicResource AlertButton}" Margin="5,10" Command="{Binding ExitAdminModeCommand, Mode=OneWay}" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            </Grid>
+        </ScrollViewer>
+        <Grid Grid.Column="1" Margin="5">
+            <Border x:Name="NoDeviceIndicator" Style="{DynamicResource PanelBorderStyle}" Visibility="Collapsed" >
+                <TextBlock TextWrapping="Wrap" Text="No Device Detected" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18.667" FontWeight="Bold"/>
+            </Border>
+            <Border x:Name="MainPanel" />
+        </Grid>
+    </Grid>
+</Window>

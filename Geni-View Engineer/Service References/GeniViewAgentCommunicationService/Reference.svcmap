@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="17981b2b-5488-4dc9-bb4d-8fc1b6d6b586" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="net.tcp://localhost:8080/GeniView/Agent/mex" Protocol="mex" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="a46ff4b8-8ed2-4a59-ae3e-487f9a2b332d" SourceId="1" SourceUrl="net.tcp://localhost:8080/GeniView/Agent/mex" />
+    <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="b7484151-b044-4738-af27-97c8472b0b7e" SourceId="1" SourceUrl="net.tcp://localhost:8080/GeniView/Agent/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="14b0e79f-7cbb-486c-8192-47812a20dc98" SourceId="1" SourceUrl="net.tcp://localhost:8080/GeniView/Agent/mex" />
+    <MetadataFile FileName="GeniView.Data.Hardware.xsd" MetadataType="Schema" ID="b15403a9-4982-4a93-b9e5-1facfad69b85" SourceId="1" SourceUrl="net.tcp://localhost:8080/GeniView/Agent/mex" />
+    <MetadataFile FileName="GeniView.Data.Hardware.Abstract.xsd" MetadataType="Schema" ID="489bc3fa-e6f0-4aa1-bf3e-7018900e5447" SourceId="1" SourceUrl="net.tcp://localhost:8080/GeniView/Agent/mex" />
+    <MetadataFile FileName="Arrays.xsd" MetadataType="Schema" ID="32388059-2ddb-4013-9055-20ac61d44210" SourceId="1" SourceUrl="net.tcp://localhost:8080/GeniView/Agent/mex" />
+    <MetadataFile FileName="GeniView.Data.Agent.xsd" MetadataType="Schema" ID="0f394e9e-767c-416b-ae1b-96b17ce5d478" SourceId="1" SourceUrl="net.tcp://localhost:8080/GeniView/Agent/mex" />
+    <MetadataFile FileName="GeniView.Data.Web.xsd" MetadataType="Schema" ID="d3e78f01-bdb4-4ef7-a711-9c4db906c3f7" SourceId="1" SourceUrl="net.tcp://localhost:8080/GeniView/Agent/mex" />
+    <MetadataFile FileName="GeniView.Data.Hardware.Event.xsd" MetadataType="Schema" ID="103a5940-caef-4279-8c6e-eac0d5ba85fa" SourceId="1" SourceUrl="net.tcp://localhost:8080/GeniView/Agent/mex" />
+    <MetadataFile FileName="GeniView.Hardware.Service.Repository.xsd" MetadataType="Schema" ID="b133aa83-0953-4b8a-bc7b-ebbe550744ac" SourceId="1" SourceUrl="net.tcp://localhost:8080/GeniView/Agent/mex" />
+    <MetadataFile FileName="GeniView.Hardware.Service.xsd" MetadataType="Schema" ID="661b0e91-ba82-4c38-a437-26be1064dd17" SourceId="1" SourceUrl="net.tcp://localhost:8080/GeniView/Agent/mex" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

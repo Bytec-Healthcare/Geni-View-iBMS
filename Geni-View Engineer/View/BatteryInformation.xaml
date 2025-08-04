@@ -1,0 +1,435 @@
+﻿<UserControl 
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GeniView.Engineer.View" 
+             xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions" 
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" 
+             xmlns:Custom="http://www.galasoft.ch/mvvmlight" 
+             xmlns:ee="http://schemas.microsoft.com/expression/2010/effects" 
+             x:Class="GeniView.Engineer.View.BatteryInformation"
+    
+             xmlns:engineer="condition:ENGINEER"
+             xmlns:user="condition:USER"
+             mc:Ignorable="d engineer user"
+             mc:ProcessContent="engineer:* user:*"
+    
+             d:DesignHeight="800" d:DesignWidth="700" 
+             d:DataContext="{Binding Source={StaticResource ViewModelLocator}, Path=BatteryInformationViewModel}">
+    <UserControl.Resources>
+        <local:NumberToHexStringConverter x:Key="NumberToHexStringConverter"/>
+        <local:EnumToEnumDescriptionConverter x:Key="EnumToEnumDescriptionConverter"/>
+        <local:BooleanToBooleanConverter x:Key="InverseBooleanConverter" TrueValue="False" FalseValue="True"/>
+        <local:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" FalseValue="Collapsed"/>
+        <local:BooleanToStringConverter x:Key="BooleanToYesNoConverter" FalseValue="No" TrueValue="Yes" NullValue="Unknown"/>
+    </UserControl.Resources>
+    <AdornerDecorator>
+        <Grid x:Name="LayoutRoot">
+            <VisualStateManager.CustomVisualStateManager>
+                <ei:ExtendedVisualStateManager/>
+            </VisualStateManager.CustomVisualStateManager>
+            <i:Interaction.Behaviors>
+                <ei:DataStateBehavior Binding="{Binding IsInEditMode}" Value="True" TrueState="EditMode" FalseState="Normal"/>
+            </i:Interaction.Behaviors>
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="DataModes">
+                    <VisualState x:Name="Normal"/>
+                    <VisualState x:Name="EditMode">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="CancelEditButton">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="SaveButton">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="EditButton">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
+                            </ObjectAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="CancelEditButton">
+                                <EasingDoubleKeyFrame KeyTime="0" Value="1"/>
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="SaveButton">
+                                <EasingDoubleKeyFrame KeyTime="0" Value="1"/>
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid x:Name="BatteryInfo" Grid.IsSharedSizeScope="True">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.ColumnSpan="2" Style="{DynamicResource PageTitlePanelBorderStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Label Content="Battery" Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" Padding="5"/>
+                            <Label Content="{Binding DeviceBay.Battery.SerialNumber, ValidatesOnNotifyDataErrors=False}" Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" Padding="0,5,5,5"/>
+                            <Label Content="on" Foreground="{DynamicResource PageTitleForeground}" Padding="0,5,5,5" FontSize="{DynamicResource PageTitleFontSize}"/>
+                            <Label Content="{Binding Device.DeviceType}" FontSize="{DynamicResource PageTitleFontSize}" Foreground="{DynamicResource PageTitleForeground}" Padding="0,5,5,5"/>
+                            <Label Content="Bay" Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" Padding="0,5,5,5"/>
+                            <Label Content="{Binding DeviceBay.Bay}" Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" Padding="0,5,5,5"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Grid.Column="1">
+                            <Button x:Name="EditButton" Content="Edit" VerticalAlignment="Center" Margin="5,0" IsEnabled="{Binding Device.IsOpen}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="Click">
+                                        <ei:ChangePropertyAction PropertyName="IsInEditMode" TargetObject="{Binding Mode=OneWay}" Value="True"/>
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </Button>
+                            <Button x:Name="CancelEditButton" Content="Cancel" Visibility="Collapsed" VerticalAlignment="Center" Margin="5,0" Opacity="0" Command="{Binding CancelEditCommand, Mode=OneWay}"/>
+                            <Button x:Name="SaveButton" Content="Save" Visibility="Collapsed" VerticalAlignment="Center" Margin="5,0" Opacity="0" Command="{Binding SaveBatterySettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border x:Name="BatteryGeneralInfo" Grid.Row="1" Style="{DynamicResource PanelBorderStyle}" >
+                    <StackPanel>
+                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                            <Label Content="General Information" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}"/>
+                        </Border>
+                        <Grid >
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Serial Number" Grid.Row="0" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding DeviceBay.Battery.SerialNumber}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Serial Number Code" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
+
+                            <TextBlock Text="{Binding DeviceBay.Battery.SerialNumberCode, StringFormat=\{0:X8\}}" TextWrapping="Wrap" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
+
+                            <!--<Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <TextBox Text="{Binding DeviceBay.Battery.SerialNumberCode, Converter={StaticResource NumberToHexStringConverter}, Mode=TwoWay, StringFormat=\{0:X8\}}" TextWrapping="Wrap" />
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding DeviceBay.Battery.SerialNumberCode, StringFormat=\{0:X8\}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>-->
+
+                            <TextBlock Text="Firmware Version" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="{Binding DeviceBay.Battery.FirmwareVersion}" TextWrapping="Wrap" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="2" />
+                            <TextBlock Text="OEM Identifier" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+
+                            <TextBlock Text="{Binding DeviceBay.Battery.BatterySettings.OemIdentifier, StringFormat=\{0:X4\}}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+
+                            <!--<Control Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <TextBox Text="{Binding DeviceBay.Battery.BatterySettings.OemIdentifier, Converter={StaticResource NumberToHexStringConverter}, Mode=TwoWay, StringFormat=\{0:X4\}}" TextWrapping="Wrap" />
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding DeviceBay.Battery.BatterySettings.OemIdentifier, StringFormat=\{0:X4\}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>-->
+
+                            <TextBlock Grid.Row="4" Text="{Binding DeviceBay.Battery.AgentBatteryLog.TimeEstimate.EstimateDescription, FallbackValue=Calculating time estimates...}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" Grid.ColumnSpan="2" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="BatteryCharacteristics" Grid.Row="2" Style="{DynamicResource PanelBorderStyle}" >
+                    <StackPanel>
+                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                            <Label Content="Characteristics" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}"/>
+                        </Border>
+                        <Grid >
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Date of Manufacture" Margin="{DynamicResource PanelItemMargin}" />
+
+                            <TextBlock Text="{Binding DeviceBay.Battery.BatterySettings.DateOfManufacture, StringFormat=\{0:d\}}" TextWrapping="Wrap" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}"/>
+
+                            <!--<Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <DatePicker SelectedDate="{Binding DeviceBay.Battery.BatterySettings.DateOfManufacture, Mode=TwoWay}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding DeviceBay.Battery.BatterySettings.DateOfManufacture, StringFormat=\{0:d\}}" TextWrapping="Wrap"/>
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>-->
+
+                            <TextBlock Text="Design Capacity" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
+                            <TextBlock Text="{Binding DeviceBay.Battery.DesignCapacity, StringFormat=\{0:F1\} Ah}" TextWrapping="Wrap" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
+                            <TextBlock Text="Design Voltage" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="{Binding DeviceBay.Battery.DesignVoltage, StringFormat=\{0:F1\} V}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Battery Configuration" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="{Binding DeviceBay.Battery.BatteryConfiguration}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Battery Pack Firmware" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="{Binding DeviceBay.Battery.BatteryPackFirmwareVersion}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Battery Chemistry" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="{Binding DeviceBay.Battery.BatteryChemistry}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Battery Technology" Grid.Row="6" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="{Binding DeviceBay.Battery.BatteryTechnology}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="6" Margin="{DynamicResource PanelItemMargin}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="BatteryServiceSettings" Style="{DynamicResource PanelBorderStyle}" Grid.Row="3" >
+                    <StackPanel>
+                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                            <Label Content="Service Settings" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}"/>
+                        </Border>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Service Interval" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <TextBox Text="{Binding DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceInterval, Mode=TwoWay}" TextWrapping="Wrap" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceInterval}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Service Cycle Count" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceCycleCount}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="BatteryControls" Style="{DynamicResource PanelBorderStyle}" Grid.Row="4" >
+                    <StackPanel>
+                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                            <Label Content="Controls" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                        </Border>
+                        <Grid >
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Button Content="Reset Service Counter" Margin="{DynamicResource PanelItemMargin}" Grid.ColumnSpan="2" Command="{Binding ResetBatteryServiceSettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}" IsEnabled="{Binding IsAdminMode}"  />
+                            <engineer:Button Content="Erase Internal Logs" Margin="{DynamicResource PanelItemMargin}" Command="{Binding EraseBatteryLogsCommand, Mode=OneWay}" Grid.Row="1" Grid.ColumnSpan="2" Style="{DynamicResource AlertButton}"  />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="BatteryStatus" Style="{DynamicResource PanelBorderStyle}" Grid.Row="5" >
+                    <StackPanel>
+                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                            <Label Content="Status" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}"/>
+                        </Border>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Status" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="2"  Text="{Binding DeviceBay.Battery.AgentBatteryLog.Status, Converter={StaticResource EnumToEnumDescriptionConverter}}" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Operating Status A" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <local:ToggleView Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <local:ToggleView.PrimaryContent>
+                                    <TextBlock Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.BatteryOperatingStatus.StatusA, Converter={StaticResource EnumToEnumDescriptionConverter}}" TextWrapping="Wrap" />
+                                </local:ToggleView.PrimaryContent>
+                                <local:ToggleView.AlternativeContent>
+                                    <TextBlock Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.BatteryOperatingStatus.StatusARaw, StringFormat=0x\{0:X4\}}" TextWrapping="Wrap" />
+                                </local:ToggleView.AlternativeContent>
+                            </local:ToggleView>
+                            <TextBlock Text="Operating Status B" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <local:ToggleView Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <local:ToggleView.PrimaryContent>
+                                    <TextBlock Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.BatteryOperatingStatus.StatusB, Converter={StaticResource EnumToEnumDescriptionConverter}}" TextWrapping="Wrap" />
+                                </local:ToggleView.PrimaryContent>
+                                <local:ToggleView.AlternativeContent>
+                                    <TextBlock Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.BatteryOperatingStatus.StatusBRaw, StringFormat=0x\{0:X4\}}" TextWrapping="Wrap" />
+                                </local:ToggleView.AlternativeContent>
+                            </local:ToggleView>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="BatteryDisplayStatus" Grid.Row="1" Style="{DynamicResource PanelBorderStyle}" Grid.Column="1" >
+                    <StackPanel>
+                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                            <Label Content="Display Status" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}"/>
+                        </Border>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Active LEDs" Grid.Row="0" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardStatus.ActiveLEDs}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Charge Mode" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardStatus.ChargeMode, Converter={StaticResource EnumToEnumDescriptionConverter}}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Display Flashing" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="2" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardStatus.IsDisplayFlashing, Converter={StaticResource BooleanToYesNoConverter}}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Display Red" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="3" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardStatus.IsDisplayRed, Converter={StaticResource BooleanToYesNoConverter}}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Perceived State of Charge" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="4" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardStatus.PerceivedStateOfCharge, StringFormat=\{0\}%}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="BatteryParameters" Style="{DynamicResource PanelBorderStyle}" Grid.Row="2" Grid.Column="1" Grid.RowSpan="4" >
+                    <StackPanel >
+                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                            <Label Content="Parameters" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}"/>
+                        </Border>
+                        <Grid >
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Voltage" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.Voltage, StringFormat=\{0:F3\} V}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Current" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.Current, StringFormat=\{0:F3\} A}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Average Current" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="2" Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.AverageCurrent, StringFormat=\{0:F3\} A}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Cycle Count" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="3" Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.CycleCount}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Relative State of Charge" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="4" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.RelativeStateOfCharge, StringFormat=\{0\}%}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="Absolute State of Charge" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="5" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.AbsoluteStateOfCharge, StringFormat=\{0\}%}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Remaining Capacity" Grid.Row="6" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="6" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.RemainingCapacity, StringFormat=\{0:F3\} Ah}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="End of Life Capacity" Grid.Row="7" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="7" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.EndOfLifeCapacity, StringFormat=\{0\}%}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="Calculated Capacity" Grid.Row="8" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="8" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.CalculatedCapacity, StringFormat=\{0:F3\} Ah}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="Discharge Capacity" Grid.Row="9" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="9" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.DischargeCapacity, StringFormat=\{0:F1\} Ah}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="Passed Charge" Grid.Row="10" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="10" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.PassedCharge, StringFormat=\{0\} mAh}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="Internal Temperature" Grid.Row="11" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="11" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.BatteryInternalTemperature, StringFormat=\{0\}°C}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="Display Board Temperature" Grid.Row="12" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="12" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardTemperature, StringFormat=\{0\}°C}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="Average Time to Empty" Grid.Row="13" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="13" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AverageTimeToEmpty, StringFormat=\{0\} minutes}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="Average Time to Full" Grid.Row="14" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="14" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AverageTimeToFull, StringFormat=\{0\} minutes}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="Available Energy" Grid.Row="15" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="15" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AvailableEnergy, StringFormat=\{0\} 10mWh}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="Available Power" Grid.Row="16" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="16" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AvailablePower, StringFormat=\{0\} 10mW}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Text="Lifetime" Grid.Row="17" Margin="{DynamicResource PanelItemMargin}" />
+                            <engineer:TextBlock Grid.Column="1" Grid.Row="17" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.LifeTime, StringFormat=\{0\} min V}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Internal Logs" Margin="{DynamicResource PanelItemMargin}" Grid.Row="18" />
+                            <TextBlock Grid.Column="1" Text="{Binding DeviceBay.Battery.AgentBatteryLog.InternalBatteryLogCount}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" Grid.Row="18" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <Border x:Name="EmptyBayIndicator"  Visibility="{Binding IsDeviceBayEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" Style="{DynamicResource PanelBorderStyle}" Margin="{DynamicResource PanelOverlayMargin}" d:IsHidden="True">
+                <TextBlock Text="Bay is empty" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18.667" FontWeight="Bold"/>
+            </Border>
+            <local:BusyIndicator IsBusy="{Binding IsBusy}" d:IsHidden="True"/>
+        </Grid>
+    </AdornerDecorator>
+</UserControl>

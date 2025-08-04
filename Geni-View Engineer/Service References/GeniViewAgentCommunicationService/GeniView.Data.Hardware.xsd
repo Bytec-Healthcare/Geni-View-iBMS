@@ -1,0 +1,1221 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Web" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Event" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="ArrayOfDevice">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Device" nillable="true" type="tns:Device" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDevice" nillable="true" type="tns:ArrayOfDevice" />
+  <xs:complexType name="Device">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q1:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AgentDeviceLog" nillable="true" type="tns:AgentDeviceLog" />
+          <xs:element minOccurs="0" name="AgentDeviceLogCollection" nillable="true" type="tns:ArrayOfAgentDeviceLog" />
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/GeniView.Data.Web" minOccurs="0" name="Community" nillable="true" type="q2:Community" />
+          <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Event" minOccurs="0" name="DeviceEventCollection" nillable="true" type="q3:ArrayOfDeviceEvent" />
+          <xs:element minOccurs="0" name="DevicePath" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="DeviceSettings" nillable="true" type="tns:DeviceSettings" />
+          <xs:element minOccurs="0" name="DeviceSettingsCollection" nillable="true" type="tns:ArrayOfDeviceSettings" />
+          <xs:element minOccurs="0" name="DeviceType" type="tns:DeviceTypes" />
+          <xs:element minOccurs="0" name="FirmwareVersion" nillable="true" type="xs:string" />
+          <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/GeniView.Data.Web" minOccurs="0" name="Group" nillable="true" type="q4:Group" />
+          <xs:element minOccurs="0" name="ID" type="xs:long" />
+          <xs:element minOccurs="0" name="InternalDeviceLog" nillable="true" type="tns:InternalDeviceLog" />
+          <xs:element minOccurs="0" name="InternalDeviceLogCollection" nillable="true" type="tns:ArrayOfInternalDeviceLog" />
+          <xs:element minOccurs="0" name="IsDeactivated" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsOpen" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Manufacturer" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SerialNumber" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Device" nillable="true" type="tns:Device" />
+  <xs:complexType name="AgentDeviceLog">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q5="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q5:Data">
+        <xs:sequence>
+          <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" minOccurs="0" name="Agent" nillable="true" type="q6:Agent" />
+          <xs:element minOccurs="0" name="BatteriesCharging" type="tns:Batteries" />
+          <xs:element minOccurs="0" name="BatteriesChargingCount" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteriesChargingText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BatteriesPoweringSystem" type="tns:Batteries" />
+          <xs:element minOccurs="0" name="BatteriesPoweringSystemCount" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteriesPoweringSystemText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BatteriesPresent" type="tns:Batteries" />
+          <xs:element minOccurs="0" name="BatteriesPresentCount" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteriesPresentText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BayData" nillable="true" type="tns:ArrayOfDeviceBay" />
+          <xs:element minOccurs="0" name="Device" nillable="true" type="tns:Device" />
+          <xs:element minOccurs="0" name="DeviceCapacity" type="xs:int" />
+          <xs:element minOccurs="0" name="ID" type="xs:long" />
+          <xs:element minOccurs="0" name="InternalDeviceLogCount" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="IsExternalPowerInputApplied" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsExternalPowerInputNotGood" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Location" nillable="true" type="tns:DeviceLocation" />
+          <xs:element minOccurs="0" name="PowerInput" nillable="true" type="tns:DevicePower" />
+          <xs:element minOccurs="0" name="PowerOutput" nillable="true" type="tns:DevicePower" />
+          <xs:element minOccurs="0" name="Status" nillable="true" type="tns:DeviceStatus" />
+          <xs:element minOccurs="0" name="TimeEstimate" nillable="true" type="tns:DeviceTimeEstimate" />
+          <xs:element minOccurs="0" name="Timestamp" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AgentDeviceLog" nillable="true" type="tns:AgentDeviceLog" />
+  <xs:simpleType name="Batteries">
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Unknown">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1073741824</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="None">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryOne">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryTwo">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryThree">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryFour">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryFive">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:element name="Batteries" nillable="true" type="tns:Batteries" />
+  <xs:complexType name="ArrayOfDeviceBay">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DeviceBay" nillable="true" type="tns:DeviceBay" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDeviceBay" nillable="true" type="tns:ArrayOfDeviceBay" />
+  <xs:complexType name="DeviceBay">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q7="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q7:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Battery" nillable="true" type="tns:Battery" />
+          <xs:element minOccurs="0" name="Bay" type="xs:int" />
+          <xs:element minOccurs="0" name="IsBatteryPresent" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DeviceBay" nillable="true" type="tns:DeviceBay" />
+  <xs:complexType name="Battery">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q8="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q8:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AgentBatteryLog" nillable="true" type="tns:AgentBatteryLog" />
+          <xs:element minOccurs="0" name="AgentBatteryLogCollection" nillable="true" type="tns:ArrayOfAgentBatteryLog" />
+          <xs:element minOccurs="0" name="BatteryChemistry" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteryConfiguration" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteryPackFirmwareVersion" type="xs:int" />
+          <xs:element minOccurs="0" name="BatterySettings" nillable="true" type="tns:BatterySettings" />
+          <xs:element minOccurs="0" name="BatterySettingsCollection" nillable="true" type="tns:ArrayOfBatterySettings" />
+          <xs:element minOccurs="0" name="BatteryTechnology" nillable="true" type="xs:string" />
+          <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/GeniView.Data.Web" minOccurs="0" name="Community" nillable="true" type="q9:Community" />
+          <xs:element minOccurs="0" name="DesignCapacity" type="xs:double" />
+          <xs:element minOccurs="0" name="DesignVoltage" type="xs:double" />
+          <xs:element minOccurs="0" name="FirmwareVersion" type="xs:int" />
+          <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/GeniView.Data.Web" minOccurs="0" name="Group" nillable="true" type="q10:Group" />
+          <xs:element minOccurs="0" name="ID" type="xs:long" />
+          <xs:element minOccurs="0" name="InternalBatteryLogCollection" nillable="true" type="tns:ArrayOfInternalBatteryLog" />
+          <xs:element minOccurs="0" name="IsDeactivated" type="xs:boolean" />
+          <xs:element minOccurs="0" name="SerialNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SerialNumberCode" nillable="true" type="xs:long" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Battery" nillable="true" type="tns:Battery" />
+  <xs:complexType name="AgentBatteryLog">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q11="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q11:Data">
+        <xs:sequence>
+          <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" minOccurs="0" name="Agent" nillable="true" type="q12:Agent" />
+          <xs:element minOccurs="0" name="Battery" nillable="true" type="tns:Battery" />
+          <xs:element minOccurs="0" name="Bay" type="xs:int" />
+          <xs:element minOccurs="0" name="DeviceSerialNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ID" type="xs:long" />
+          <xs:element minOccurs="0" name="InternalBatteryLogCount" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="OperatingData" nillable="true" type="tns:BatteryOperatingData" />
+          <xs:element minOccurs="0" name="SlowChangingDataA" nillable="true" type="tns:BatterySlowChangingDataA" />
+          <xs:element minOccurs="0" name="SlowChangingDataB" nillable="true" type="tns:BatterySlowChangingDataB" />
+          <xs:element minOccurs="0" name="Status" type="tns:BatteryStates" />
+          <xs:element minOccurs="0" name="StatusText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TimeEstimate" nillable="true" type="tns:BatteryTimeEstimate" />
+          <xs:element minOccurs="0" name="Timestamp" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AgentBatteryLog" nillable="true" type="tns:AgentBatteryLog" />
+  <xs:complexType name="BatteryOperatingData">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q13="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q13:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AverageCurrent" type="xs:double" />
+          <xs:element minOccurs="0" name="BatteryOperatingStatus" nillable="true" type="tns:BatteryOperatingStatus" />
+          <xs:element minOccurs="0" name="Current" type="xs:double" />
+          <xs:element minOccurs="0" name="CycleCount" type="xs:int" />
+          <xs:element minOccurs="0" name="Voltage" type="xs:double" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BatteryOperatingData" nillable="true" type="tns:BatteryOperatingData" />
+  <xs:complexType name="BatteryOperatingStatus">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q14="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q14:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="StatusA" type="tns:BatteryOperatingStatesA" />
+          <xs:element minOccurs="0" name="StatusARaw" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="StatusAText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="StatusB" type="tns:BatteryOperatingStatesB" />
+          <xs:element minOccurs="0" name="StatusBRaw" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="StatusBText" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BatteryOperatingStatus" nillable="true" type="tns:BatteryOperatingStatus" />
+  <xs:simpleType name="BatteryOperatingStatesA">
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Unknown">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1073741824</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="OK">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ChargingAllowed">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="FullChargeDetected">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ChargingNotAllowd">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ChargeInhibit">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="FullyDischarged">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="HighBatteryVoltage">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">32</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="OverTemperatureInDischarge">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">64</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="OverTemperatureInCharge">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">128</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="TerminateDischarge">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2048</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="OverTemperature">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4096</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="TerminateCharge">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16384</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="OverCharged">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">32768</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:element name="BatteryOperatingStatesA" nillable="true" type="tns:BatteryOperatingStatesA" />
+  <xs:simpleType name="BatteryOperatingStatesB">
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Unknown">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1073741824</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="OK">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="OverCurrentDetected">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="EndOfLifeReached">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="SwitchPressed">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="DischargeRequired">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="OverCurrentTripped">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="PowerMuxOff">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">32</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="FetFailed">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">64</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="FuelGaugeError">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">128</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="DischargingDetected">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">256</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="StateOfChargeThresholdFinal">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">512</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="StateOfChargeThresholdOne">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1024</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ConditionFlag">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4096</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="LowBatteryVoltage">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8192</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="OcvTaken" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:element name="BatteryOperatingStatesB" nillable="true" type="tns:BatteryOperatingStatesB" />
+  <xs:complexType name="BatterySlowChangingDataA">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q15="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q15:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AbsoluteStateOfCharge" type="xs:int" />
+          <xs:element minOccurs="0" name="CalculatedCapacity" type="xs:double" />
+          <xs:element minOccurs="0" name="DischargeCapacity" type="xs:double" />
+          <xs:element minOccurs="0" name="EndOfLifeCapacity" type="xs:int" />
+          <xs:element minOccurs="0" name="RelativeStateOfCharge" type="xs:int" />
+          <xs:element minOccurs="0" name="RemainingCapacity" type="xs:double" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BatterySlowChangingDataA" nillable="true" type="tns:BatterySlowChangingDataA" />
+  <xs:complexType name="BatterySlowChangingDataB">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q16="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q16:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AvailableEnergy" type="xs:int" />
+          <xs:element minOccurs="0" name="AvailablePower" type="xs:int" />
+          <xs:element minOccurs="0" name="AverageTimeToEmpty" type="xs:int" />
+          <xs:element minOccurs="0" name="AverageTimeToFull" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteryInternalTemperature" type="xs:int" />
+          <xs:element minOccurs="0" name="DisplayBoardStatus" nillable="true" type="tns:BatteryDisplayBoardStatus" />
+          <xs:element minOccurs="0" name="DisplayBoardTemperature" type="xs:int" />
+          <xs:element minOccurs="0" name="LifeTime" type="xs:int" />
+          <xs:element minOccurs="0" name="PassedCharge" type="xs:double" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BatterySlowChangingDataB" nillable="true" type="tns:BatterySlowChangingDataB" />
+  <xs:complexType name="BatteryDisplayBoardStatus">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q17="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q17:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ActiveLEDs" type="xs:int" />
+          <xs:element minOccurs="0" name="ChargeMode" nillable="true" type="tns:FuelGaugeChargeModes" />
+          <xs:element minOccurs="0" name="IsDisplayFlashing" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsDisplayRed" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="PerceivedStateOfCharge" type="xs:int" />
+          <xs:element minOccurs="0" name="StatusRaw" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BatteryDisplayBoardStatus" nillable="true" type="tns:BatteryDisplayBoardStatus" />
+  <xs:simpleType name="FuelGaugeChargeModes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unknown">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1073741824</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Normal">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="UPSModeOne">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="UpsModeTwo">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="FuelGaugeChargeModes" nillable="true" type="tns:FuelGaugeChargeModes" />
+  <xs:simpleType name="BatteryStates">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unknown" />
+      <xs:enumeration value="Idle" />
+      <xs:enumeration value="IdlePluggedIn" />
+      <xs:enumeration value="Charging" />
+      <xs:enumeration value="PoweringSystem" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="BatteryStates" nillable="true" type="tns:BatteryStates" />
+  <xs:complexType name="BatteryTimeEstimate">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q18="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q18:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Estimate" type="xs:double" />
+          <xs:element minOccurs="0" name="EstimateDescription" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="EstimateMode" type="tns:BatteryTimeEstimateModes" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BatteryTimeEstimate" nillable="true" type="tns:BatteryTimeEstimate" />
+  <xs:simpleType name="BatteryTimeEstimateModes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Charging" />
+      <xs:enumeration value="Discharging" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="BatteryTimeEstimateModes" nillable="true" type="tns:BatteryTimeEstimateModes" />
+  <xs:complexType name="ArrayOfAgentBatteryLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AgentBatteryLog" nillable="true" type="tns:AgentBatteryLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAgentBatteryLog" nillable="true" type="tns:ArrayOfAgentBatteryLog" />
+  <xs:complexType name="BatterySettings">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q19="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q19:Data">
+        <xs:sequence>
+          <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" minOccurs="0" name="Agent" nillable="true" type="q20:Agent" />
+          <xs:element minOccurs="0" name="Battery" nillable="true" type="tns:Battery" />
+          <xs:element minOccurs="0" name="Bay" type="xs:int" />
+          <xs:element minOccurs="0" name="DateOfManufacture" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="DeviceSerialNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ID" type="xs:long" />
+          <xs:element minOccurs="0" name="OemIdentifier" type="xs:int" />
+          <xs:element minOccurs="0" name="ServiceSettings" nillable="true" type="tns:BatteryServiceSettings" />
+          <xs:element minOccurs="0" name="Timestamp" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BatterySettings" nillable="true" type="tns:BatterySettings" />
+  <xs:complexType name="BatteryServiceSettings">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q21="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q21:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ServiceCycleCount" type="xs:int" />
+          <xs:element minOccurs="0" name="ServiceInterval" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BatteryServiceSettings" nillable="true" type="tns:BatteryServiceSettings" />
+  <xs:complexType name="ArrayOfBatterySettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BatterySettings" nillable="true" type="tns:BatterySettings" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBatterySettings" nillable="true" type="tns:ArrayOfBatterySettings" />
+  <xs:complexType name="ArrayOfBattery">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Battery" nillable="true" type="tns:Battery" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBattery" nillable="true" type="tns:ArrayOfBattery" />
+  <xs:complexType name="ArrayOfInternalBatteryLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="InternalBatteryLog" nillable="true" type="tns:InternalBatteryLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfInternalBatteryLog" nillable="true" type="tns:ArrayOfInternalBatteryLog" />
+  <xs:complexType name="InternalBatteryLog">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q22="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q22:Data">
+        <xs:sequence>
+          <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" minOccurs="0" name="Agent" nillable="true" type="q23:Agent" />
+          <xs:element minOccurs="0" name="AverageCurrent" type="xs:double" />
+          <xs:element minOccurs="0" name="Battery" nillable="true" type="tns:Battery" />
+          <xs:element minOccurs="0" name="BatteryFirmwareVersion" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteryOperatingStatus" nillable="true" type="tns:BatteryOperatingStatus" />
+          <xs:element minOccurs="0" name="BatterySerialNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BatterySerialNumberCode" type="xs:long" />
+          <xs:element minOccurs="0" name="Bay" type="xs:int" />
+          <xs:element minOccurs="0" name="CalculatedCapacity" type="xs:double" />
+          <xs:element minOccurs="0" name="Current" type="xs:double" />
+          <xs:element minOccurs="0" name="CycleCount" type="xs:int" />
+          <xs:element minOccurs="0" name="DeviceLogIndex" type="xs:long" />
+          <xs:element minOccurs="0" name="DeviceSerialNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="EventCode" type="tns:InternalDeviceLogEventCodes" />
+          <xs:element minOccurs="0" name="EventCodeRaw" type="xs:int" />
+          <xs:element minOccurs="0" name="EventCodeText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ID" type="xs:long" />
+          <xs:element minOccurs="0" name="LogIndex" type="xs:long" />
+          <xs:element minOccurs="0" name="OemIdentifier" type="xs:int" />
+          <xs:element minOccurs="0" name="RawData" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="RelativeStateOfCharge" type="xs:int" />
+          <xs:element minOccurs="0" name="RemainingCapacity" type="xs:double" />
+          <xs:element minOccurs="0" name="Source" type="tns:InternalBatteryLogSources" />
+          <xs:element minOccurs="0" name="Status" type="tns:BatteryStates" />
+          <xs:element minOccurs="0" name="StatusText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Temperature" type="xs:int" />
+          <xs:element minOccurs="0" name="Timestamp" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="UniqueLogIndex" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Voltage" type="xs:double" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="InternalBatteryLog" nillable="true" type="tns:InternalBatteryLog" />
+  <xs:simpleType name="InternalDeviceLogEventCodes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unknown" />
+      <xs:enumeration value="BatteryAttached" />
+      <xs:enumeration value="BatteryRemoved" />
+      <xs:enumeration value="ExternalPowerInputApplied" />
+      <xs:enumeration value="ExternalPowerInputRemoved" />
+      <xs:enumeration value="StandbyModeActivated" />
+      <xs:enumeration value="StandbyModeDeactivated" />
+      <xs:enumeration value="LowBatteryWarning" />
+      <xs:enumeration value="BatteryAuthenticationFailure" />
+      <xs:enumeration value="LoadPresent" />
+      <xs:enumeration value="LoadRemoved" />
+      <xs:enumeration value="OverloadWarning" />
+      <xs:enumeration value="LowTemperatureWarning">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">15</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="HighTemperatureWarning">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SMBusCommunicationIssue">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">17</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SystemPowerUp">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">18</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SystemPowerDown">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">19</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="AutoPowerDown">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">20</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="LostCommsWithFuelGauge">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">21</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="FactoryDefaultsReset">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">31</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SerialNumberUpdated">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">32</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SetDevicetoFirmwareMode">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">33</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SyncDeviceClock">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">34</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="TimeTrigger">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">50</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="BatteryOneSwitchOff">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">60</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="BatteryTwoSwitchOff">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">61</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="FETSwitchOffOne">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">62</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="FETSwitchOffTwo">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">63</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ServiceIndicatorReset">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">64</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="OemIdCheckFailed">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">65</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="BatteryOneServiceIndicatorReset">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">66</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="BatteryTwoServiceIndicatorReset">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">67</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="BatteryThreeServiceIndicatorReset">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">68</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="BatteryFourServiceIndicatorReset">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">69</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="BatteryFiveServiceIndicatorReset">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">70</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="DataUpload">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">99</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="InternalDeviceLogEventCodes" nillable="true" type="tns:InternalDeviceLogEventCodes" />
+  <xs:simpleType name="InternalBatteryLogSources">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Device" />
+      <xs:enumeration value="Battery" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="InternalBatteryLogSources" nillable="true" type="tns:InternalBatteryLogSources" />
+  <xs:complexType name="DeviceLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IsUnknown" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Lattitude" type="xs:double" />
+      <xs:element minOccurs="0" name="Longitude" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeviceLocation" nillable="true" type="tns:DeviceLocation" />
+  <xs:complexType name="DevicePower">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q24="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q24:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Current" type="xs:double" />
+          <xs:element minOccurs="0" name="Voltage" type="xs:double" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DevicePower" nillable="true" type="tns:DevicePower" />
+  <xs:complexType name="DeviceStatus">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q25="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q25:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Status" type="tns:DeviceStates" />
+          <xs:element minOccurs="0" name="StatusRaw" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="StatusText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Temperature" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DeviceStatus" nillable="true" type="tns:DeviceStatus" />
+  <xs:simpleType name="DeviceStates">
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Unknown">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1073741824</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="OK">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="PowerMuxOff">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryOneFailedEncryption">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryTwoFailedEncryption">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryOneOverTemperature">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryTwoOverTemperature">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryOneUnderTemperature">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">32</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryTwoUnderTemperature">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">64</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryOneFetFailed">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">128</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryTwoFetFailed">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">256</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ShortCircuitProtectionTripped">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">512</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="LtcPowerMuxOverCurrentTripped">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1024</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="FirmwareOverCurrentWarning">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2048</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="FirmwareOverCurrentTripped">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4096</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryOneIncorrectOemIdentifier">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8192</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BatteryTwoIncorrectOemIdentifier">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16384</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:element name="DeviceStates" nillable="true" type="tns:DeviceStates" />
+  <xs:complexType name="DeviceTimeEstimate">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q26="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q26:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Estimate" type="xs:double" />
+          <xs:element minOccurs="0" name="EstimateDescription" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="EstimateMode" type="tns:DeviceTimeEstimateModes" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DeviceTimeEstimate" nillable="true" type="tns:DeviceTimeEstimate" />
+  <xs:simpleType name="DeviceTimeEstimateModes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NoBattery" />
+      <xs:enumeration value="NoPowerOutput" />
+      <xs:enumeration value="OnBatteryPower" />
+      <xs:enumeration value="OnExternalPower" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DeviceTimeEstimateModes" nillable="true" type="tns:DeviceTimeEstimateModes" />
+  <xs:complexType name="ArrayOfAgentDeviceLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AgentDeviceLog" nillable="true" type="tns:AgentDeviceLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAgentDeviceLog" nillable="true" type="tns:ArrayOfAgentDeviceLog" />
+  <xs:complexType name="DeviceSettings">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q27="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q27:Data">
+        <xs:sequence>
+          <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" minOccurs="0" name="Agent" nillable="true" type="q28:Agent" />
+          <xs:element minOccurs="0" name="AlertSettings" nillable="true" type="tns:DeviceAlertSettings" />
+          <xs:element minOccurs="0" name="BargraphDimming" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="BatteryStateOfChargeSettings" nillable="true" type="tns:BatteryStateOfChargeSettings" />
+          <xs:element minOccurs="0" name="Bays" type="xs:int" />
+          <xs:element minOccurs="0" name="ChargingMode" nillable="true" type="tns:ChargingDischargingModes" />
+          <xs:element minOccurs="0" name="Device" nillable="true" type="tns:Device" />
+          <xs:element minOccurs="0" name="DeviceTime" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="DischargingMode" nillable="true" type="tns:ChargingDischargingModes" />
+          <xs:element minOccurs="0" name="ID" type="xs:long" />
+          <xs:element minOccurs="0" name="LoggingInterval" type="xs:int" />
+          <xs:element minOccurs="0" name="OemIdentifier" type="xs:int" />
+          <xs:element minOccurs="0" name="PowerOutputSettings" nillable="true" type="tns:DevicePowerOutputSettings" />
+          <xs:element minOccurs="0" name="StandbySettings" nillable="true" type="tns:DeviceStandbySettings" />
+          <xs:element minOccurs="0" name="SystemInformation" nillable="true" type="tns:DeviceSystemInfo" />
+          <xs:element minOccurs="0" name="Timestamp" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="UserInformation" nillable="true" type="tns:DeviceUserInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DeviceSettings" nillable="true" type="tns:DeviceSettings" />
+  <xs:complexType name="DeviceAlertSettings">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q29="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q29:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AlertType" type="tns:DeviceAlertTypes" />
+          <xs:element minOccurs="0" name="DisplayMode" type="tns:DisplayModes" />
+          <xs:element minOccurs="0" name="LowBatteryAlertInterval" type="xs:int" />
+          <xs:element minOccurs="0" name="LowBatteryAlertLevel" type="xs:int" />
+          <xs:element minOccurs="0" name="SystemMode" type="tns:SystemModes" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DeviceAlertSettings" nillable="true" type="tns:DeviceAlertSettings" />
+  <xs:simpleType name="DeviceAlertTypes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Disabled" />
+      <xs:enumeration value="Warning" />
+      <xs:enumeration value="Information" />
+      <xs:enumeration value="All" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DeviceAlertTypes" nillable="true" type="tns:DeviceAlertTypes" />
+  <xs:simpleType name="DisplayModes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Default" />
+      <xs:enumeration value="Alternative" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DisplayModes" nillable="true" type="tns:DisplayModes" />
+  <xs:simpleType name="SystemModes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Disabled" />
+      <xs:enumeration value="LEDAlert" />
+      <xs:enumeration value="BuzzerAlert" />
+      <xs:enumeration value="All" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="SystemModes" nillable="true" type="tns:SystemModes" />
+  <xs:complexType name="BatteryStateOfChargeSettings">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q30="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q30:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="PercentageCutOff" type="xs:int" />
+          <xs:element minOccurs="0" name="VoltageCutOff" type="xs:double" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BatteryStateOfChargeSettings" nillable="true" type="tns:BatteryStateOfChargeSettings" />
+  <xs:simpleType name="ChargingDischargingModes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Parallel" />
+      <xs:enumeration value="Sequential" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ChargingDischargingModes" nillable="true" type="tns:ChargingDischargingModes" />
+  <xs:complexType name="DevicePowerOutputSettings">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q31="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q31:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IsDCConverterFitted" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="PotValue" type="xs:int" />
+          <xs:element minOccurs="0" name="Power" type="xs:long" />
+          <xs:element minOccurs="0" name="SaveToDigitalPot" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Trim" type="xs:short" />
+          <xs:element minOccurs="0" name="Voltage" type="xs:double" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DevicePowerOutputSettings" nillable="true" type="tns:DevicePowerOutputSettings" />
+  <xs:complexType name="DeviceStandbySettings">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q32="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q32:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Current" type="xs:int" />
+          <xs:element minOccurs="0" name="StandbyOnExternalPowerInput" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Time" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DeviceStandbySettings" nillable="true" type="tns:DeviceStandbySettings" />
+  <xs:complexType name="DeviceSystemInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q33="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q33:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SlaveSerialNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SystemPartNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SystemSerialNumber" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DeviceSystemInfo" nillable="true" type="tns:DeviceSystemInfo" />
+  <xs:complexType name="DeviceUserInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q34="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q34:Data">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DeviceUserInfo" nillable="true" type="tns:DeviceUserInfo" />
+  <xs:complexType name="ArrayOfDeviceSettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DeviceSettings" nillable="true" type="tns:DeviceSettings" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDeviceSettings" nillable="true" type="tns:ArrayOfDeviceSettings" />
+  <xs:simpleType name="DeviceTypes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Charger" />
+      <xs:enumeration value="Dock" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DeviceTypes" nillable="true" type="tns:DeviceTypes" />
+  <xs:complexType name="InternalDeviceLog">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q35="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Abstract" base="q35:Data">
+        <xs:sequence>
+          <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" minOccurs="0" name="Agent" nillable="true" type="q36:Agent" />
+          <xs:element minOccurs="0" name="BatteriesCharging" type="tns:Batteries" />
+          <xs:element minOccurs="0" name="BatteriesChargingCount" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteriesChargingRaw" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteriesChargingText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BatteriesPoweringSystem" type="tns:Batteries" />
+          <xs:element minOccurs="0" name="BatteriesPoweringSystemCount" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteriesPoweringSystemRaw" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteriesPoweringSystemText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BatteriesPresent" type="tns:Batteries" />
+          <xs:element minOccurs="0" name="BatteriesPresentCount" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteriesPresentRaw" type="xs:int" />
+          <xs:element minOccurs="0" name="BatteriesPresentText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Device" nillable="true" type="tns:Device" />
+          <xs:element minOccurs="0" name="DeviceSerialNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="EventCode" type="tns:InternalDeviceLogEventCodes" />
+          <xs:element minOccurs="0" name="EventCodeRaw" type="xs:int" />
+          <xs:element minOccurs="0" name="EventCodeText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ID" type="xs:long" />
+          <xs:element minOccurs="0" name="InternalBatteryLogs" nillable="true" type="tns:ArrayOfInternalBatteryLog" />
+          <xs:element minOccurs="0" name="LogIndex" type="xs:long" />
+          <xs:element minOccurs="0" name="PowerOutput" nillable="true" type="tns:DevicePower" />
+          <xs:element minOccurs="0" name="RawData" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Status" nillable="true" type="tns:DeviceStatus" />
+          <xs:element minOccurs="0" name="Timestamp" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="InternalDeviceLog" nillable="true" type="tns:InternalDeviceLog" />
+  <xs:complexType name="ArrayOfInternalDeviceLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="InternalDeviceLog" nillable="true" type="tns:InternalDeviceLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfInternalDeviceLog" nillable="true" type="tns:ArrayOfInternalDeviceLog" />
+  <xs:simpleType name="DeviceChangedEventTypes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Attached" />
+      <xs:enumeration value="Detached" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DeviceChangedEventTypes" nillable="true" type="tns:DeviceChangedEventTypes" />
+</xs:schema>

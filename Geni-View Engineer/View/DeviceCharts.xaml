@@ -1,0 +1,113 @@
+﻿<UserControl
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GeniView.Engineer.View"
+             xmlns:oxy="http://oxyplot.org/wpf" xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit" xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions" x:Class="GeniView.Engineer.View.DeviceCharts"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+    <UserControl.Resources>
+        <local:BooleanToStringConverter x:Key="BooleanToLiveToggleConverter" TrueValue="Historical Mode" FalseValue="Live Mode"/>
+        <local:BooleanToStringConverter x:Key="BooleanToChartTitleConverter" FalseValue="Historical Chart" TrueValue="Live Chart"/>
+        <local:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" FalseValue="Collapsed"/>
+    </UserControl.Resources>
+    <UserControl.DataContext>
+        <Binding Mode="OneWay" Path="DeviceChartsViewModel" Source="{StaticResource ViewModelLocator}"/>
+    </UserControl.DataContext>
+    <Grid x:Name="LayoutRoot">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="ChartModes">
+                <VisualState x:Name="Historical"/>
+                <VisualState x:Name="Live">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="FromDateTile">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="FromDateTimePicker">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ToDateTitle">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ToDateTimePicker">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="UpdateButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <i:Interaction.Behaviors>
+            <ei:DataStateBehavior Binding="{Binding IsLiveMode}" Value="True" TrueState="Live" FalseState="Historical"/>
+        </i:Interaction.Behaviors>
+        <Grid x:Name="DeviceChartsPanel">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Border Style="{DynamicResource PageTitlePanelBorderStyle}">
+                <Label Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" Content="Device Charts" />
+            </Border>
+            <Border Grid.Row="1" Style="{DynamicResource PanelBorderStyle}" >
+                <StackPanel>
+                    <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Label Content="{Binding IsLiveMode, Converter={StaticResource BooleanToChartTitleConverter}, FallbackValue=Chart}" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}"/>
+                            <ToggleButton x:Name="LiveModeButton" Grid.Column="1" Margin="5,3" IsChecked="{Binding IsLiveMode, Mode=TwoWay}" Content="{Binding IsLiveMode, Converter={StaticResource BooleanToLiveToggleConverter}, FallbackValue=Live Mode, StringFormat=Mode \{0\}}" Padding="5,1"/>
+                        </Grid>
+                    </Border>
+                    <Grid Margin="5" >
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid Margin="{DynamicResource PanelMargin}" >
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Device" Margin="{DynamicResource PanelItemMargin}" />
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}" Margin="{DynamicResource PanelItemMargin}"/>
+                                <TextBlock x:Name="FromDateTile" Text="From" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
+                                <xctk:DateTimePicker x:Name="FromDateTimePicker" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Value="{Binding FromDate, Mode=TwoWay}" Foreground="{DynamicResource MainForeground}" Grid.Row="1"/>
+                                <TextBlock x:Name="ToDateTitle" Text="To" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                                <xctk:DateTimePicker x:Name="ToDateTimePicker" Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" Value="{Binding ToDate, Mode=TwoWay}" Foreground="{DynamicResource MainForeground}"/>
+                                <Button x:Name="UpdateButton" Grid.Row="3" Content="Update" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Command="{Binding UpdateChartCommand, Mode=OneWay}"  />
+                            </Grid>
+                            <UniformGrid x:Name="DynamicChartSeriesFilters" Margin="{DynamicResource PanelMargin}" Rows="4" Grid.Column="1" >
+                                <CheckBox Content="CheckBox"/>
+                                <CheckBox Content="CheckBox"/>
+                                <CheckBox Content="CheckBox"/>
+                                <CheckBox Content="CheckBox"/>
+                            </UniformGrid>
+                        </Grid>
+                        <oxy:PlotView x:Name="DevicePlot" Height="500" Model="{Binding DeviceChartPlotModel}" Grid.Row="1" Margin="{DynamicResource PanelMargin}" />
+                        <Grid x:Name="NoDataIndicator" Background="White" Margin="{DynamicResource PanelMargin}" Grid.Row="1">
+                            <TextBlock Text="No data to display" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18.667" FontWeight="Bold"/>
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+        <local:ServiceConnectionIndicator Visibility="{Binding IsServiceOffline, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}"/>
+        <local:BusyIndicator Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}" d:IsHidden="True" />
+    </Grid>
+</UserControl>

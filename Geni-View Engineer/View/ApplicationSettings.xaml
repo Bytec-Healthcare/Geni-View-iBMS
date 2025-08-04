@@ -1,0 +1,516 @@
+﻿<UserControl x:Class="GeniView.Engineer.View.ApplicationSettings"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GeniView.Engineer.View"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             mc:Ignorable="d" 
+             d:DesignHeight="510.407" d:DesignWidth="853.561">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <local:BooleanToStringConverter x:Key="BooleanToOnOffConverter" FalseValue="Off" TrueValue="On" NullValue="Unknown"/>
+    </UserControl.Resources>
+    <UserControl.DataContext>
+        <Binding Mode="OneWay" Path="ApplicationSettingsViewModel" Source="{StaticResource ViewModelLocator}"/>
+    </UserControl.DataContext>
+    <Grid x:Name="LayoutRoot" >
+        <VisualStateManager.CustomVisualStateManager>
+            <ei:ExtendedVisualStateManager/>
+        </VisualStateManager.CustomVisualStateManager>
+        <i:Interaction.Behaviors>
+            <ei:DataStateBehavior Binding="{Binding IsInEditMode}" Value="True" TrueState="EditMode" FalseState="Normal"/>
+        </i:Interaction.Behaviors>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="DataModes">
+                <VisualStateGroup.Transitions>
+                    <VisualTransition GeneratedDuration="0"/>
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="EditMode">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="CancelEditButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="SaveButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="EditButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ResetSettingsButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid x:Name="DeviceLogsInfo">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Border Style="{DynamicResource PageTitlePanelBorderStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" Content="Settings" />
+                    <StackPanel Orientation="Horizontal" Grid.Column="1">
+                        <Button x:Name="EditButton" Content="Edit" VerticalAlignment="Center" Margin="5,0">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <ei:ChangePropertyAction PropertyName="IsInEditMode" TargetObject="{Binding Mode=OneWay}" Value="True"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button x:Name="ResetSettingsButton" Content="Reset to Defaults" Visibility="Collapsed" VerticalAlignment="Center" Margin="5,0" Command="{Binding ResetApplicationSettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}"/>
+                        <Button x:Name="CancelEditButton" Content="Cancel" Visibility="Collapsed" VerticalAlignment="Center" Margin="5,0" Command="{Binding CancelEditCommand, Mode=OneWay}"/>
+                        <Button x:Name="SaveButton" Content="Save" Visibility="Collapsed" VerticalAlignment="Center" Margin="5,0" Command="{Binding SaveApplicationSettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="1" Grid.IsSharedSizeScope="True">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="LogStatsInfo" Style="{DynamicResource PanelBorderStyle}">
+                    <StackPanel>
+                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                            <Label Content="Agent Settings" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                        </Border>
+                        <Grid >
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Agent ID" Margin="{DynamicResource PanelItemMargin}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Settings.AgentSettings.AgentID}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Agent Name" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <TextBox Text="{Binding Settings.AgentSettings.AgentName, Mode=TwoWay}" TextWrapping="Wrap" />
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.AgentName}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Agent Description" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <TextBox Text="{Binding Settings.AgentSettings.AgentDescription, Mode=TwoWay}" TextWrapping="Wrap" />
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.AgentDescription}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Automatic Device Time Sync" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <CheckBox IsChecked="{Binding Settings.AgentSettings.AutomaticDeviceTimeSyncEnabled, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.AutomaticDeviceTimeSyncEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Automatic Device Time Sync Tolerance" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <xctk:IntegerUpDown Value="{Binding Settings.AgentSettings.AutomaticDeviceTimeSyncToleranceSeconds, Mode=TwoWay}" Minimum="1" Maximum="60"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.AutomaticDeviceTimeSyncToleranceSeconds, StringFormat=\{0\} seconds}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Device Location Monitoring" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <CheckBox IsChecked="{Binding Settings.AgentSettings.DeviceLocationMonitoringEnabled, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.DeviceLocationMonitoringEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Agent Device Data Logging" Grid.Row="6" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="6" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <CheckBox IsChecked="{Binding Settings.AgentSettings.AgentDeviceDataLoggingEnabled, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.AgentDeviceDataLoggingEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Agent Device Data Logging Interval" Grid.Row="7" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="7" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <xctk:IntegerUpDown Value="{Binding Settings.AgentSettings.AgentDeviceDataLoggingIntervalSeconds, Mode=TwoWay}" Minimum="10" Maximum="600"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.AgentDeviceDataLoggingIntervalSeconds, StringFormat=\{0\} seconds}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Internal Device Log Retrieval" Grid.Row="8" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="8" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <CheckBox IsChecked="{Binding Settings.AgentSettings.InternalDeviceLogRetrievalEnabled, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.InternalDeviceLogRetrievalEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Internal Device Log Retrieval Interval" Grid.Row="9" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="9" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <xctk:IntegerUpDown Value="{Binding Settings.AgentSettings.InternalDeviceLogRetrievalIntervalMinutes, Mode=TwoWay}" Minimum="1" Maximum="60"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.InternalDeviceLogRetrievalIntervalMinutes, StringFormat=\{0\} minutes}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Device Data Publishing to Cloud" Grid.Row="10" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="10" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <CheckBox IsChecked="{Binding Settings.AgentSettings.DeviceDataPublishEnabled, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.DeviceDataPublishEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Device Data Publishing Interval" Grid.Row="11" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="11" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <xctk:IntegerUpDown Value="{Binding Settings.AgentSettings.DeviceDataPublishIntervalMinutes, Mode=TwoWay}" Minimum="1" Maximum="60"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.DeviceDataPublishIntervalMinutes, StringFormat=\{0\} minutes}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Device Communication Timeout" Grid.Row="12" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="12" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <xctk:IntegerUpDown Value="{Binding Settings.AgentSettings.DeviceCommunicationTimeoutSeconds, Mode=TwoWay}" Minimum="5" Maximum="600"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.DeviceCommunicationTimeoutSeconds, StringFormat=\{0\} seconds}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Device Communication Error Reset" Grid.Row="13" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="13" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <CheckBox IsChecked="{Binding Settings.AgentSettings.DeviceCommunicationErrorResetEnabled, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.DeviceCommunicationErrorResetEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Agent Debug Logging" Grid.Row="14" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="14" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <CheckBox IsChecked="{Binding Settings.AgentSettings.AgentDebugLoggingEnabled, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.AgentSettings.AgentDebugLoggingEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="ExportInfo" Grid.Column="1" Style="{DynamicResource PanelBorderStyle}" >
+                    <StackPanel>
+                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                            <Label Content="Application Settings" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                        </Border>
+                        <Grid >
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Tray Notifications" Margin="{DynamicResource PanelItemMargin}"/>
+                            <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <CheckBox IsChecked="{Binding Settings.TrayNotificationsEnabled, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.TrayNotificationsEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Tray Notification Duration" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <xctk:IntegerUpDown Value="{Binding Settings.TrayNotificationDurationSeconds, Mode=TwoWay}" Minimum="1" Maximum="60"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.TrayNotificationDurationSeconds, StringFormat=\{0\} seconds}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Desktop Widget" Margin="{DynamicResource PanelItemMargin}" Grid.Row="2"/>
+                            <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="2">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <CheckBox IsChecked="{Binding Settings.DesktopWidgetEnabled, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.DesktopWidgetEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                            <TextBlock Text="Periodic Check for Updates" Margin="{DynamicResource PanelItemMargin}" Grid.Row="3"/>
+                            <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="3">
+                                <Control.Style>
+                                    <Style TargetType="{x:Type Control}">
+                                        <Style.Resources>
+                                            <ControlTemplate x:Key="EditTemplate">
+                                                <CheckBox IsChecked="{Binding Settings.PeriodicUpdateCheckEnabled, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
+                                            </ControlTemplate>
+                                            <ControlTemplate x:Key="NormalTemplate">
+                                                <TextBlock Text="{Binding Settings.PeriodicUpdateCheckEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
+                                            </ControlTemplate>
+                                        </Style.Resources>
+                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Control.Style>
+                            </Control>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+        <local:ServiceConnectionIndicator Visibility="{Binding IsServiceOffline, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}"/>
+        <local:BusyIndicator Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}" d:IsHidden="True" />
+    </Grid>
+</UserControl>

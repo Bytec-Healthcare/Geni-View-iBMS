@@ -1,0 +1,1006 @@
+﻿<UserControl
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions" 
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" 
+             xmlns:Custom="http://www.galasoft.ch/mvvmlight" 
+             xmlns:local="clr-namespace:GeniView.Engineer.View" 
+             xmlns:vm="clr-namespace:GeniView.Engineer.ViewModel"
+             xmlns:hardwareData="clr-namespace:GeniView.Data.Hardware;assembly=GeniView.Data"
+             xmlns:fa="http://schemas.fontawesome.io/icons/"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             x:Class="GeniView.Engineer.View.DeviceInformation" 
+    
+             xmlns:engineer="condition:ENGINEER"
+             xmlns:user="condition:USER"    
+             mc:Ignorable="d engineer user"
+             mc:ProcessContent="engineer:* user:*"
+    
+             d:DesignHeight="718" d:DesignWidth="1300">
+    <UserControl.Resources>
+        <local:NumberToHexStringConverter x:Key="NumberToHexStringConverter"/>
+        <local:EnumToEnumDescriptionConverter x:Key="EnumToEnumDescriptionConverter"/>
+        <local:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" FalseValue="Collapsed"/>
+        <local:BooleanToBooleanConverter x:Key="InverseBooleanConverter" TrueValue="False" FalseValue="True"/>
+        <local:BooleanToStringConverter x:Key="BooleanToOnOffConverter" FalseValue="Off" TrueValue="On" NullValue="Unknown"/>
+        <local:BooleanToStringConverter x:Key="BooleanToYesNoConverter" FalseValue="No" TrueValue="Yes" NullValue="Unknown"/>
+    </UserControl.Resources>
+    <UserControl.DataContext>
+        <Binding Mode="OneWay" Path="DeviceInformationViewModel" Source="{StaticResource ViewModelLocator}"/>
+    </UserControl.DataContext>
+    <Grid x:Name="LayoutRoot">
+        <VisualStateManager.CustomVisualStateManager>
+            <ei:ExtendedVisualStateManager/>
+        </VisualStateManager.CustomVisualStateManager>
+        <i:Interaction.Behaviors>
+            <ei:DataStateBehavior Binding="{Binding IsInEditMode}" Value="True" TrueState="EditMode" FalseState="Normal"/>
+        </i:Interaction.Behaviors>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="DataModes">
+                <VisualStateGroup.Transitions>
+                    <VisualTransition GeneratedDuration="0"/>
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="EditMode">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="CancelEditButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="SaveButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="EditButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ForceSaveCheckBox">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ExportConfigButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ImportConfigButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <TabControl>
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <fa:FontAwesome Icon="Tachometer" FontSize="{DynamicResource PageTitleFontSize}" Margin="0,3,4,0"/>
+                        <TextBlock Text="Summary" FontSize="{DynamicResource PageTitleFontSize}"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="5*"/>
+                        <ColumnDefinition Width="3*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="DeviceSummary">
+                        <local:DeviceSummary DataContext="{Binding}"/>
+                    </Border>
+                    <Border x:Name="EventLog" Grid.Column="1">
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                            <local:ApplicationEventSummary/>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <fa:FontAwesome Icon="HddOutline" FontSize="{DynamicResource PageTitleFontSize}" Margin="0,3,4,0"/>
+                        <TextBlock Text="Device Information" FontSize="{DynamicResource PageTitleFontSize}"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Border Style="{DynamicResource PageTitlePanelBorderStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" d:LayoutOverrides="TopMargin, BottomMargin">
+                                    <Label Content="{Binding Device.ProductName}" Padding="5" Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" />
+                                    <Label Content="{Binding Device.SerialNumber, ValidatesOnNotifyDataErrors=False}" Padding="0,5,5,5" Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Column="1">
+                                    <Button x:Name="ExportConfigButton" Content="Export Configuration" VerticalAlignment="Center" Margin="5,0" Command="{Binding ExportDeviceConfigurationCommand, Mode=OneWay}" Visibility="Collapsed" IsEnabled="{Binding IsAdminMode}"/>
+                                    <Button x:Name="ImportConfigButton" Content="Import Configuration" VerticalAlignment="Center" Margin="5,0" Command="{Binding ImportDeviceConfigurationCommand, Mode=OneWay}" Visibility="Collapsed" IsEnabled="{Binding IsAdminMode}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Column="2">
+                                    <Button x:Name="EditButton" Content="Edit" VerticalAlignment="Center" Margin="5,0" IsEnabled="{Binding Device.IsOpen}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Click">
+                                                <ei:ChangePropertyAction PropertyName="IsInEditMode" TargetObject="{Binding Mode=OneWay}" Value="True"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </Button>
+                                    <Button x:Name="CancelEditButton" Content="Cancel" Visibility="Collapsed" VerticalAlignment="Center" Margin="5,0" Command="{Binding CancelEditCommand, Mode=OneWay}"/>
+                                    <Button x:Name="SaveButton" Content="Save" Visibility="Collapsed" VerticalAlignment="Center" Margin="5,0" Command="{Binding SaveDeviceSettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}"/>
+                                    <CheckBox x:Name="ForceSaveCheckBox" IsChecked="{Binding ForceSaveDeviceData, Mode=TwoWay}" Content="Force Save"  VerticalAlignment="Center" Margin="5,0" Foreground="{DynamicResource PanelTitleForeground}" Visibility="Collapsed" IsEnabled="{Binding IsAdminMode}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="1" Grid.IsSharedSizeScope="True">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="DeviceGeneralInfo" Style="{DynamicResource PanelBorderStyle}" >
+                                <StackPanel>
+                                    <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                        <Label Content="General Information" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                    </Border>
+                                    <Grid >
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Serial Number" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="{Binding Device.SerialNumber}" TextWrapping="Wrap" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" />
+
+                                        <!--<Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <TextBox Text="{Binding Device.SerialNumber, Mode=TwoWay}" TextWrapping="Wrap" />
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.SerialNumber}" TextWrapping="Wrap"  />
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </Control>-->
+
+                                        <TextBlock Text="Firmware Version" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding Device.FirmwareVersion}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}"/>
+                                        <TextBlock Text="OEM Identifier" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="{Binding Device.DeviceSettings.OemIdentifier, StringFormat=\{0:X4\}}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+
+                                        <!--<Control Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <TextBox Text="{Binding Device.DeviceSettings.OemIdentifier, Converter={StaticResource NumberToHexStringConverter}, Mode=TwoWay, StringFormat=\{0:X4\}}" TextWrapping="Wrap" />
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.DeviceSettings.OemIdentifier, StringFormat=\{0:X4\}}" TextWrapping="Wrap"  />
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </Control>-->
+
+                                        <TextBlock Text="Number of Bays" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+
+                                        <user:TextBlock Text="{Binding Device.DeviceSettings.Bays}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+
+                                        <engineer:Control Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <TextBox Text="{Binding Device.DeviceSettings.Bays, Mode=TwoWay}" TextWrapping="Wrap" />
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.DeviceSettings.Bays}" TextWrapping="Wrap"  />
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </engineer:Control>
+                                        <TextBlock Grid.ColumnSpan="2" Grid.Row="4" Text="{Binding Device.AgentDeviceLog.TimeEstimate.EstimateDescription}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Grid Grid.RowSpan="2" Grid.Row="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <Border x:Name="DeviceUserInfo" Style="{DynamicResource PanelBorderStyle}">
+                                    <StackPanel>
+                                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                            <Label Content="User Information" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                        </Border>
+                                        <Grid >
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="Name" Margin="{DynamicResource PanelItemMargin}" />
+                                            <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <TextBox Text="{Binding Device.DeviceSettings.UserInformation.Name, Mode=TwoWay}" TextWrapping="Wrap" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.UserInformation.Name}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </Control>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="DeviceSystemInfo" Style="{DynamicResource PanelBorderStyle}" Grid.Row="1">
+                                    <StackPanel>
+                                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                            <Label Content="System Information" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                        </Border>
+                                        <Grid >
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="System Part Number" Margin="{DynamicResource PanelItemMargin}" />
+
+                                            <user:TextBlock Text="{Binding Device.DeviceSettings.SystemInformation.SystemPartNumber}" TextWrapping="Wrap" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" />
+
+                                            <engineer:Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <TextBox Text="{Binding Device.DeviceSettings.SystemInformation.SystemPartNumber, Mode=TwoWay}" TextWrapping="Wrap" />
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.SystemInformation.SystemPartNumber}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </engineer:Control>
+                                            <TextBlock Text="System Serial Number" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+
+                                            <user:TextBlock Text="{Binding Device.DeviceSettings.SystemInformation.SystemSerialNumber}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+
+                                            <engineer:Control Grid.Column="1" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <TextBox Text="{Binding Device.DeviceSettings.SystemInformation.SystemSerialNumber, Mode=TwoWay}" TextWrapping="Wrap" />
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.SystemInformation.SystemSerialNumber}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </engineer:Control>
+                                            <TextBlock Text="Slave Serial Number" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+
+                                            <user:TextBlock Text="{Binding Device.DeviceSettings.SystemInformation.SlaveSerialNumber}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+
+                                            <engineer:Control Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <TextBox Text="{Binding Device.DeviceSettings.SystemInformation.SlaveSerialNumber, Mode=TwoWay}" TextWrapping="Wrap" />
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.SystemInformation.SlaveSerialNumber}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </engineer:Control>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="DeviceStandbySettings" Style="{DynamicResource PanelBorderStyle}" Grid.Row="2" >
+                                    <StackPanel>
+                                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                            <Label Content="Standby Settings" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                        </Border>
+                                        <Grid >
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="Current" Margin="{DynamicResource PanelItemMargin}" />
+                                            <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.StandbySettings.Current, Mode=TwoWay}" Minimum="0" Maximum="1000" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.StandbySettings.Current, StringFormat=\{0\} mA}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </Control>
+                                            <TextBlock Text="Time" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+                                            <Control Grid.Column="1" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.StandbySettings.Time, Mode=TwoWay}" Minimum="0" Maximum="200" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.StandbySettings.Time, StringFormat=\{0\} minutes}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </Control>
+                                            <TextBlock Text="Standby on Power Input" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                                            <Control Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <CheckBox IsChecked="{Binding Device.DeviceSettings.StandbySettings.StandbyOnExternalPowerInput, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToYesNoConverter}, RelativeSource={RelativeSource Self}}" IsEnabled="{Binding IsAdminMode}"/>
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.StandbySettings.StandbyOnExternalPowerInput, Converter={StaticResource BooleanToYesNoConverter}}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </Control>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="BatterySOCSettings" Style="{DynamicResource PanelBorderStyle}" Grid.Row="3" >
+                                    <StackPanel>
+                                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                            <Label Content="Battery State of Charge Settings" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                        </Border>
+                                        <Grid >
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="Voltage Cuttoff" Margin="{DynamicResource PanelItemMargin}" />
+
+                                            <TextBlock Text="{Binding Device.DeviceSettings.BatteryStateOfChargeSettings.VoltageCutOff, StringFormat=\{0:F1\} V}" TextWrapping="Wrap" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" />
+
+                                            <!--<Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <TextBox Text="{Binding Device.DeviceSettings.BatteryStateOfChargeSettings.VoltageCutOff, Mode=TwoWay, StringFormat=\{0:F1\}}" TextWrapping="Wrap" />
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.BatteryStateOfChargeSettings.VoltageCutOff, StringFormat=\{0:F1\} V}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </Control>-->
+
+                                            <TextBlock Text="Percentage Cutoff" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+
+                                            <Control Grid.Column="1" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.BatteryStateOfChargeSettings.PercentageCutOff, Mode=TwoWay}" Minimum="0" Maximum="50" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.BatteryStateOfChargeSettings.PercentageCutOff, StringFormat=\{0\}%}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </Control>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                            <Border x:Name="DeviceSettings" Style="{DynamicResource PanelBorderStyle}" Grid.Column="1" >
+                                <StackPanel>
+                                    <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                        <Label Content="General Settings" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                    </Border>
+                                    <Grid >
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Bargraph Dimming" Margin="{DynamicResource PanelItemMargin}" />
+                                        <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <CheckBox IsChecked="{Binding Device.DeviceSettings.BargraphDimming, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}" IsEnabled="{Binding IsAdminMode}"/>
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.DeviceSettings.BargraphDimming, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </Control>
+                                        <TextBlock Text="Charging Mode" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+
+                                        <user:TextBlock Text="{Binding Device.DeviceSettings.ChargingMode}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+
+                                        <engineer:Control Grid.Column="1" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <ComboBox ItemsSource="{Binding Source={local:EnumList {x:Type hardwareData:ChargingDischargingModes}}}" SelectedItem="{Binding Device.DeviceSettings.ChargingMode, Mode=TwoWay}"/>
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.DeviceSettings.ChargingMode}" TextWrapping="Wrap"  />
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </engineer:Control>
+                                        <TextBlock Text="Discharging Mode" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+
+                                        <user:TextBlock Text="{Binding Device.DeviceSettings.DischargingMode}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+
+                                        <engineer:Control Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <ComboBox ItemsSource="{Binding Source={local:EnumList {x:Type hardwareData:ChargingDischargingModes}}}" SelectedItem="{Binding Device.DeviceSettings.DischargingMode, Mode=TwoWay}"/>
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.DeviceSettings.DischargingMode}" TextWrapping="Wrap"  />
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </engineer:Control>
+                                        <TextBlock Text="Logging Interval" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+
+                                        <user:TextBlock Text="{Binding Device.DeviceSettings.LoggingInterval, StringFormat=\{0\} minutes}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+
+                                        <engineer:Control Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.LoggingInterval, Mode=TwoWay}" Minimum="0" Maximum="60"/>
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.DeviceSettings.LoggingInterval, StringFormat=\{0\} minutes}" TextWrapping="Wrap"  />
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </engineer:Control>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Grid Grid.Row="1" Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <Border x:Name="DeviceOutputSettings" Style="{DynamicResource PanelBorderStyle}" >
+                                    <StackPanel>
+                                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                            <Label Content="Power Output Settings" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                        </Border>
+                                        <Grid >
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="Voltage" Margin="{DynamicResource PanelItemMargin}" />
+                                            <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.PowerOutputSettings.Voltage, Mode=TwoWay, StringFormat=\{0:F1\}}" Minimum="12" Maximum="28" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.PowerOutputSettings.Voltage, StringFormat=\{0:F1\} V}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </Control>
+                                            <TextBlock Text="Power" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+                                            <Control Grid.Column="1" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.PowerOutputSettings.Power, Mode=TwoWay}" Minimum="10" Maximum="160" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.PowerOutputSettings.Power, StringFormat=\{0\} W}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </Control>
+                                            <TextBlock Text="Trim" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                                            <Control Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.PowerOutputSettings.Trim, Mode=TwoWay}" Minimum="-10" Maximum="10" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.PowerOutputSettings.Trim, StringFormat=\{0\} steps}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </Control>
+                                            <engineer:TextBlock Text="Pot Value" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+                                            <engineer:TextBlock Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" Text="{Binding Device.DeviceSettings.PowerOutputSettings.PotValue, StringFormat=\{0\} steps}" TextWrapping="Wrap" />
+                                            <engineer:TextBlock Text="DC Converter" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
+                                            <engineer:TextBlock Text="{Binding Device.DeviceSettings.PowerOutputSettings.IsDCConverterFitted, Converter={StaticResource BooleanToYesNoConverter}}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
+
+                                            <!--<Control Grid.Column="1" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <CheckBox IsChecked="{Binding Device.DeviceSettings.PowerOutputSettings.IsDCConverterFitted, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToYesNoConverter}, RelativeSource={RelativeSource Self}}"/>
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.PowerOutputSettings.IsDCConverterFitted, Converter={StaticResource BooleanToYesNoConverter}}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </Control>-->
+
+                                            <engineer:TextBlock Text="Save to Digital Pot" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}" Visibility="{Binding IsInEditMode, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}" />
+                                            <engineer:Control Grid.Column="1" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}" Visibility="{Binding IsInEditMode, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
+                                                <Control.Style>
+                                                    <Style TargetType="{x:Type Control}">
+                                                        <Style.Resources>
+                                                            <ControlTemplate x:Key="EditTemplate">
+                                                                <CheckBox IsChecked="{Binding Device.DeviceSettings.PowerOutputSettings.SaveToDigitalPot, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToYesNoConverter}, RelativeSource={RelativeSource Self}}"/>
+                                                            </ControlTemplate>
+                                                            <ControlTemplate x:Key="NormalTemplate">
+                                                                <TextBlock Text="{Binding Device.DeviceSettings.PowerOutputSettings.SaveToDigitalPot, Converter={StaticResource BooleanToYesNoConverter}}" TextWrapping="Wrap"  />
+                                                            </ControlTemplate>
+                                                        </Style.Resources>
+                                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Control.Style>
+                                            </engineer:Control>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="DeviceControls" Style="{DynamicResource PanelBorderStyle}" Grid.Row="1" >
+                                    <StackPanel>
+                                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                            <Label Content="Controls" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                        </Border>
+                                        <Grid >
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <Button Content="Sync Device Time" Margin="{DynamicResource PanelItemMargin}" Command="{Binding SyncDeviceTimeCommand, Mode=OneWay}" IsEnabled="{Binding IsAdminMode}"/>
+                                            <engineer:Button Content="Set Device to Firmware Update Mode" Margin="{DynamicResource PanelItemMargin}" Command="{Binding SetDeviceToFirmwareUpdateModeCommand, Mode=OneWay}" Grid.Row="1" Style="{DynamicResource AlertButton}"  />
+                                            <engineer:Button Content="Erase Internal Logs" Margin="{DynamicResource PanelItemMargin}" Command="{Binding EraseDeviceLogsCommand, Mode=OneWay}" Grid.Row="2" Style="{DynamicResource AlertButton}"  />
+                                            <engineer:Button Content="Save Factory Defaults" Command="{Binding SaveDeviceFactoryDefaultsCommand, Mode=OneWay}" Margin="{DynamicResource PanelItemMargin}" Style="{DynamicResource AlertButton}" Grid.Row="3"/>
+                                            <Button Content="Reset to Factory Defaults" Command="{Binding ResetDeviceToFactoryDefaultsCommand, Mode=OneWay}" Margin="{DynamicResource PanelItemMargin}" Style="{DynamicResource AlertButton}" Grid.Row="4" IsEnabled="{Binding IsAdminMode}"/>
+                                            <Button Content="Reset Device" Margin="{DynamicResource PanelItemMargin}" Command="{Binding ResetDeviceCommand, Mode=OneWay}" Grid.Row="5" Style="{DynamicResource AlertButton}" IsEnabled="{Binding IsAdminMode}"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                            <Border x:Name="DeviceAlertSettings" Style="{DynamicResource PanelBorderStyle}" Grid.Column="2">
+                                <StackPanel>
+                                    <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                        <Label Content="Alert Settings" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                    </Border>
+                                    <Grid >
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Alert Types" Margin="{DynamicResource PanelItemMargin}" />
+                                        <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <ComboBox ItemsSource="{Binding Source={local:EnumList {x:Type hardwareData:DeviceAlertTypes}}}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.AlertType, Mode=TwoWay}" IsEnabled="{Binding IsAdminMode}"/>
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.DeviceSettings.AlertSettings.AlertType}" TextWrapping="Wrap"  />
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </Control>
+                                        <TextBlock Text="Display Mode" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
+                                        <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <ComboBox ItemsSource="{Binding Source={local:EnumList {x:Type hardwareData:DisplayModes}}}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.DisplayMode, Mode=TwoWay}" IsEnabled="{Binding IsAdminMode}"/>
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.DeviceSettings.AlertSettings.DisplayMode}" TextWrapping="Wrap"  />
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </Control>
+                                        <TextBlock Text="System Mode" Margin="{DynamicResource PanelItemMargin}" Grid.Row="2" />
+                                        <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="2">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <ComboBox ItemsSource="{Binding Source={local:EnumList {x:Type hardwareData:SystemModes}}}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.SystemMode, Mode=TwoWay}" IsEnabled="{Binding IsAdminMode}"/>
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.DeviceSettings.AlertSettings.SystemMode, Converter={StaticResource EnumToEnumDescriptionConverter}}" TextWrapping="Wrap"/>
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </Control>
+                                        <TextBlock Text="Low Battery Alert Level" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+                                        <Control Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <ComboBox ItemsSource="{Binding DeviceLowBatteryAlertChoices}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.LowBatteryAlertLevel, Mode=TwoWay}" IsEnabled="{Binding IsAdminMode}"/>
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.DeviceSettings.AlertSettings.LowBatteryAlertLevel, StringFormat=\{0\} minutes}" TextWrapping="Wrap"  />
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </Control>
+                                        <TextBlock Text="Low Battery Alert Interval" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
+                                        <Control Grid.Column="1" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}">
+                                            <Control.Style>
+                                                <Style TargetType="{x:Type Control}">
+                                                    <Style.Resources>
+                                                        <ControlTemplate x:Key="EditTemplate">
+                                                            <ComboBox ItemsSource="{Binding DeviceLowBatteryAlertIntervalChoices}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.LowBatteryAlertInterval, Mode=TwoWay}" IsEnabled="{Binding IsAdminMode}"/>
+                                                        </ControlTemplate>
+                                                        <ControlTemplate x:Key="NormalTemplate">
+                                                            <TextBlock Text="{Binding Device.DeviceSettings.AlertSettings.LowBatteryAlertInterval, StringFormat=\{0\} seconds}" TextWrapping="Wrap"  />
+                                                        </ControlTemplate>
+                                                    </Style.Resources>
+                                                    <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Control.Style>
+                                        </Control>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Border x:Name="DeviceStatus" Grid.Row="1" Style="{DynamicResource PanelBorderStyle}" Grid.Column="2" >
+                                <StackPanel>
+                                    <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                        <Label Content="Status &amp; Parameters" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                    </Border>
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Device Time" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Device.DeviceSettings.DeviceTime}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="Internal Logs" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Device.AgentDeviceLog.InternalDeviceLogCount}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
+                                        <TextBlock Text="Temperature" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Grid.Column="1" Grid.Row="2" Text="{Binding Device.AgentDeviceLog.Status.Temperature, StringFormat=\{0\}°C}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="External Power Input" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Grid.Column="1" Grid.Row="3" Text="{Binding Device.AgentDeviceLog.IsExternalPowerInputApplied, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="Input Current" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Grid.Column="1" Grid.Row="4" Text="{Binding Device.AgentDeviceLog.PowerInput.Current, StringFormat=\{0:F2\} A}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="Input Voltage" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Grid.Column="1" Grid.Row="5" Text="{Binding Device.AgentDeviceLog.PowerInput.Voltage, StringFormat=\{0:F2\} V}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="Input Power" Grid.Row="6" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Grid.Column="1" Grid.Row="6" Text="{Binding Device.AgentDeviceLog.PowerInput.Power, StringFormat=\{0:F0\} W}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="Output Current" Grid.Row="7" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Grid.Column="1" Grid.Row="7" Text="{Binding Device.AgentDeviceLog.PowerOutput.Current, StringFormat=\{0:F2\} A}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="Output Voltage" Grid.Row="8" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Grid.Column="1" Grid.Row="8" Text="{Binding Device.AgentDeviceLog.PowerOutput.Voltage, StringFormat=\{0:F2\} V}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="Output Power" Grid.Row="9" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Grid.Column="1" Grid.Row="9" Text="{Binding Device.AgentDeviceLog.PowerOutput.Power, StringFormat=\{0:F0\} W}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="Charging Power" Grid.Row="10" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Grid.Column="1" Grid.Row="10" Text="{Binding Device.AgentDeviceLog.ChargingPower, StringFormat=\{0:F0\} W}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBlock Text="Status" Margin="{DynamicResource PanelItemMargin}" Grid.Row="11" />
+                                        <local:ToggleView Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="11">
+                                            <local:ToggleView.PrimaryContent>
+                                                <TextBlock Text="{Binding Device.AgentDeviceLog.Status.Status, Converter={StaticResource EnumToEnumDescriptionConverter}}" TextWrapping="Wrap" />
+                                            </local:ToggleView.PrimaryContent>
+                                            <local:ToggleView.AlternativeContent>
+                                                <TextBlock Text="{Binding Device.AgentDeviceLog.Status.StatusRaw, StringFormat=0x\{0:X4\}}" TextWrapping="Wrap" />
+                                            </local:ToggleView.AlternativeContent>
+                                        </local:ToggleView>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <local:BusyIndicator IsBusy="{Binding IsBusy}" Grid.RowSpan="2" d:IsHidden="True"/>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <fa:FontAwesome Icon="BatteryFull" FontSize="{DynamicResource PageTitleFontSize}" Margin="0,3,4,0"/>
+                        <TextBlock Text="Batteries" FontSize="{DynamicResource PageTitleFontSize}"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Batteries}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:BatteryInformationViewModel}">
+                                <local:BatteryInformation DataContext="{Binding}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

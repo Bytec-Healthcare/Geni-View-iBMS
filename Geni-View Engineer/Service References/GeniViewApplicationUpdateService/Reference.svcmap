@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="2cc33bc7-59d7-42ef-a38d-0cb4b192584a" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:61202/Services/GeniViewApplicationUpdateService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="GeniViewApplicationUpdateService.xsd" MetadataType="Schema" ID="b3349aad-549f-45f1-a495-c9e05af6b0d4" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewApplicationUpdateService.svc?xsd=xsd2" />
+    <MetadataFile FileName="GeniViewApplicationUpdateService1.xsd" MetadataType="Schema" ID="4e469170-771e-4968-9572-5fe74b7ce65f" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewApplicationUpdateService.svc?xsd=xsd3" />
+    <MetadataFile FileName="GeniViewApplicationUpdateService2.xsd" MetadataType="Schema" ID="c185366d-a29e-4af5-922c-5e4a3f038b5f" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewApplicationUpdateService.svc?xsd=xsd0" />
+    <MetadataFile FileName="GeniViewApplicationUpdateService3.xsd" MetadataType="Schema" ID="759298f6-6481-4c7c-8f7f-a113f7e0513c" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewApplicationUpdateService.svc?xsd=xsd1" />
+    <MetadataFile FileName="GeniViewApplicationUpdateService.wsdl" MetadataType="Wsdl" ID="5ed1dce1-1bfc-4caf-bdbd-1bb3a655b493" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewApplicationUpdateService.svc?wsdl" />
+    <MetadataFile FileName="GeniViewApplicationUpdateService.disco" MetadataType="Disco" ID="facb80fb-bccd-4b19-aac3-2c238ef8880a" SourceId="1" SourceUrl="http://localhost:61202/Services/GeniViewApplicationUpdateService.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

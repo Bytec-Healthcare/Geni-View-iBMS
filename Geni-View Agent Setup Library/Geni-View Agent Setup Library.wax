@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-16"?>
+<Configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <DeployedProjects>
+    <string>Geni-View Agent\Geni-View Agent.csproj</string>
+  </DeployedProjects>
+  <DirectoryMappings>
+    <Item Key="" Value="GVAGENTINSTALLFOLDER" />
+  </DirectoryMappings>
+  <FileMappings>
+    <Item Key="EntityFramework.dll" Value="GVA_EntityFramework.dll" />
+    <Item Key="EntityFramework.SqlServer.dll" Value="GVA_EntityFramework.SqlServer.dll" />
+    <Item Key="EntityFramework.SqlServerCompact.dll" Value="GVA_EntityFramework.SqlServerCompact.dll" />
+    <Item Key="HidSharp.dll" Value="GVA_HidSharp.dll" />
+    <Item Key="System.Data.SqlServerCe.dll" Value="GVA_System.Data.SqlServerCe.dll" />
+    <Item Key="NLog.dll" Value="GVA_NLog.dll" />
+    <Item Key="GeniView.Agent.exe" Value="GVA_GeniView.Agent.exe" />
+    <Item Key="GeniView.Agent.exe.config" Value="GVA_GeniView.Agent.exe.config" />
+    <Item Key="GeniView.Data.dll" Value="GVA_GeniView.Data.dll" />
+    <Item Key="GeniView.Hardware.dll" Value="GVA_GeniView.Hardware.dll" />
+    <Item Key="GeniView.Hardware.Service.dll" Value="GVA_GeniView.Hardware.Service.dll" />
+    <Item Key="NLog.config" Value="GVA_NLog.config" />
+  </FileMappings>
+  <DeploySymbols>false</DeploySymbols>
+  <DeployLocalizations>true</DeployLocalizations>
+  <DeployExternalLocalizations>false</DeployExternalLocalizations>
+</Configuration>

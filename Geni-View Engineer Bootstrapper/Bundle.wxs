@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:util="http://schemas.microsoft.com/wix/UtilExtension" xmlns:bal="http://schemas.microsoft.com/wix/BalExtension">
+  <Bundle Name="!(bind.packageName.GeniViewMSI)" Version="!(bind.packageVersion.GeniViewMSI)" Manufacturer="!(bind.packageManufacturer.GeniViewMSI)" UpgradeCode="332d07f7-3737-4075-94f5-bee31f212100" IconSourceFile="gv_icon.ico">
+    <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.RtfLicense">
+      <bal:WixStandardBootstrapperApplication LogoFile="gv_icon.png" LicenseFile="eula.rtf"/>
+    </BootstrapperApplicationRef>
+
+    <Variable Name="InstallFolder" Type="string" bal:Overridable="yes" Value="[ProgramFilesFolder]"/>
+
+    <Chain>
+      <!-- TODO: Define the list of chained packages. -->
+      <PackageGroupRef Id="SQLServerCompact_4.0" />
+      <MsiPackage SourceFile="$(var.Geni-View Engineer Setup.TargetDir)Geni-View Engineer.msi" Id="GeniViewMSI" >
+        <MsiProperty Name="ROOTINSTALLFOLDER" Value="[InstallFolder]" />
+      </MsiPackage>
+    </Chain>
+  </Bundle>
+
+  <Fragment>
+    <util:RegistrySearch Root="HKLM" Key="SOFTWARE\Microsoft\Microsoft SQL Server Compact Edition\v4.0"
+                         Value="Version" Win64="no"
+                         Result="value" Variable="SqlCe40Version"/>
+
+    <PackageGroup Id="SQLServerCompact_4.0">
+      <ExePackage Id="SQLServerCompact_4.0_x86"
+                  Cache="no" Compressed="no" Vital="yes" Permanent="yes"
+                  SourceFile="$(var.TargetDir)SSCERuntime_x86-ENU.exe"
+                  DownloadUrl="http://go.microsoft.com/fwlink/?LinkID=253117"
+                  DetectCondition='NOT VersionNT64 AND SqlCe40Version >= v4.0.8876.1'
+                  InstallCommand="/i /q"
+                  InstallCondition="NOT VersionNT64"/>
+      <ExePackage Id="SQLServerCompact_4.0_x64"
+                  Cache="no" Compressed="no" Vital="yes" Permanent="yes"
+                  SourceFile="$(var.TargetDir)SSCERuntime_x64-ENU.exe"
+                  DownloadUrl="http://go.microsoft.com/fwlink/?LinkID=253118"
+                  InstallCommand="/i /q"
+                  InstallCondition="VersionNT64"
+                  DetectCondition='VersionNT64 AND SqlCe40Version >= v4.0.8876.1'/>
+    </PackageGroup>
+  </Fragment>
+</Wix>

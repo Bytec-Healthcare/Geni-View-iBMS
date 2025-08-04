@@ -1,0 +1,533 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Event" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service.Repository" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service" />
+  <xs:element name="GetPhysicallyConnectedDevices">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPhysicallyConnectedDevicesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="GetPhysicallyConnectedDevicesResult" nillable="true" type="q1:ArrayOfDevice" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDevices">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDevicesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="GetDevicesResult" nillable="true" type="q2:ArrayOfDevice" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAgentDeviceData">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q3:Device" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAgentDeviceDataResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="GetAgentDeviceDataResult" nillable="true" type="q4:Device" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActiveDeviceEvents">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q5:Device" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActiveDeviceEventsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Event" minOccurs="0" name="GetActiveDeviceEventsResult" nillable="true" type="q6:ArrayOfDeviceEvent" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ExecuteDeviceCommand">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q7:Device" />
+        <xs:element minOccurs="0" name="command" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ExecuteDeviceCommandResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ExecuteDeviceCommandResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBatteryServiceSettings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q8:Device" />
+        <xs:element minOccurs="0" name="bay" type="xs:int" />
+        <xs:element minOccurs="0" name="serviceInterval" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBatteryServiceSettingsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceToFirmwareUpdateMode">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q9:Device" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceToFirmwareUpdateModeResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceChargingMode">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="securityToken" nillable="true" type="xs:string" />
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q10:Device" />
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="mode" type="q11:ChargingDischargingModes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceChargingModeResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceDischargingMode">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="securityToken" nillable="true" type="xs:string" />
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q12:Device" />
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="mode" type="q13:ChargingDischargingModes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceDischargingModeResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDevicePowerOutputSettings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q14:Device" />
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="settings" nillable="true" type="q15:DevicePowerOutputSettings" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDevicePowerOutputSettingsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBatteryStateOfChargeSettings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q16:Device" />
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="settings" nillable="true" type="q17:BatteryStateOfChargeSettings" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBatteryStateOfChargeSettingsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceDateTime">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q18:Device" />
+        <xs:element minOccurs="0" name="dateTime" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceDateTimeResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceStandbySettings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q19:Device" />
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="settings" nillable="true" type="q20:DeviceStandbySettings" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceStandbySettingsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceUserInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q21:Device" />
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="info" nillable="true" type="q22:DeviceUserInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceUserInfoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceSystemInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q23:Device" />
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="info" nillable="true" type="q24:DeviceSystemInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceSystemInfoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceAlertSettings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q25:Device" />
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="settings" nillable="true" type="q26:DeviceAlertSettings" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceAlertSettingsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceBargraphDimming">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q27:Device" />
+        <xs:element minOccurs="0" name="enable" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceBargraphDimmingResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceBayCount">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="securityToken" nillable="true" type="xs:string" />
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q28:Device" />
+        <xs:element minOccurs="0" name="bays" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceBayCountResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceLoggingInterval">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="securityToken" nillable="true" type="xs:string" />
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q29:Device" />
+        <xs:element minOccurs="0" name="time" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetDeviceLoggingIntervalResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SaveDeviceFactoryDefaults">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="securityToken" nillable="true" type="xs:string" />
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q30:Device" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SaveDeviceFactoryDefaultsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResetDeviceToFactoryDefaults">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q31:Device" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResetDeviceToFactoryDefaultsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResetDevice">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="securityToken" nillable="true" type="xs:string" />
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q32:Device" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResetDeviceResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EraseBatteryLogs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="securityToken" nillable="true" type="xs:string" />
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q33:Device" />
+        <xs:element minOccurs="0" name="bay" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EraseBatteryLogsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EraseDeviceLogs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="securityToken" nillable="true" type="xs:string" />
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q34:Device" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EraseDeviceLogsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoggedDevices">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoggedDevicesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="GetLoggedDevicesResult" nillable="true" type="q35:ArrayOfDevice" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDeviceEvents">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q36:Device" />
+        <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service.Repository" minOccurs="0" name="filters" nillable="true" type="q37:DeviceDataFilters" />
+        <xs:element minOccurs="0" name="page" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDeviceEventsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Event" minOccurs="0" name="GetDeviceEventsResult" nillable="true" type="q38:ArrayOfDeviceEvent" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetInternalDeviceLogs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q39:Device" />
+        <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service.Repository" minOccurs="0" name="filters" nillable="true" type="q40:DeviceDataFilters" />
+        <xs:element minOccurs="0" name="page" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetInternalDeviceLogsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="GetInternalDeviceLogsResult" nillable="true" type="q41:ArrayOfInternalDeviceLog" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoggedBatteries">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoggedBatteriesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="GetLoggedBatteriesResult" nillable="true" type="q42:ArrayOfBattery" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetInternalBatteryLogs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="battery" nillable="true" type="q43:Battery" />
+        <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service.Repository" minOccurs="0" name="filters" nillable="true" type="q44:DeviceDataFilters" />
+        <xs:element minOccurs="0" name="page" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetInternalBatteryLogsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="GetInternalBatteryLogsResult" nillable="true" type="q45:ArrayOfInternalBatteryLog" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDeviceDataRepositoryStats">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q46:Device" />
+        <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="battery" nillable="true" type="q47:Battery" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDeviceDataRepositoryStatsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service.Repository" minOccurs="0" name="GetDeviceDataRepositoryStatsResult" nillable="true" type="q48:DeviceDataRepositoryStats" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteDeviceDataRepository">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteDeviceDataRepositoryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="DeleteDeviceDataRepositoryResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDeviceChartsData">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q49:Device" />
+        <xs:element minOccurs="0" name="from" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="to" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="page" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDeviceChartsDataResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service.Repository" minOccurs="0" name="GetDeviceChartsDataResult" nillable="true" type="q50:DeviceChartDataModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAgentSettings">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAgentSettingsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" minOccurs="0" name="GetAgentSettingsResult" nillable="true" type="q51:AgentSettings" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SaveAgentSettings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/GeniView.Data.Agent" minOccurs="0" name="settings" nillable="true" type="q52:AgentSettings" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SaveAgentSettingsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResetAgentSettings">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResetAgentSettingsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="StartAgentServices">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="StartAgentServicesResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="StopAgentServices">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="StopAgentServicesResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAgentServiceStatuses">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAgentServiceStatusesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/GeniView.Hardware.Service" minOccurs="0" name="GetAgentServiceStatusesResult" nillable="true" type="q53:ArrayOfAgentServiceStatusInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeviceChangedCallback">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q54:Device" />
+        <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="eventType" type="q55:DeviceChangedEventTypes" />
+        <xs:element xmlns:q56="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="allDevices" nillable="true" type="q56:ArrayOfDevice" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AgentDeviceDataAvailableCallback">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q57="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware" minOccurs="0" name="device" nillable="true" type="q57:Device" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActiveDeviceEventsChangedCallback">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q58="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Event" minOccurs="0" name="addedEvents" nillable="true" type="q58:ArrayOfDeviceEvent" />
+        <xs:element xmlns:q59="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Event" minOccurs="0" name="removedEvents" nillable="true" type="q59:ArrayOfDeviceEvent" />
+        <xs:element xmlns:q60="http://schemas.datacontract.org/2004/07/GeniView.Data.Hardware.Event" minOccurs="0" name="allEvents" nillable="true" type="q60:ArrayOfDeviceEvent" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

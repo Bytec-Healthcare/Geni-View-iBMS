@@ -1,0 +1,317 @@
+﻿<UserControl
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GeniView.Engineer.View"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit" x:Class="GeniView.Engineer.View.DeviceLogs"
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="860">
+    <UserControl.Resources>
+        <local:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <local:BooleanToStringConverter x:Key="BooleanToOnOffConverter" FalseValue="Off" TrueValue="On" NullValue="Unknown"/>
+        <local:NumberToPercentageConverter x:Key="NumberToPercentageConverter"/>
+    </UserControl.Resources>
+    <UserControl.DataContext>
+        <Binding Mode="OneWay" Path="DeviceLogsViewModel" Source="{StaticResource ViewModelLocator}"/>
+    </UserControl.DataContext>
+    <Grid x:Name="LayoutRoot" >
+        <Grid x:Name="DeviceLogsInfo">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Border Style="{DynamicResource PageTitlePanelBorderStyle}">
+                <Label Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" Content="Device Logs Information" />
+            </Border>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <Grid  Grid.IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="LogStatsInfo" Style="{DynamicResource PanelBorderStyle}" MinWidth="420">
+                        <StackPanel>
+                            <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="Logging Statistics" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}"/>
+                                    <Button x:Name="RefreshDataButton" Content="Refresh" VerticalAlignment="Center" Margin="5,0" Command="{Binding RefreshDataCommand, Mode=OneWay}" Grid.Column="1"/>
+                                </Grid>
+                            </Border>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Filter by Device" Margin="{DynamicResource PanelItemMargin}" />
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding DevicesForDataStatsFilter}" SelectedItem="{Binding SelectedDeviceForDataStatsFilter, Mode=TwoWay}" Margin="{DynamicResource PanelItemMargin}"/>
+                                <TextBlock Text="Filter by Battery" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding BatteriesForDataStatsFilter}" SelectedItem="{Binding SelectedBatteryForDataStatsFilter, Mode=TwoWay}" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1"/>
+                                <Separator Grid.Row="2" Grid.ColumnSpan="2" Margin="{DynamicResource PanelItemMargin}"/>
+                            </Grid>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Logged Devices" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Text="{Binding DeviceDataRepositoryStats.LoggedDeviceCount}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Logged Batteries" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Text="{Binding DeviceDataRepositoryStats.LoggedBatteryCount}" Grid.Row="1" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Oldest Agent Device Log" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="2" Text="{Binding DeviceDataRepositoryStats.OldestAgentBatteryLogDate}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Newest Agent Device Log" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="3" Text="{Binding DeviceDataRepositoryStats.NewestAgentDeviceLogDate}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Total Agent Device Logs in Cache" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="4" Text="{Binding DeviceDataRepositoryStats.TotalAgentDeviceLogsCount}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Total Agent Device Logs in Cloud" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}" />
+                                <Grid Grid.Column="1" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ProgressLabelColumn"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding DeviceDataRepositoryStats.TotalAgentDeviceLogsInCloudCount, TargetNullValue=N/A}" TextWrapping="Wrap" Padding="0,0,5,0" />
+                                    <ProgressBar Grid.Column="1" Maximum="{Binding DeviceDataRepositoryStats.TotalAgentDeviceLogsCount}" Value="{Binding DeviceDataRepositoryStats.TotalAgentDeviceLogsInCloudCount}" Visibility="{Binding DeviceDataRepositoryStats.TotalAgentDeviceLogsInCloudCount, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource NumberToPercentageConverter}">
+                                                <Binding Path="DeviceDataRepositoryStats.TotalAgentDeviceLogsInCloudCount"/>
+                                                <Binding Path="DeviceDataRepositoryStats.TotalAgentDeviceLogsCount"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </Grid>
+                                <TextBlock Text="Oldest Internal Device Log" Grid.Row="6" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="6" Text="{Binding DeviceDataRepositoryStats.OldestInternalDeviceLogDate}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Newest Internal Device Log" Grid.Row="7" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="7" Text="{Binding DeviceDataRepositoryStats.NewestInternalDeviceLogDate}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Total Internal Device Logs on Device" Grid.Row="8" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="8" Text="{Binding DeviceDataRepositoryStats.TotalInternalDeviceLogsOnDeviceCount, TargetNullValue=N/A}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Total Internal Device Logs in Cache" Grid.Row="9" Margin="{DynamicResource PanelItemMargin}" />
+                                <Grid Grid.Column="1" Grid.Row="9"  Margin="{DynamicResource PanelItemMargin}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ProgressLabelColumn"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding DeviceDataRepositoryStats.TotalInternalDeviceLogsCount}" TextWrapping="Wrap" Margin="0,0,5,0" />
+                                    <ProgressBar Grid.Column="1" Maximum="{Binding DeviceDataRepositoryStats.TotalInternalDeviceLogsOnDeviceCount}" Value="{Binding DeviceDataRepositoryStats.TotalInternalDeviceLogsCount}" Visibility="{Binding DeviceDataRepositoryStats.TotalInternalDeviceLogsOnDeviceCount, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource NumberToPercentageConverter}">
+                                                <Binding Path="DeviceDataRepositoryStats.TotalInternalDeviceLogsCount"/>
+                                                <Binding Path="DeviceDataRepositoryStats.TotalInternalDeviceLogsOnDeviceCount"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </Grid>
+                                <TextBlock Text="Total Internal Device Logs in Cloud" Grid.Row="10" Margin="{DynamicResource PanelItemMargin}" />
+                                <Grid Grid.Column="1" Grid.Row="10"  Margin="{DynamicResource PanelItemMargin}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ProgressLabelColumn"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding DeviceDataRepositoryStats.TotalInternalDeviceLogsInCloudCount, TargetNullValue=N/A}" TextWrapping="Wrap" Margin="0,0,5,0" />
+                                    <ProgressBar Grid.Column="1" Maximum="{Binding DeviceDataRepositoryStats.TotalInternalDeviceLogsOnDeviceCount}" Value="{Binding DeviceDataRepositoryStats.TotalInternalDeviceLogsInCloudCount}" Visibility="{Binding DeviceDataRepositoryStats.TotalInternalDeviceLogsInCloudCount, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource NumberToPercentageConverter}">
+                                                <Binding Path="DeviceDataRepositoryStats.TotalInternalDeviceLogsInCloudCount"/>
+                                                <Binding Path="DeviceDataRepositoryStats.TotalInternalDeviceLogsOnDeviceCount"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </Grid>
+                                <TextBlock Text="Oldest Agent Battery Log" Grid.Row="11" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="11" Text="{Binding DeviceDataRepositoryStats.OldestAgentDeviceLogDate}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Newest Agent Battery Log" Grid.Row="12" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="12" Text="{Binding DeviceDataRepositoryStats.NewestAgentBatteryLogDate}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Total Agent Battery Logs in Cache" Grid.Row="13" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="13" Text="{Binding DeviceDataRepositoryStats.TotalAgentBatteryLogsCount}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Total Agent Battery Logs in Cloud" Grid.Row="14" Margin="{DynamicResource PanelItemMargin}" />
+                                <Grid Grid.Column="1" Grid.Row="14"  Margin="{DynamicResource PanelItemMargin}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ProgressLabelColumn"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding DeviceDataRepositoryStats.TotalAgentBatteryLogsInCloudCount, TargetNullValue=N/A}" TextWrapping="Wrap" Margin="0,0,5,0" />
+                                    <ProgressBar Grid.Column="1" Maximum="{Binding DeviceDataRepositoryStats.TotalAgentBatteryLogsCount}" Value="{Binding DeviceDataRepositoryStats.TotalAgentBatteryLogsInCloudCount}" Visibility="{Binding DeviceDataRepositoryStats.TotalAgentBatteryLogsInCloudCount, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource NumberToPercentageConverter}">
+                                                <Binding Path="DeviceDataRepositoryStats.TotalAgentBatteryLogsInCloudCount"/>
+                                                <Binding Path="DeviceDataRepositoryStats.TotalAgentBatteryLogsCount"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </Grid>
+                                <TextBlock Text="Oldest Internal Battery Log" Grid.Row="15" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="15" Text="{Binding DeviceDataRepositoryStats.OldestInternalBatteryLogDate}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Newest Internal Battery Log" Grid.Row="16" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="16" Text="{Binding DeviceDataRepositoryStats.NewestInternalBatteryLogDate}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Total Internal Battery Logs on Battery" Grid.Row="17" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="17" Text="{Binding DeviceDataRepositoryStats.TotalInternalBatteryLogsOnBatteryCount, TargetNullValue=N/A}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Total Internal Battery Logs in Cache" Grid.Row="18" Margin="{DynamicResource PanelItemMargin}" />
+                                <Grid Grid.Column="1" Grid.Row="18" Margin="{DynamicResource PanelItemMargin}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ProgressLabelColumn"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding DeviceDataRepositoryStats.TotalInternalBatteryLogsCount}" TextWrapping="Wrap" Margin="0,0,5,0" />
+                                    <ProgressBar Grid.Column="1" Maximum="{Binding DeviceDataRepositoryStats.TotalInternalBatteryLogsOnBatteryCount}" Value="{Binding DeviceDataRepositoryStats.TotalInternalBatteryLogsCount}" Visibility="{Binding DeviceDataRepositoryStats.TotalInternalBatteryLogsOnBatteryCount, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource NumberToPercentageConverter}">
+                                                <Binding Path="DeviceDataRepositoryStats.TotalInternalBatteryLogsCount"/>
+                                                <Binding Path="DeviceDataRepositoryStats.TotalInternalBatteryLogsOnBatteryCount"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </Grid>
+                                <TextBlock Text="Total Internal Battery Logs in Cloud" Grid.Row="19" Margin="{DynamicResource PanelItemMargin}" />
+                                <Grid Grid.Column="1" Grid.Row="19" Margin="{DynamicResource PanelItemMargin}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ProgressLabelColumn"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding DeviceDataRepositoryStats.TotalInternalBatteryLogsInCloudCount, TargetNullValue=N/A}" TextWrapping="Wrap" Margin="0,0,5,0" />
+                                    <ProgressBar Grid.Column="1" Maximum="{Binding DeviceDataRepositoryStats.TotalInternalBatteryLogsOnBatteryCount}" Value="{Binding DeviceDataRepositoryStats.TotalInternalBatteryLogsInCloudCount}" Visibility="{Binding DeviceDataRepositoryStats.TotalInternalBatteryLogsInCloudCount, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource NumberToPercentageConverter}">
+                                                <Binding Path="DeviceDataRepositoryStats.TotalInternalBatteryLogsInCloudCount"/>
+                                                <Binding Path="DeviceDataRepositoryStats.TotalInternalBatteryLogsOnBatteryCount"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </Grid>
+                                <TextBlock Text="Agent Device Data Logging" Grid.Row="20" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="20" Text="{Binding DeviceDataRepositoryStats.AgentDeviceDataLoggingEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Agent Device Data Logging Interval" Grid.Row="21" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="21" Text="{Binding DeviceDataRepositoryStats.AgentDeviceDataLoggingIntervalSeconds, StringFormat=\{0\} seconds}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Internal Device Log Retrieval" Grid.Row="22" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="22" Text="{Binding DeviceDataRepositoryStats.InternalDeviceLogRetrievalEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Internal Device Log Retrieval Interval" Grid.Row="23" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="23" Text="{Binding DeviceDataRepositoryStats.InternalDeviceLogRetrievalIntervalMinutes, StringFormat=\{0\} minutes}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Text="Log File Size" Grid.Row="24" Margin="{DynamicResource PanelItemMargin}" />
+                                <TextBlock Grid.Column="1" Grid.Row="24" Text="{Binding DeviceDataRepositoryStats.LogFileSizeKiloBytes, StringFormat=\{0:N0\} KB}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                                <Button Grid.Row="25" Content="Reset Log Cache" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Command="{Binding DeleteDeviceDataRepositoryCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}"  />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Border x:Name="DeviceLogExport" Style="{DynamicResource PanelBorderStyle}">
+                                <StackPanel>
+                                    <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                        <Label Content="Export Internal Device Logs" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                    </Border>
+                                    <Grid >
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Device" Margin="{DynamicResource PanelItemMargin}" />
+                                        <ComboBox Grid.Column="1" ItemsSource="{Binding DevicesForDataExport}" SelectedItem="{Binding SelectedDeviceForDataExport, Mode=TwoWay}" Margin="{DynamicResource PanelItemMargin}"/>
+                                        <TextBlock Text="Filter by Date" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+                                        <CheckBox x:Name="DeviceLogsFilterByDateCheckbox" Grid.Column="1" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" IsChecked="{Binding DeviceLogExportSettings.FilterByDate, Mode=TwoWay}"/>
+                                        <TextBlock Text="From" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                                        <xctk:DateTimePicker Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" Value="{Binding DeviceLogExportSettings.FromDate, Mode=TwoWay}" IsEnabled="{Binding IsChecked, ElementName=DeviceLogsFilterByDateCheckbox}" Foreground="{DynamicResource MainForeground}"/>
+                                        <TextBlock Text="Until" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+                                        <xctk:DateTimePicker Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" Value="{Binding DeviceLogExportSettings.ToDate, Mode=TwoWay}" IsEnabled="{Binding IsChecked, ElementName=DeviceLogsFilterByDateCheckbox}" Foreground="{DynamicResource MainForeground}"/>
+                                        <TextBlock Text="Max Logs" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBox Grid.Column="1" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" Grid.Row="4" Text="{Binding DeviceLogExportSettings.MaxLogs, Mode=TwoWay}" />
+                                        <Button Grid.Row="5" Content="Export" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Command="{Binding ExportInternalDeviceLogsCommand, Mode=OneWay}"  />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Border x:Name="BatteryLogExport" Grid.Row="1" Style="{DynamicResource PanelBorderStyle}">
+                                <StackPanel>
+                                    <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                        <Label Content="Export Internal Battery Logs" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                    </Border>
+                                    <Grid >
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Battery" Margin="{DynamicResource PanelItemMargin}" />
+                                        <ComboBox Grid.Column="2" ItemsSource="{Binding BatteriesForDataExport}" SelectedItem="{Binding SelectedBatteryForDataExport, Mode=TwoWay}" Margin="{DynamicResource PanelItemMargin}"/>
+                                        <TextBlock Text="Filter by Date" Grid.Row="1" Margin="{DynamicResource PanelItemMargin}" />
+                                        <CheckBox x:Name="BatteryLogsFilterByDateCheckbox" Grid.Column="2" Grid.Row="1" IsChecked="{Binding BatteryLogExportSettings.FilterByDate, Mode=TwoWay}" Margin="{DynamicResource PanelItemMargin}"/>
+                                        <TextBlock Text="From" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                                        <xctk:DateTimePicker Grid.Column="2" Grid.Row="2" Value="{Binding BatteryLogExportSettings.FromDate, Mode=TwoWay}" IsEnabled="{Binding IsChecked, ElementName=BatteryLogsFilterByDateCheckbox}" Foreground="{DynamicResource MainForeground}" Margin="{DynamicResource PanelItemMargin}"/>
+                                        <TextBlock Text="Until" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
+                                        <xctk:DateTimePicker Grid.Column="2" Grid.Row="3" Value="{Binding BatteryLogExportSettings.ToDate, Mode=TwoWay}" IsEnabled="{Binding IsChecked, ElementName=BatteryLogsFilterByDateCheckbox}" Foreground="{DynamicResource MainForeground}" Margin="{DynamicResource PanelItemMargin}"/>
+                                        <TextBlock Text="Max Logs" Grid.Row="4" VerticalAlignment="Top" Margin="{DynamicResource PanelItemMargin}" />
+                                        <TextBox Grid.Column="2" TextWrapping="Wrap" Grid.Row="4" Text="{Binding BatteryLogExportSettings.MaxLogs, Mode=TwoWay}" VerticalAlignment="Top" Margin="{DynamicResource PanelItemMargin}" />
+                                        <Button Grid.Row="5" Content="Export" Grid.Column="2" Command="{Binding ExportInternalBatteryLogsCommand, Mode=OneWay}" Margin="{DynamicResource PanelItemMargin}"  />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+        <local:ServiceConnectionIndicator Visibility="{Binding IsServiceOffline, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}"/>
+        <local:BusyIndicator Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}" d:IsHidden="True" />
+    </Grid>
+</UserControl>
