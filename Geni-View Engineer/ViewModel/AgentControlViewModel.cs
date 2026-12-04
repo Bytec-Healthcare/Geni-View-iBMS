@@ -1,7 +1,7 @@
 ﻿using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.CommandWpf;
 using GeniView.Data.Hardware;
-using GeniView.Engineer.GeniViewAgentCommunicationService;
+using GeniView.Hardware.Service;
 using GeniView.Engineer.Model;
 using GeniView.Engineer.Service;
 using NLog;
@@ -37,22 +37,22 @@ namespace GeniView.Engineer.ViewModel
                     new AgentServiceStatusInfo()
                     {
                         Name = "Service 1",
-                        Status = GeniViewAgentCommunicationService.TaskStatus.Started
+                        Status = GeniView.Hardware.Service.TaskStatus.Started
                     },
                     new AgentServiceStatusInfo()
                     {
                         Name = "Service 2",
-                        Status = GeniViewAgentCommunicationService.TaskStatus.Started
+                        Status = GeniView.Hardware.Service.TaskStatus.Started
                     },
                     new AgentServiceStatusInfo()
                     {
                         Name = "Service 3",
-                        Status = GeniViewAgentCommunicationService.TaskStatus.Stopping
+                        Status = GeniView.Hardware.Service.TaskStatus.Stopping
                     },
                     new AgentServiceStatusInfo()
                     {
                         Name = "Service 4",
-                        Status = GeniViewAgentCommunicationService.TaskStatus.Stopped
+                        Status = GeniView.Hardware.Service.TaskStatus.Stopped
                     },
                 };
 #endif

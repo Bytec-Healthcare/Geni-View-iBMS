@@ -4,11 +4,9 @@ using GeniView.Data.Hardware.Event;
 using GeniView.Hardware.Service.Agent;
 using GeniView.Hardware.Service.Repository;
 using NLog;
-using NLog.Config;
-using NLog.Targets;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
+using CoreWCF;
 
 namespace GeniView.Hardware.Service.Communication
 {
@@ -33,19 +31,6 @@ namespace GeniView.Hardware.Service.Communication
             _callbackContract = OperationContext.Current.GetCallbackChannel<IAgentCommunicationServiceCallbackContract>();
 
 #if DEBUG
-            // Nlog config for debug environment using WCF Service Host.
-            var config = new LoggingConfiguration();
-
-            var debuggerTarget = new DebuggerTarget();
-            debuggerTarget.Layout = "${longdate} ${uppercase:${level}} ${logger:shortName=true}: ${message} ${exception:format=tostring}";
-            config.AddTarget("debugger", debuggerTarget);
-
-            var rule = new LoggingRule("*", LogLevel.Info, debuggerTarget);
-            config.LoggingRules.Add(rule);
-
-            LogManager.Configuration = config;
-
-            // Start system monitor service.
             AgentServicesManager.Instance.StartServices();
 #endif
 

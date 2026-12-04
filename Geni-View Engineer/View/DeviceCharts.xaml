@@ -52,7 +52,11 @@
                 <Label Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" Content="Device Charts" />
             </Border>
             <Border Grid.Row="1" Style="{DynamicResource PanelBorderStyle}" >
-                <StackPanel>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
                     <Border Style="{DynamicResource PanelTitleBorderStyle}">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -63,7 +67,7 @@
                             <ToggleButton x:Name="LiveModeButton" Grid.Column="1" Margin="5,3" IsChecked="{Binding IsLiveMode, Mode=TwoWay}" Content="{Binding IsLiveMode, Converter={StaticResource BooleanToLiveToggleConverter}, FallbackValue=Live Mode, StringFormat=Mode \{0\}}" Padding="5,1"/>
                         </Grid>
                     </Border>
-                    <Grid Margin="5" >
+                    <Grid Margin="5" Grid.Row="1">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition/>
@@ -99,12 +103,12 @@
                                 <CheckBox Content="CheckBox"/>
                             </UniformGrid>
                         </Grid>
-                        <oxy:PlotView x:Name="DevicePlot" Height="500" Model="{Binding DeviceChartPlotModel}" Grid.Row="1" Margin="{DynamicResource PanelMargin}" />
+                        <oxy:PlotView x:Name="DevicePlot" Model="{Binding DeviceChartPlotModel}" Grid.Row="1" Margin="{DynamicResource PanelMargin}" />
                         <Grid x:Name="NoDataIndicator" Background="White" Margin="{DynamicResource PanelMargin}" Grid.Row="1">
                             <TextBlock Text="No data to display" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18.667" FontWeight="Bold"/>
                         </Grid>
                     </Grid>
-                </StackPanel>
+                </Grid>
             </Border>
         </Grid>
         <local:ServiceConnectionIndicator Visibility="{Binding IsServiceOffline, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}"/>

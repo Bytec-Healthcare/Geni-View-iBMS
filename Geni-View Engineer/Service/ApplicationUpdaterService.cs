@@ -1,5 +1,4 @@
-﻿using GeniView.Engineer.GeniViewApplicationUpdateService;
-using GeniView.Engineer.Model;
+﻿using GeniView.Engineer.Model;
 using NLog;
 using System;
 using System.Diagnostics;
@@ -128,35 +127,10 @@ namespace GeniView.Engineer.Service
 
         private ApplicationUpdate CheckForUpdate()
         {
-            try
-            {
-                using (ApplicationUpdateServiceClient client = new ApplicationUpdateServiceClient())
-                {
-                    var currentVersion = Assembly.GetEntryAssembly().GetName().Version;
-
-                    _logger.Info($"Checking for application update. Current version is {currentVersion}.");
-
-                    var appUpdate = client.CheckForUpdate(APP_ID, currentVersion);
-
-                    if (appUpdate != null)
-                        _logger.Info($"Checking for application update. New update available with version {appUpdate.LatestVersion}.");
-                    else
-                    {
-                        _logger.Info("Checking for application update. No update available.");
-
-                        // Cleanup update folder.
-                        CleanupDownloadDirectory();
-                    }
-
-                    return appUpdate;
-                }
-            }
-            catch (Exception ex)
-            {
-                _logger.Error(ex, $"Checking for application update failed.");
-
-                throw;
-            }
+            var currentVersion = Assembly.GetEntryAssembly().GetName().Version;
+            _logger.Info($"Application update checks are not available in this build. Current version is {currentVersion}.");
+            CleanupDownloadDirectory();
+            return null;
         }
 
         private void CleanupDownloadDirectory()
@@ -258,5 +232,12 @@ namespace GeniView.Engineer.Service
                 throw;
             }
         }
+    }
+
+    public class ApplicationUpdate
+    {
+        public string LatestVersion { get; set; }
+        public string ReleaseNotes { get; set; }
+        public string DownloadAddress { get; set; }
     }
 }

@@ -56,6 +56,7 @@
                     </VisualState>
                 </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
+            <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
             <Grid x:Name="BatteryInfo" Grid.IsSharedSizeScope="True">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -426,6 +427,7 @@
                     </StackPanel>
                 </Border>
             </Grid>
+            </Viewbox>
             <Border x:Name="EmptyBayIndicator"  Visibility="{Binding IsDeviceBayEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" Style="{DynamicResource PanelBorderStyle}" Margin="{DynamicResource PanelOverlayMargin}" d:IsHidden="True">
                 <TextBlock Text="Bay is empty" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18.667" FontWeight="Bold"/>
             </Border>

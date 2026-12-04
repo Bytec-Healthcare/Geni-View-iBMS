@@ -5,18 +5,18 @@
         <Setter Property="Control.Template">
             <Setter.Value>
                 <ControlTemplate>
-                    <Rectangle Margin="2" SnapsToDevicePixels="true" Stroke="#FF36A9E1" StrokeThickness="1" StrokeDashArray="1 2"/>
+                    <Rectangle Margin="2" SnapsToDevicePixels="true" Stroke="#FF2C6E8A" StrokeThickness="1" StrokeDashArray="1 2"/>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <SolidColorBrush x:Key="Button.Static.Background" Color="#FF78CD51"/>
-    <SolidColorBrush x:Key="Button.Static.Border" Color="#FF78CD51"/>
-    <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#FF5DB734"/>
-    <SolidColorBrush x:Key="Button.MouseOver.Border" Color="#FF5DB734"/>
-    <SolidColorBrush x:Key="Button.Pressed.Background" Color="#FF50A02B"/>
-    <SolidColorBrush x:Key="Button.Pressed.Border" Color="#FF50A02B"/>
+    <SolidColorBrush x:Key="Button.Static.Background" Color="#FF1E4D6B"/>
+    <SolidColorBrush x:Key="Button.Static.Border" Color="#FF1E4D6B"/>
+    <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#FF183E56"/>
+    <SolidColorBrush x:Key="Button.MouseOver.Border" Color="#FF183E56"/>
+    <SolidColorBrush x:Key="Button.Pressed.Background" Color="#FF122F41"/>
+    <SolidColorBrush x:Key="Button.Pressed.Border" Color="#FF122F41"/>
     <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4"/>
     <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5"/>
     <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383"/>
@@ -29,18 +29,15 @@
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="Padding" Value="5,1"/>
-        <Setter Property="MinWidth" Value="50"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="MinWidth" Value="88"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border x:Name="border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="true" CornerRadius="2">
+                    <Border x:Name="border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="true" CornerRadius="8">
                         <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsDefaulted" Value="true">
-                            <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
-                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="true">
                             <Setter Property="Background" TargetName="border" Value="{StaticResource Button.MouseOver.Background}"/>
                             <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.MouseOver.Border}"/>
@@ -60,12 +57,12 @@
         </Setter>
     </Style>
 
-    <SolidColorBrush x:Key="Button.AlertButton.Static.Background" Color="#FFFF5454"/>
-    <SolidColorBrush x:Key="Button.AlertButton.Static.Border" Color="#FFFF5454"/>
-    <SolidColorBrush x:Key="Button.AlertButton.MouseOver.Background" Color="#FFFF2121"/>
-    <SolidColorBrush x:Key="Button.AlertButton.MouseOver.Border" Color="#FFFF2121"/>
-    <SolidColorBrush x:Key="Button.AlertButton.Pressed.Background" Color="#FFDC2626"/>
-    <SolidColorBrush x:Key="Button.AlertButton.Pressed.Border" Color="#FFDC2626"/>
+    <SolidColorBrush x:Key="Button.AlertButton.Static.Background" Color="#FFA15C5C"/>
+    <SolidColorBrush x:Key="Button.AlertButton.Static.Border" Color="#FFA15C5C"/>
+    <SolidColorBrush x:Key="Button.AlertButton.MouseOver.Background" Color="#FF8C4E4E"/>
+    <SolidColorBrush x:Key="Button.AlertButton.MouseOver.Border" Color="#FF8C4E4E"/>
+    <SolidColorBrush x:Key="Button.AlertButton.Pressed.Background" Color="#FF734141"/>
+    <SolidColorBrush x:Key="Button.AlertButton.Pressed.Border" Color="#FF734141"/>
     <SolidColorBrush x:Key="Button.AlertButton.Disabled.Background" Color="#FFF4F4F4"/>
     <SolidColorBrush x:Key="Button.AlertButton.Disabled.Border" Color="#FFADB2B5"/>
     <SolidColorBrush x:Key="Button.AlertButton.Disabled.Foreground" Color="#FF838383"/>
@@ -78,18 +75,15 @@
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="Padding" Value="5,1"/>
-        <Setter Property="MinWidth" Value="50"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="MinWidth" Value="88"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border x:Name="border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="true" CornerRadius="2">
+                    <Border x:Name="border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="true" CornerRadius="8">
                         <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsDefaulted" Value="true">
-                            <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
-                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="true">
                             <Setter Property="Background" TargetName="border" Value="{StaticResource Button.AlertButton.MouseOver.Background}"/>
                             <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.AlertButton.MouseOver.Border}"/>
@@ -102,6 +96,41 @@
                             <Setter Property="Background" TargetName="border" Value="{StaticResource Button.AlertButton.Disabled.Background}"/>
                             <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.AlertButton.Disabled.Border}"/>
                             <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.AlertButton.Disabled.Foreground}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SecondaryButton" TargetType="{x:Type Button}">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+        <Setter Property="Background" Value="#FFFFFFFF"/>
+        <Setter Property="BorderBrush" Value="#FFD5DCE6"/>
+        <Setter Property="Foreground" Value="#FF1C2834"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="MinWidth" Value="88"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="true" CornerRadius="8">
+                        <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter Property="Background" TargetName="border" Value="#FFF3F5F8"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="#FFC5D4E3"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="true">
+                            <Setter Property="Background" TargetName="border" Value="#FFE6EBF1"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="Background" TargetName="border" Value="#FFF4F4F4"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="#FFADB2B5"/>
+                            <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="#FF838383"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

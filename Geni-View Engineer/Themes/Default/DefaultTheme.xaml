@@ -6,6 +6,7 @@
         <ResourceDictionary Source="Notification.xaml"/>
         <ResourceDictionary Source="TabControl.xaml"/>
         <ResourceDictionary Source="Button.xaml"/>
+        <ResourceDictionary Source="Inputs.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
     <!--TODO: Don't put anything other than dictionries here, move everything to other linked resources, Blend is not showing others in design mode.-->

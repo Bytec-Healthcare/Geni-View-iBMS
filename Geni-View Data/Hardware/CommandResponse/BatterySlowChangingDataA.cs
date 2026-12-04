@@ -1,8 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace GeniView.Data.Hardware
 {
-    [ComplexType]
+    [Owned]
     public class BatterySlowChangingDataA : Abstract.Data
     {
         public BatterySlowChangingDataA DeepCopy()

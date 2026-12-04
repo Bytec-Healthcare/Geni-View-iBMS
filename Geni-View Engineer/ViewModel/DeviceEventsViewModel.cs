@@ -2,7 +2,7 @@
 using GalaSoft.MvvmLight.CommandWpf;
 using GeniView.Data.Hardware;
 using GeniView.Data.Hardware.Event;
-using GeniView.Engineer.GeniViewAgentCommunicationService;
+using GeniView.Hardware.Service.Repository;
 using GeniView.Engineer.Model;
 using NLog;
 using System;
@@ -75,8 +75,38 @@ namespace GeniView.Engineer.ViewModel
                     SelectedDevice = null;
                     Devices = null;
 
-                    // Device list
-                    var deviceList = await _serviceManager.SafeExecute(x => x.GetLoggedDevicesAsync());
+                    var deviceList = new List<Device>();
+
+                    try
+                    {
+                        var loggedDevices = await _serviceManager.SafeExecute(x => x.GetLoggedDevicesAsync());
+                        if (loggedDevices != null)
+                            deviceList.AddRange(loggedDevices);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.Error(ex, "Obtaining list of Devices from repository failed.");
+                    }
+
+                    try
+                    {
+                        var connected = _serviceManager.SafeExecute(x => x.GetDevices());
+                        if (connected != null)
+                        {
+                            foreach (var device in connected)
+                            {
+                                if (device == null || string.IsNullOrWhiteSpace(device.SerialNumber))
+                                    continue;
+
+                                if (!deviceList.Any(d => d.SerialNumber == device.SerialNumber))
+                                    deviceList.Add(device);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.Error(ex, "Obtaining connected devices failed.");
+                    }
 
                     Devices = deviceList;
 

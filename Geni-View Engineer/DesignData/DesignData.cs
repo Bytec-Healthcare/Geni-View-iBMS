@@ -2,7 +2,7 @@
 #if DEBUG
 
 using GeniView.Data.Hardware;
-using GeniView.Engineer.GeniViewAgentCommunicationService;
+using GeniView.Hardware.Service.Repository;
 using GeniView.Engineer.Model;
 using System;
 using System.Collections.Generic;

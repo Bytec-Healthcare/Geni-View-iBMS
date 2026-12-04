@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Geni-View Service"
+           Manufacturer="Bytec"
+           Version="2.0.0.0"
+           UpgradeCode="c4a8e1b2-7d3f-4a91-9c6e-2b5f8a1d4e70"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <SummaryInformation Description="Geni-View Service" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Geni-View Service is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="icon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="icon.ico" />
+
+    <Launch Condition="VersionNT64" Message="Geni-View Service requires 64-bit Windows 10 or later." />
+
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="AppFolder" />
+
+    <Feature Id="Main" Title="Geni-View Service" Level="1">
+      <ComponentGroupRef Id="PublishedFiles" />
+      <ComponentRef Id="ApplicationShortcut" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="CompanyFolder" Name="Bytec">
+        <Directory Id="AppFolder" Name="Geni-View Service" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Geni-View Service" />
+    </StandardDirectory>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="PublishedFiles" Directory="AppFolder">
+      <Files Include="$(var.PublishDir)**">
+        <Exclude Files="*.pdb" />
+      </Files>
+    </ComponentGroup>
+
+    <Component Id="ApplicationShortcut" Directory="ApplicationProgramsFolder" Guid="a7c3e4d1-6b28-4f5a-9e10-3c8d2f6a1b44">
+      <Shortcut Id="ApplicationStartMenuShortcut"
+                Name="Geni-View Service"
+                Description="Geni-View Service"
+                Target="[AppFolder]GeniView.Application.exe"
+                WorkingDirectory="AppFolder"
+                Icon="icon.ico" />
+      <RemoveFolder Id="RemoveShortcutFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKLM"
+                     Key="Software\Bytec\Geni-View Service"
+                     Name="Installed"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+  </Fragment>
+</Wix>

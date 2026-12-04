@@ -16,6 +16,8 @@ namespace GeniView.Engineer.View
             SetVisualState(type);
             Message.Text = message;
             Details.Text = details;
+            if (string.IsNullOrWhiteSpace(details))
+                Details.Visibility = Visibility.Collapsed;
 
             switch (buttons)
             {

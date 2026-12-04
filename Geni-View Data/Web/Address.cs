@@ -1,8 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace GeniView.Data.Web
 {
-    [ComplexType]
+    [Owned]
     public class Address
     {
         public string StreetLineOne { get; set; }

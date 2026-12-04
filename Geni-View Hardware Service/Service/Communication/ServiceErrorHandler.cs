@@ -1,9 +1,9 @@
 ﻿using GeniView.Data.Hardware;
 using NLog;
 using System;
-using System.ServiceModel;
-using System.ServiceModel.Channels;
-using System.ServiceModel.Dispatcher;
+using CoreWCF;
+using CoreWCF.Channels;
+using CoreWCF.Dispatcher;
 
 namespace GeniView.Hardware.Service.Communication
 {
@@ -22,7 +22,7 @@ namespace GeniView.Hardware.Service.Communication
             return true;
         }
 
-        public void ProvideFault(Exception error, System.ServiceModel.Channels.MessageVersion version, ref System.ServiceModel.Channels.Message fault)
+        public void ProvideFault(Exception error, MessageVersion version, ref Message fault)
         {
             Type errorType = error.GetType();
             string faultCode = FaultCodes.Other.ToString();

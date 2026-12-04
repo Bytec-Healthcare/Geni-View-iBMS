@@ -1,7 +1,7 @@
 ﻿using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.CommandWpf;
 using GeniView.Data.Hardware;
-using GeniView.Engineer.GeniViewAgentCommunicationService;
+using GeniView.Hardware.Service.Repository;
 using GeniView.Engineer.Model;
 using NLog;
 using System;
@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Threading;
 using System.Xml.Serialization;
 
 namespace GeniView.Engineer.ViewModel
@@ -82,73 +83,99 @@ namespace GeniView.Engineer.ViewModel
                 if (IsServiceOffline)
                     return;
 
+                IsBusy = true;
+
                 try
                 {
-                    IsBusy = true;
+                    var deviceList = new List<Device>();
+                    var batteryList = new List<Battery>();
 
-                    // Clear everything in case this is re-init.
-                    DeviceDataRepositoryStats = null;
+                    try
+                    {
+                        var loggedDevices = await _serviceManager.SafeExecute(x => x.GetLoggedDevicesAsync());
+                        if (loggedDevices != null)
+                            deviceList.AddRange(loggedDevices);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.Error(ex, "Obtaining list of Devices from repository failed.");
+                    }
 
-                    SelectedDeviceForDataStatsFilter = null;
-                    DevicesForDataStatsFilter = null;
+                    try
+                    {
+                        var loggedBatteries = await _serviceManager.SafeExecute(x => x.GetLoggedBatteriesAsync());
+                        if (loggedBatteries != null)
+                            batteryList.AddRange(loggedBatteries);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.Error(ex, "Obtaining list of Batteries from repository failed.");
+                    }
 
-                    SelectedDeviceForDataExport = null;
-                    DevicesForDataExport = null;
+                    try
+                    {
+                        var connected = _serviceManager.SafeExecute(x => x.GetDevices());
+                        if (connected != null)
+                        {
+                            foreach (var device in connected)
+                            {
+                                if (device == null || string.IsNullOrWhiteSpace(device.SerialNumber))
+                                    continue;
 
-                    SelectedDeviceForDataStatsFilter = null;
-                    BatteriesForDataStatsFilter = null;
+                                if (!deviceList.Any(d => d.SerialNumber == device.SerialNumber))
+                                    deviceList.Add(device);
 
-                    SelectedBatteryForDataExport = null;
-                    BatteriesForDataExport = null;
+                                var bays = device.AgentDeviceLog == null ? null : device.AgentDeviceLog.BayData;
+                                if (bays == null)
+                                    continue;
 
-                    // Device list
-                    var deviceList = await _serviceManager.SafeExecute(x => x.GetLoggedDevicesAsync());
+                                foreach (var bay in bays)
+                                {
+                                    var battery = bay == null ? null : bay.Battery;
+                                    if (battery == null || string.IsNullOrWhiteSpace(battery.SerialNumber))
+                                        continue;
 
-                    DevicesForDataExport = deviceList;
+                                    if (!batteryList.Any(b => b.SerialNumber == battery.SerialNumber))
+                                        batteryList.Add(battery);
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.Error(ex, "Obtaining connected devices failed.");
+                    }
 
-                    if (DevicesForDataExport != null && DevicesForDataExport.Count() > 0)
-                        SelectedDeviceForDataExport = DevicesForDataExport.First();
+                    var selectedDevice = deviceList.FirstOrDefault();
+                    var selectedBattery = batteryList.FirstOrDefault();
+                    var deviceFilter = new List<object> { "All Devices" };
+                    deviceFilter.AddRange(deviceList);
+                    var batteryFilter = new List<object> { "All Batteries" };
+                    batteryFilter.AddRange(batteryList);
 
-                    // Add entry for all devices (null) for data stats filtering.
-                    var deviceListForDataStatsFilter = new List<object>(deviceList);
-                    deviceListForDataStatsFilter.Insert(0, "All Devices");
-                    DevicesForDataStatsFilter = deviceListForDataStatsFilter;
-                    SelectedDeviceForDataStatsFilter = DevicesForDataStatsFilter.First();
+                    var dispatcher = System.Windows.Application.Current.Dispatcher;
+                    await dispatcher.InvokeAsync(() =>
+                    {
+                        DevicesForDataExport = deviceList;
+                        BatteriesForDataExport = batteryList;
+                        DevicesForDataStatsFilter = deviceFilter;
+                        BatteriesForDataStatsFilter = batteryFilter;
+                    });
 
-                    // Battery list
-                    var batteryList = await _serviceManager.SafeExecute(x => x.GetLoggedBatteriesAsync());
-
-                    BatteriesForDataExport = batteryList;
-
-                    if (BatteriesForDataExport != null && BatteriesForDataExport.Count() > 0)
-                        SelectedBatteryForDataExport = BatteriesForDataExport.First();
-
-                    // Add entry for all batteries (null) for data stats filtering.
-                    var batteryListForDataStatsFilter = new List<object>(batteryList);
-                    batteryListForDataStatsFilter.Insert(0, "All Batteries");
-                    BatteriesForDataStatsFilter = batteryListForDataStatsFilter;
-                    SelectedBatteryForDataStatsFilter = BatteriesForDataStatsFilter.First();
+                    // Replacing the list clears the current selection. Apply it after that update.
+                    await dispatcher.InvokeAsync(() =>
+                    {
+                        SelectedDeviceForDataExport = selectedDevice;
+                        SelectedBatteryForDataExport = selectedBattery;
+                        SelectedDeviceForDataStatsFilter = deviceFilter[0];
+                        SelectedBatteryForDataStatsFilter = batteryFilter[0];
+                    }, DispatcherPriority.Loaded);
 
                     await GetDeviceDataRepositoryStatsAsync();
                 }
                 catch (Exception ex)
                 {
                     _logger.Error(ex, "Obtaining data from repository failed.");
-
-                    DeviceDataRepositoryStats = null;
-
-                    SelectedDeviceForDataStatsFilter = null;
-                    DevicesForDataStatsFilter = null;
-
-                    SelectedDeviceForDataExport = null;
-                    DevicesForDataExport = null;
-
-                    SelectedDeviceForDataStatsFilter = null;
-                    BatteriesForDataStatsFilter = null;
-
-                    SelectedBatteryForDataExport = null;
-                    BatteriesForDataExport = null;
-
                     IsBusy = false;
                 }
             });
@@ -333,11 +360,11 @@ namespace GeniView.Engineer.ViewModel
             {
                 return _refreshDataCommand
                     ?? (_refreshDataCommand = new RelayCommand(
-                    async () =>
+                    () =>
                     {
-                        await GetDeviceDataRepositoryStatsAsync();
+                        Initialize();
                     },
-                    () => IsBusy == false && SelectedDeviceForDataStatsFilter != null && SelectedBatteryForDataStatsFilter != null));
+                    () => IsBusy == false));
             }
         }
 
@@ -485,6 +512,13 @@ namespace GeniView.Engineer.ViewModel
 
             private set
             {
+                var dispatcher = System.Windows.Application.Current == null ? null : System.Windows.Application.Current.Dispatcher;
+                if (dispatcher != null && !dispatcher.CheckAccess())
+                {
+                    dispatcher.Invoke(() => IsBusy = value);
+                    return;
+                }
+
                 if (_isBusy == value)
                 {
                     return;
@@ -493,8 +527,13 @@ namespace GeniView.Engineer.ViewModel
                 _isBusy = value;
                 RaisePropertyChanged(IsBusyPropertyName);
 
-                // It's not getting refreshed automatically, so raise.
                 RefreshDataCommand.RaiseCanExecuteChanged();
+                if (_exportInternalDeviceLogsCommand != null)
+                    _exportInternalDeviceLogsCommand.RaiseCanExecuteChanged();
+                if (_exportInternalBatteryLogsCommand != null)
+                    _exportInternalBatteryLogsCommand.RaiseCanExecuteChanged();
+                if (_deleteDeviceDataRepositoryCommand != null)
+                    _deleteDeviceDataRepositoryCommand.RaiseCanExecuteChanged();
             }
         }
 

@@ -30,9 +30,9 @@ namespace GeniView.Hardware
             // Set device type. Throw exception for unsupported to make sure 
             // we remember adding proper support for new devices in the future.
             if (_hidDevice.ProductID == DeviceManager.DOCK_PID)
-                DeviceType = DeviceTypes.Dock;
+                DeviceType = Data.Hardware.DeviceTypes.Dock;
             else if (_hidDevice.ProductID == DeviceManager.CHARGER_PID)
-                DeviceType = DeviceTypes.Charger;
+                DeviceType = Data.Hardware.DeviceTypes.Charger;
             else
                 throw new InvalidOperationException("Unsupported device.");
         }
@@ -51,7 +51,8 @@ namespace GeniView.Hardware
                         {
                             // Get timeout value from app settings. Need to make sure we can read the value.
                             var settings = (ClientSettingsSection)ConfigurationManager.GetSection("userSettings/GeniView.Hardware.Service.Properties.Settings");
-                            var timeoutSetting = int.Parse(settings.Settings.Get("DeviceCommunicationTimeoutSeconds").Value.ValueXml.LastChild.InnerText);
+                            string timeoutText = settings.Settings.Get("DeviceCommunicationTimeoutSeconds").Value.ValueXml.InnerText;
+                            var timeoutSetting = int.Parse(timeoutText.Trim());
 
                             // 0 means disabled.
                             if (timeoutSetting == 0)
@@ -81,11 +82,6 @@ namespace GeniView.Hardware
                         {
                         }
 
-#if DEBUG
-                        // Set timeout to infinite for easier debugging.
-                        _hidStream.ReadTimeout = System.Threading.Timeout.Infinite;
-                        _hidStream.WriteTimeout = System.Threading.Timeout.Infinite;
-#endif
                         _logger.Info("Device communication opened successfully");
                         _logger.Info("Device communication timeout set to {0}.", (_hidStream.ReadTimeout == System.Threading.Timeout.Infinite ? "DISABLED" : _hidStream.ReadTimeout + " milliseconds"));
                     }
@@ -130,15 +126,28 @@ namespace GeniView.Hardware
             // So, to be safe, we will make the read/write commands private and expose the combined operation here.
             lock (_syncRoot)
             {
-                //System.Diagnostics.Debug.WriteLine("Writing Data to Device: " + data);
+                // A previous reply can sit in the HID buffer. Reading that first makes every
+                // later command look like it returned the wrong data, so the summary and
+                // battery values stay blank. Drop those leftover reports before the new command.
+                DiscardPendingInput();
 
                 byte[] binaryCommand = ASCIIEncoding.ASCII.GetBytes(data);
 
                 WriteData(binaryCommand);
 
-                string result = ReadData();
+                // The dock echoes the command at the start of its reply. A late reply from
+                // the previous command (or from the installed Agent service) can arrive
+                // first. Keep reading until the reply belongs to this command.
+                string command = data.Trim('\0', '\r');
+                string result = null;
+                for (int attempt = 0; attempt < 4; attempt++)
+                {
+                    result = ReadData();
+                    if (ResponseMatchesCommand(result, command))
+                        return result;
 
-                //System.Diagnostics.Debug.WriteLine("Read Data to Device: " + result);
+                    _logger.Warn("Discarding a device reply that does not match {0}: {1}", command, result);
+                }
 
                 return result;
             }
@@ -151,6 +160,43 @@ namespace GeniView.Hardware
         /// <exception cref="System.IO.IOException">Thrown when the device is closed or detached. Try opening the device.</exception>
         /// <exception cref="System.TimeoutException">Thrown when the command does not complete within the time limit.</exception>
         /// <exception cref="GeniView.Hardware.Data.DeviceException">Thrown for general errors related to device.</exception>
+        private static bool ResponseMatchesCommand(string response, string command)
+        {
+            if (string.IsNullOrEmpty(response) || string.IsNullOrEmpty(command))
+                return false;
+            if (!response.StartsWith(command, StringComparison.Ordinal))
+                return false;
+            if (response.Length == command.Length)
+                return true;
+
+            char next = response[command.Length];
+            return next == ' ' || next == ',';
+        }
+
+        private void DiscardPendingInput()
+        {
+            int savedTimeout = _hidStream.ReadTimeout;
+            try
+            {
+                _hidStream.ReadTimeout = 30;
+                for (int i = 0; i < 8; i++)
+                {
+                    try
+                    {
+                        _hidStream.Read();
+                    }
+                    catch (TimeoutException)
+                    {
+                        break;
+                    }
+                }
+            }
+            finally
+            {
+                _hidStream.ReadTimeout = savedTimeout;
+            }
+        }
+
         private void WriteData(byte[] data)
         {
             lock (_syncRoot)
@@ -261,7 +307,7 @@ namespace GeniView.Hardware
 
         public string SerialNumber { get; private set; }
 
-        public DeviceTypes DeviceType { get; private set; }
+        public Data.Hardware.DeviceTypes DeviceType { get; private set; }
 
         public string DevicePath { get; private set; }
 

@@ -1,9 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using Microsoft.EntityFrameworkCore;
 using System.Xml.Serialization;
 
 namespace GeniView.Data.Hardware
 {
-    [ComplexType]
+    [Owned]
     public class BatteryOperatingStatus : Abstract.Data
     {
         public BatteryOperatingStatus() { }

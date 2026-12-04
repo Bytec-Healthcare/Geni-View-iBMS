@@ -17,24 +17,7 @@
     <Grid x:Name="LayoutRoot">
         <Viewbox>
             <Grid x:Name="CoordinateGrid" Height="100" Width="100">
-                <Ellipse x:Name="RangeBackground" Stroke="{Binding RangeBackgroundBrush, ElementName=Control}" StrokeThickness="{Binding StrokeThickness, ElementName=Range}"/>
-                <Path x:Name="Range" StrokeThickness="{Binding RangeWidth, ElementName=Control}" Stroke="{Binding RangeBrush, ElementName=Control}">
-                    <Path.Data>
-                        <PathGeometry>
-                            <PathFigure StartPoint="{Binding StrokeThickness, Converter={StaticResource StrokeThicknessToStartPointConverter}, ElementName=Range}">
-                                <ArcSegment x:Name="Arc" SweepDirection="Clockwise" Size="{Binding StrokeThickness, Converter={StaticResource StrokeThicknessToSizeConverter}, ElementName=Range}" RotationAngle="0" 
-									IsLargeArc="{Binding GaugeLevelInternal, Converter={StaticResource ValueToIsLargeArcConverter}, ElementName=Control}">
-                                    <ArcSegment.Point>
-                                        <MultiBinding Converter="{StaticResource ValueAndSizeToPointConverter}">
-                                            <Binding ElementName="Control" Path="GaugeLevelInternal"/>
-                                            <Binding ElementName="Arc" Path="Size"/>
-                                        </MultiBinding>
-                                    </ArcSegment.Point>
-                                </ArcSegment>
-                            </PathFigure>
-                        </PathGeometry>
-                    </Path.Data>
-                </Path>
+                <Canvas x:Name="Segments" Width="100" Height="100"/>
             </Grid>
         </Viewbox>
     </Grid>

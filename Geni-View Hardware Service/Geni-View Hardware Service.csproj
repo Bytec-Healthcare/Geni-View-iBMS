@@ -1,222 +1,23 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>8.0.50727</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{F52F3909-E39A-440B-B892-5B9F738D4FCD}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>GeniView.Hardware.Service</RootNamespace>
     <AssemblyName>GeniView.Hardware.Service</AssemblyName>
-    <ProjectTypeGuids>{3D9AD99F-2412-4246-B90B-4EAA41C64699};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
-    <StartArguments>/client:"WcfTestClient.exe"</StartArguments>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <XsdCodeGenEnabled>True</XsdCodeGenEnabled>
-    <SccProjectName>SAK</SccProjectName>
-    <SccLocalPath>SAK</SccLocalPath>
-    <SccAuxPath>SAK</SccAuxPath>
-    <SccProvider>SAK</SccProvider>
-    <TargetFrameworkProfile />
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
+
   <ItemGroup>
-    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
-    </Reference>
-    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
-    </Reference>
-    <Reference Include="EntityFramework.SqlServerCompact, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.SqlServerCompact.6.2.0\lib\net45\EntityFramework.SqlServerCompact.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
-      <HintPath>..\packages\NLog.4.5.6\lib\net45\NLog.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.ComponentModel.DataAnnotations" />
-    <Reference Include="System.Configuration" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Data.SqlServerCe, Version=4.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.SqlServer.Compact.4.0.8876.1\lib\net40\System.Data.SqlServerCe.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Device" />
-    <Reference Include="System.IO.Compression" />
-    <Reference Include="System.Management" />
-    <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.ServiceModel" />
-    <Reference Include="System.Transactions" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Xml.Linq" />
+    <ProjectReference Include="..\Geni-View Data\Geni-View Data.csproj" />
+    <ProjectReference Include="..\Geni-View Hardware\Geni-View Hardware.csproj" />
   </ItemGroup>
+
   <ItemGroup>
-    <Compile Include="Agent\AgentBuilder.cs" />
-    <Compile Include="Service\ContinuousTask.cs" />
-    <Compile Include="Service\DeviceLocationService.cs" />
-    <Compile Include="Agent\AgentSettingsManager.cs" />
-    <Compile Include="Agent\MachineIdentification.cs" />
-    <Compile Include="Repository\DeviceDataPublisher.cs" />
-    <Compile Include="Service\BatteryLogRetrieveService.cs" />
-    <Compile Include="Service\DeviceDataPublishService.cs" />
-    <Compile Include="Service\DeviceLogRetrieveService.cs" />
-    <Compile Include="Service\AgentServicesManager.cs" />
-    <Compile Include="Service\DeviceMonitorService.cs" />
-    <Compile Include="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
-    <Compile Include="Service References\GeniViewCloudDeviceDataPublishService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
-    <Compile Include="Service\Communication\ApplyDataContractResolverAttribute.cs" />
-    <Compile Include="Repository\DeviceChartDataModel.cs" />
-    <Compile Include="Repository\DeviceDataFilters.cs" />
-    <Compile Include="Repository\DeviceDataRepository.cs" />
-    <Compile Include="Repository\DeviceDataRepositoryStats.cs" />
-    <Compile Include="Repository\GeniViewDataRepository.cs" />
-    <Compile Include="Service\Communication\ServiceErrorBehaviorAttribute.cs" />
-    <Compile Include="Service\Communication\ServiceErrorHandler.cs" />
-    <Compile Include="Service\Communication\IAgentCommunicationService.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Service\Communication\AgentCommunicationService.cs" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.4" />
+    <PackageReference Include="NLog" Version="5.4.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.4" />
+    <PackageReference Include="System.Management" Version="10.0.4" />
+    <PackageReference Include="CoreWCF.NetTcp" Version="1.8.0" />
+    <PackageReference Include="CoreWCF.Primitives" Version="1.8.0" />
+    <PackageReference Include="System.ServiceModel.Http" Version="8.1.2" />
+    <PackageReference Include="System.ServiceModel.NetTcp" Version="8.1.2" />
+    <PackageReference Include="System.ServiceModel.Primitives" Version="8.1.2" />
   </ItemGroup>
-  <ItemGroup>
-    <None Include="App.config">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="packages.config">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Geni-View Data\Geni-View Data.csproj">
-      <Project>{ee32cf6a-67d7-490e-8d67-aee6caac1ba3}</Project>
-      <Name>Geni-View Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Geni-View Hardware\Geni-View Hardware.csproj">
-      <Project>{ec29afc7-0bf8-4f21-9803-063d3383413d}</Project>
-      <Name>Geni-View Hardware</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\GeniViewCloudDeviceDataPublishService\" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.PublishedAgentDataInformation.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.PublishedEventsInformation1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.PublishedInternalLogsInformation.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.PublishedSettingsInformation1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniViewDeviceDataPublishService.wsdl" />
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniViewDeviceDataPublishService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniViewDeviceDataPublishService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniViewDeviceDataPublishService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniViewDeviceDataPublishService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniViewDeviceDataPublishService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniViewDeviceDataPublishService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniViewDeviceDataPublishService6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniViewDeviceDataPublishService7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniViewDeviceDataPublishService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\GeniViewCloudDeviceDataPublishService\GeniViewDeviceDataPublishService.disco" />
-  </ItemGroup>
-  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup>
-    <VSToolsPath Condition="'$(VSToolsPath)' == '' and '$(VisualStudioVersion)' != '' and '$(VisualStudioVersion)' != '11.0'">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
-    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio</VSToolsPath>
-    <WcfServiceModelTargetPath>$(VSToolsPath)\WCF</WcfServiceModelTargetPath>
-  </PropertyGroup>
-  <Import Project="$(WcfServiceModelTargetPath)\Microsoft.VisualStudio.ServiceModel.targets" />
-  <ProjectExtensions>
-    <VisualStudio>
-      <FlavorProperties GUID="{3D9AD99F-2412-4246-B90B-4EAA41C64699}">
-        <WcfProjectProperties>
-          <AutoStart>True</AutoStart>
-        </WcfProjectProperties>
-      </FlavorProperties>
-    </VisualStudio>
-  </ProjectExtensions>
-  <PropertyGroup>
-    <PostBuildEvent>
-    if not exist "$(TargetDir)x86" md "$(TargetDir)x86"
-    xcopy /s /y "$(SolutionDir)packages\Microsoft.SqlServer.Compact.4.0.8876.1\NativeBinaries\x86\*.*" "$(TargetDir)x86"
-    if not exist "$(TargetDir)amd64" md "$(TargetDir)amd64"
-    xcopy /s /y "$(SolutionDir)packages\Microsoft.SqlServer.Compact.4.0.8876.1\NativeBinaries\amd64\*.*" "$(TargetDir)amd64"</PostBuildEvent>
-  </PropertyGroup>
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

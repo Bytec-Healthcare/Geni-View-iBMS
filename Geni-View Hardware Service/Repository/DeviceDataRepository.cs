@@ -6,7 +6,12 @@ using GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService;
 using NLog;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
+using Microsoft.EntityFrameworkCore;
+using Device = GeniView.Data.Hardware.Device;
+using Battery = GeniView.Data.Hardware.Battery;
+using DeviceEvent = GeniView.Data.Hardware.Event.DeviceEvent;
+using InternalDeviceLog = GeniView.Data.Hardware.InternalDeviceLog;
+using InternalBatteryLog = GeniView.Data.Hardware.InternalBatteryLog;
 using System.Linq;
 
 namespace GeniView.Hardware.Service.Repository
@@ -34,7 +39,6 @@ namespace GeniView.Hardware.Service.Repository
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
                     // For performance, use explicit loading.
-                    db.Configuration.LazyLoadingEnabled = false;
 
                     Device originalDevice = db.Devices.FirstOrDefault(d => d.SerialNumber == deviceSerialNumber);
 
@@ -79,7 +83,6 @@ namespace GeniView.Hardware.Service.Repository
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
                     // For performance, use explicit loading.
-                    db.Configuration.LazyLoadingEnabled = false;
 
                     Device originalDevice = db.Devices.FirstOrDefault(d => d.SerialNumber == deviceSerialNumber);
 
@@ -129,7 +132,6 @@ namespace GeniView.Hardware.Service.Repository
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
                     // For performance, use explicit loading.
-                    db.Configuration.LazyLoadingEnabled = false;
 
                     AddInternalBatteryLog(db, batteryLog);
 
@@ -281,7 +283,6 @@ namespace GeniView.Hardware.Service.Repository
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
                     // Disable loading navigation properties.
-                    db.Configuration.LazyLoadingEnabled = false;
 
                     return db.Devices.ToList();
                 }
@@ -309,8 +310,6 @@ namespace GeniView.Hardware.Service.Repository
 
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
-                    db.Configuration.LazyLoadingEnabled = false;
-                    db.Configuration.ProxyCreationEnabled = false;
 
                     Device originalDevice = db.Devices.FirstOrDefault(d => d.SerialNumber == device.SerialNumber);
 
@@ -358,8 +357,6 @@ namespace GeniView.Hardware.Service.Repository
 
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
-                    db.Configuration.LazyLoadingEnabled = false;
-                    db.Configuration.ProxyCreationEnabled = false;
 
                     Device originalDevice = db.Devices.FirstOrDefault(d => d.SerialNumber == device.SerialNumber);
 
@@ -399,7 +396,6 @@ namespace GeniView.Hardware.Service.Repository
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
                     // Disable loading navigation properties.
-                    db.Configuration.LazyLoadingEnabled = false;
 
                     return db.Batteries.ToList();
                 }
@@ -427,8 +423,6 @@ namespace GeniView.Hardware.Service.Repository
 
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
-                    db.Configuration.LazyLoadingEnabled = false;
-                    db.Configuration.ProxyCreationEnabled = false;
 
                     Battery originalBattery = db.Batteries.FirstOrDefault(d => d.SerialNumberCode == battery.SerialNumberCode);
 
@@ -477,7 +471,6 @@ namespace GeniView.Hardware.Service.Repository
 
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
-                    db.Configuration.LazyLoadingEnabled = false;
 
                     stats.LoggedDeviceCount = db.Devices.Count();
                     stats.LoggedBatteryCount = db.Batteries.Count();
@@ -679,7 +672,7 @@ namespace GeniView.Hardware.Service.Repository
             {
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
-                    result = db.Database.Delete();
+                    result = db.Database.EnsureDeleted();
                 }
 
                 return result;

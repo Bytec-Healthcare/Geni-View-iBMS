@@ -33,7 +33,7 @@
                             <Label Grid.Column="2" Content="Message" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}"/>
                         </Grid>
                     </Border>
-                    <ListBox ItemsSource="{Binding RecentApplicationEvents}" Grid.Row="1" BorderBrush="{x:Null}" BorderThickness="0" Foreground="{DynamicResource MainForeground}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                    <ListBox ItemsSource="{Binding RecentApplicationEvents}" Grid.Row="1" BorderBrush="{x:Null}" BorderThickness="0" Foreground="{DynamicResource MainForeground}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid>

@@ -46,8 +46,8 @@
         </i:Interaction.Behaviors>
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="3*"/>
-                <RowDefinition Height="2*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <Grid x:Name="DeviceInfo">
                 <Grid.RowDefinitions>
@@ -70,30 +70,33 @@
                         <Border Style="{DynamicResource PanelTitleBorderStyle}" Grid.ColumnSpan="3">
                             <Label Content="Device Summary" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
                         </Border>
-                        <Viewbox Grid.Row="1">
-                            <Grid Height="300" Width="400">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                <TextBlock HorizontalAlignment="Center" Text="{Binding Device.AgentDeviceLog.TimeEstimate.EstimateDescription}" TextAlignment="Center" TextWrapping="Wrap" FontSize="16" Grid.ColumnSpan="3"/>
-                                <Viewbox Width="35" Height="35" Grid.Column="2" Margin="0,10,10,0" Grid.Row="1" >
-                                    <Grid Height="100" Width="100">
-                                        <fa:ImageAwesome x:Name="PowerIcon" Icon="PowerOff" Foreground="#FF8FCD3E"/>
-                                    </Grid>
-                                </Viewbox>
-                                <local:BatteryGauge BatteryLevel="{Binding Device.AgentDeviceLog.DeviceCapacity}" BatterySubtitleVisibility="Collapsed" DeviceState="{Binding DeviceDisplayState}" BatteryTitleVisibility="Collapsed" Grid.RowSpan="3" Grid.Row="1" Grid.ColumnSpan="3"/>
-                                <TextBlock Text="{Binding Device.AgentDeviceLog.PowerOutput.Power, StringFormat=\{0:F0\} W}" Grid.Row="3" FontSize="24" Margin="10,0,0,10" />
-                                <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding Device.AgentDeviceLog.Status.Temperature, StringFormat=\{0\}°C}" FontSize="24" Margin="0,0,10,10" />
-                            </Grid>
-                        </Viewbox>
+                        <Grid Grid.Row="1" Margin="16,8,16,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.15*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <local:HexChargeGauge Value="{Binding Device.AgentDeviceLog.DeviceCapacity, ValidatesOnNotifyDataErrors=False}"
+                                                  HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                  MaxWidth="156" MaxHeight="156" Margin="0,2,16,2"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="8,0,4,0">
+                                <DockPanel LastChildFill="True" Margin="0,0,0,12">
+                                    <fa:ImageAwesome x:Name="PowerIcon" Icon="PowerOff" Foreground="#FF2C6E8A" Width="16" Height="16" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Device.AgentDeviceLog.TimeEstimate.EstimateDescription}" TextWrapping="Wrap" FontSize="15" Opacity="0.85" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <Border Style="{DynamicResource MetricCardStyle}" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="POWER" FontSize="11" Opacity="0.55"/>
+                                        <TextBlock Text="{Binding Device.AgentDeviceLog.PowerOutput.Power, StringFormat=\{0:F0\} W}" FontSize="28" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{DynamicResource MetricCardStyle}" Margin="0">
+                                    <StackPanel>
+                                        <TextBlock Text="TEMPERATURE" FontSize="11" Opacity="0.55"/>
+                                        <TextBlock Text="{Binding Device.AgentDeviceLog.Status.Temperature, StringFormat=\{0\}°C}" FontSize="28" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
                         <ComboBox x:Name="ActiveDeviceEventsList" Grid.Row="2" ItemsSource="{Binding ActiveDeviceEvents}">
                             <i:Interaction.Triggers>
                                 <ei:DataTrigger Binding="{Binding ActiveDeviceEvents.Count, Mode=OneWay}" Comparison="GreaterThan" Value="0">
@@ -145,8 +148,7 @@
                 </Border>
             </Grid>
             <local:BusyIndicator IsBusy="{Binding IsBusy}" d:IsHidden="True"/>
-            <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                <ItemsControl ItemsSource="{Binding Batteries}">
+            <ItemsControl Grid.Row="1" ItemsSource="{Binding Batteries}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <UniformGrid Rows="1"/>
@@ -157,8 +159,7 @@
                             <local:BatterySummary DataContext="{Binding}"/>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
+            </ItemsControl>
         </Grid>
     </Grid>
 </UserControl>

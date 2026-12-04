@@ -1,7 +1,10 @@
 ﻿using System.Xml.Serialization;
 
+using Microsoft.EntityFrameworkCore;
+
 namespace GeniView.Data.Hardware
 {
+    [Owned]
     public class DeviceStatus : Abstract.Data
     {
         public DeviceStatus() { }

@@ -85,7 +85,6 @@ namespace GeniView.Hardware.Service
                     using (GeniViewDataRepository db = new GeniViewDataRepository())
                     {
                         // For performance, use explicit loading.
-                        db.Configuration.LazyLoadingEnabled = false;
 
                         foreach (var usbDevice in DeviceManager.Instance.GetDevices())
                         {

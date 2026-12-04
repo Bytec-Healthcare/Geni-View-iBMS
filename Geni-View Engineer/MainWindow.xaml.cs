@@ -24,6 +24,9 @@ namespace GeniView.Engineer
               {
                   // To ensure app updater doesn't try to show dialog when update is available.
                   Dispose();
+                  // The tray icon used to keep this process alive after the window closed,
+                  // which held the dock and left the next launch with no live data.
+                  Application.Current.Shutdown();
               };
 
             DeviceButtonList.Children.Clear();
@@ -64,7 +67,7 @@ namespace GeniView.Engineer
 
             try
             {
-                devices = _serviceManager.SafeExecute(x => x.GetDevices());
+                devices = _serviceManager.SafeExecute(x => x.GetDevices()).ToList();
             }
             catch (Exception)
             {
@@ -229,12 +232,6 @@ namespace GeniView.Engineer
         {
             ClearMainPanel();
             MainPanel.Child = new DeviceCharts();
-        }
-
-        private void AgentControlButton_Selected(object sender, EventArgs e)
-        {
-            ClearMainPanel();
-            MainPanel.Child = new AgentControl();
         }
 
         private void SettingsButton_Selected(object sender, EventArgs e)

@@ -1,4 +1,4 @@
-﻿using GeniView.Engineer.GeniViewAgentCommunicationService;
+﻿using GeniView.Hardware.Service;
 using System;
 using System.Globalization;
 using System.Windows;

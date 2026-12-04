@@ -5,7 +5,16 @@ using GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService;
 using NLog;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
+using Microsoft.EntityFrameworkCore;
+using Device = GeniView.Data.Hardware.Device;
+using Battery = GeniView.Data.Hardware.Battery;
+using DeviceEvent = GeniView.Data.Hardware.Event.DeviceEvent;
+using InternalDeviceLog = GeniView.Data.Hardware.InternalDeviceLog;
+using InternalBatteryLog = GeniView.Data.Hardware.InternalBatteryLog;
+using DeviceSettings = GeniView.Data.Hardware.DeviceSettings;
+using AgentDeviceLog = GeniView.Data.Hardware.AgentDeviceLog;
+using AgentBatteryLog = GeniView.Data.Hardware.AgentBatteryLog;
+using BatterySettings = GeniView.Data.Hardware.BatterySettings;
 using System.Linq;
 using System.Threading;
 
@@ -35,8 +44,6 @@ namespace GeniView.Hardware.Service.Repository
 
                     using (GeniViewDataRepository db = new GeniViewDataRepository())
                     {
-                        db.Configuration.LazyLoadingEnabled = false;
-                        db.Configuration.ProxyCreationEnabled = false;
 
                         Device originalDevice = db.Devices.FirstOrDefault(d => d.SerialNumber == deviceSerialNumber);
 
@@ -72,8 +79,6 @@ namespace GeniView.Hardware.Service.Repository
 
                     using (GeniViewDataRepository db = new GeniViewDataRepository())
                     {
-                        db.Configuration.LazyLoadingEnabled = false;
-                        db.Configuration.ProxyCreationEnabled = false;
 
                         using (DeviceDataPublishServiceClient client = new DeviceDataPublishServiceClient())
                         {
@@ -141,8 +146,6 @@ namespace GeniView.Hardware.Service.Repository
 
                     using (GeniViewDataRepository db = new GeniViewDataRepository())
                     {
-                        db.Configuration.LazyLoadingEnabled = false;
-                        db.Configuration.ProxyCreationEnabled = false;
 
                         using (DeviceDataPublishServiceClient client = new DeviceDataPublishServiceClient())
                         {

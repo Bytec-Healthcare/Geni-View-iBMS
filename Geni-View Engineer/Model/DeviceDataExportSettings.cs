@@ -1,4 +1,4 @@
-﻿using GeniView.Engineer.GeniViewAgentCommunicationService;
+﻿using GeniView.Hardware.Service.Repository;
 using System;
 
 namespace GeniView.Engineer.Model

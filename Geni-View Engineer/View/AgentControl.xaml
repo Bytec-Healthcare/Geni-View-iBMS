@@ -74,7 +74,7 @@
                 <Border x:Name="AgentWindowsServiceInfo" Grid.Column="1" Style="{DynamicResource PanelBorderStyle}" >
                     <StackPanel>
                         <Border Style="{DynamicResource PanelTitleBorderStyle}">
-                            <Label Content="Agent Windows Service" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                            <Label Content="Device Link" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
                         </Border>
                         <Grid >
                             <Grid.RowDefinitions>
@@ -115,7 +115,7 @@
                                 <ColumnDefinition/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="WARNING: Please stop the &quot;Agent Services&quot; before sending commands to prevent interference from background services communicating with the device. &quot;Agent Windows Service&quot; must be running for this feature to work." Margin="{DynamicResource PanelItemMargin}" TextWrapping="Wrap" Grid.ColumnSpan="3" />
+                            <TextBlock Text="Stop the device services before sending a command, so background polling does not talk to the dock at the same time. The device link inside this app must be started." Margin="{DynamicResource PanelItemMargin}" TextWrapping="Wrap" Grid.ColumnSpan="3" />
                             <TextBlock Text="Device" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
                             <ComboBox Grid.Column="1" ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}" Margin="{DynamicResource PanelItemMargin}" HorizontalAlignment="Left" MinWidth="190" Grid.Row="1"/>
                             <TextBlock Text="Command" Margin="{DynamicResource PanelItemMargin}" Grid.Row="2"/>

@@ -133,18 +133,18 @@
                         <ColumnDefinition/>
                         <ColumnDefinition/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="ValueText" Text="{Binding BatteryLevel, ElementName=Control, StringFormat=\{0:F0\}}" FontSize="18.667" Foreground="{Binding RangeBrush, ElementName=Gauge}" Grid.Row="1"/>
-                    <TextBlock Text="%" Grid.Column="1" VerticalAlignment="Bottom" Margin="0,0,0,2" Foreground="{Binding RangeBrush, ElementName=Gauge}" Grid.Row="1"/>
+                    <TextBlock x:Name="ValueText" Text="{Binding BatteryLevel, ElementName=Control, StringFormat=\{0:F0\}}" FontSize="26" FontWeight="SemiBold" Foreground="{Binding RangeBrush, ElementName=Gauge}" Grid.Row="1"/>
+                    <TextBlock Text="%" Grid.Column="1" VerticalAlignment="Bottom" Margin="0,0,0,3" FontSize="13" Foreground="{Binding RangeBrush, ElementName=Gauge}" Grid.Row="1"/>
                     <Viewbox Grid.ColumnSpan="2" Margin="2">
                         <Grid x:Name="BatteryStateIndicator" Height="100" Width="100" >
-                            <fa:ImageAwesome x:Name="BatteryIcon" Icon="BatteryFull" Foreground="#FF019FCC" Visibility="Hidden"/>
-                            <fa:ImageAwesome x:Name="PowerPlugIcon" Icon="Plug" Foreground="#FF019FCC" Visibility="Hidden"/>
-                            <fa:ImageAwesome x:Name="PowerBoltIcon" Icon="Bolt" Foreground="#FF019FCC" Visibility="Hidden"/>
+                            <fa:ImageAwesome x:Name="BatteryIcon" Icon="BatteryFull" Foreground="#FF2C6E8A" Visibility="Hidden"/>
+                            <fa:ImageAwesome x:Name="PowerPlugIcon" Icon="Plug" Foreground="#FF2C6E8A" Visibility="Hidden"/>
+                            <fa:ImageAwesome x:Name="PowerBoltIcon" Icon="Bolt" Foreground="#FF2C6E8A" Visibility="Hidden"/>
                             <fa:ImageAwesome x:Name="IdleIcon" Icon="Check" Foreground="#FF8FCD3E" Visibility="Hidden"/>
                         </Grid>
                     </Viewbox>
                 </Grid>
-                <Ellipse x:Name="PoweringSystemRing" Stroke="#FF019FCC" Margin="-4" StrokeThickness="3" Opacity="0" Visibility="{Binding IsPowerRingVisible, Converter={StaticResource BooleanToVisibilityConverter}, ElementName=Control}"/>
+                <Ellipse x:Name="PoweringSystemRing" Stroke="#FF2C6E8A" Margin="-4" StrokeThickness="3" Opacity="0" Visibility="{Binding IsPowerRingVisible, Converter={StaticResource BooleanToVisibilityConverter}, ElementName=Control}"/>
             </Grid>
         </Viewbox>
     </Grid>

@@ -16,6 +16,7 @@ namespace GeniView.Engineer.View
         public RadialGauge()
         {
             InitializeComponent();
+            Loaded += (s, e) => UpdateSegments();
         }
 
         [Description("Gets or sets the value of the gauge level. Must be between 0 and 100."), Category("Radial Gauge")]
@@ -48,7 +49,7 @@ namespace GeniView.Engineer.View
                                         new PropertyMetadata(50.0,
                                                              (d, e) =>
                                                              {
-
+                                                                 ((RadialGauge)d).UpdateSegments();
                                                              },
                                                              (d, v) =>
                                                              {
@@ -95,7 +96,8 @@ namespace GeniView.Engineer.View
         // Using a DependencyProperty as the backing store for BatteryNormalBrush.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty RangeBrushProperty =
             DependencyProperty.Register("RangeBrush", typeof(Brush), typeof(RadialGauge),
-                                        new PropertyMetadata(new SolidColorBrush(Color.FromArgb(0xFF, 0x8F, 0xCD, 0x3E))));
+                                        new PropertyMetadata(new SolidColorBrush(Color.FromArgb(0xFF, 0x8F, 0xCD, 0x3E)),
+                                                             (d, e) => ((RadialGauge)d).UpdateSegments()));
 
         public Brush RangeBackgroundBrush
         {
@@ -106,7 +108,51 @@ namespace GeniView.Engineer.View
         // Using a DependencyProperty as the backing store for BatteryNormalBrush.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty RangeBackgroundBrushProperty =
             DependencyProperty.Register("RangeBackgroundBrush", typeof(Brush), typeof(RadialGauge),
-                                        new PropertyMetadata(new SolidColorBrush(Color.FromArgb(0xFF, 0xE0, 0xE0, 0xE0))));
+                                        new PropertyMetadata(new SolidColorBrush(Color.FromArgb(0xFF, 0xE4, 0xE7, 0xEB)),
+                                                             (d, e) => ((RadialGauge)d).UpdateSegments()));
+
+        private void UpdateSegments()
+        {
+            if (Segments == null)
+                return;
+
+            Segments.Children.Clear();
+
+            const int count = 32;
+            const double center = 50;
+            const double radius = 37;
+            double level = GaugeLevelInternal;
+            int filled = (int)Math.Round(level / 100.0 * count);
+            if (filled < 0)
+                filled = 0;
+            if (filled > count)
+                filled = count;
+
+            Brush active = RangeBrush ?? Brushes.LimeGreen;
+            Brush idle = RangeBackgroundBrush ?? Brushes.LightGray;
+
+            for (int i = 0; i < count; i++)
+            {
+                double angleDeg = -90 + (i + 0.5) * (360.0 / count);
+                double angleRad = angleDeg * Math.PI / 180.0;
+                double x = center + radius * Math.Cos(angleRad);
+                double y = center + radius * Math.Sin(angleRad);
+
+                var mark = new Border
+                {
+                    Width = 6.2,
+                    Height = 15,
+                    CornerRadius = new CornerRadius(1.6),
+                    Background = i < filled ? active : idle,
+                    RenderTransformOrigin = new Point(0.5, 0.5),
+                    RenderTransform = new RotateTransform(angleDeg + 90)
+                };
+
+                Canvas.SetLeft(mark, x - mark.Width / 2);
+                Canvas.SetTop(mark, y - mark.Height / 2);
+                Segments.Children.Add(mark);
+            }
+        }
 
     }
 

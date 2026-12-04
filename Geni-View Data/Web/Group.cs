@@ -1,16 +1,16 @@
 ﻿using GeniView.Data.Hardware;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace GeniView.Data.Web
 {
+    [Index(nameof(GroupID), IsUnique = true)]
     public partial class Group
     {
         public long ID { get; set; }
 
-        [Index(IsUnique = true)]
         public Guid GroupID { get; set; }
 
         [Required(ErrorMessage = "Name cannot be empty or null.")]

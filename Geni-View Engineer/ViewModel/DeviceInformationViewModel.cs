@@ -623,7 +623,7 @@ namespace GeniView.Engineer.ViewModel
                             }
                         }
                     },
-                    () => IsInEditMode && Device != null && Device.IsOpen));
+                    () => Device != null && Device.IsOpen));
             }
         }
 
@@ -666,7 +666,7 @@ namespace GeniView.Engineer.ViewModel
                             }
                         }
                     },
-                    () => IsInEditMode && Device != null && Device.IsOpen));
+                    () => Device != null && Device.IsOpen));
             }
         }
 
@@ -694,7 +694,7 @@ namespace GeniView.Engineer.ViewModel
 
             set
             {
-                if (_isInEditMode == value)
+                if (value || _isInEditMode == value)
                 {
                     return;
                 }

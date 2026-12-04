@@ -98,9 +98,6 @@
                                 <RowDefinition/>
                                 <RowDefinition/>
                                 <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
@@ -297,50 +294,8 @@
                                     </Style>
                                 </Control.Style>
                             </Control>
-                            <TextBlock Text="Device Data Publishing to Cloud" Grid.Row="10" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Device Communication Timeout" Grid.Row="10" Margin="{DynamicResource PanelItemMargin}" />
                             <Control Grid.Column="1" Grid.Row="10" Margin="{DynamicResource PanelItemMargin}">
-                                <Control.Style>
-                                    <Style TargetType="{x:Type Control}">
-                                        <Style.Resources>
-                                            <ControlTemplate x:Key="EditTemplate">
-                                                <CheckBox IsChecked="{Binding Settings.AgentSettings.DeviceDataPublishEnabled, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
-                                            </ControlTemplate>
-                                            <ControlTemplate x:Key="NormalTemplate">
-                                                <TextBlock Text="{Binding Settings.AgentSettings.DeviceDataPublishEnabled, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
-                                            </ControlTemplate>
-                                        </Style.Resources>
-                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
-                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Control.Style>
-                            </Control>
-                            <TextBlock Text="Device Data Publishing Interval" Grid.Row="11" Margin="{DynamicResource PanelItemMargin}" />
-                            <Control Grid.Column="1" Grid.Row="11" Margin="{DynamicResource PanelItemMargin}">
-                                <Control.Style>
-                                    <Style TargetType="{x:Type Control}">
-                                        <Style.Resources>
-                                            <ControlTemplate x:Key="EditTemplate">
-                                                <xctk:IntegerUpDown Value="{Binding Settings.AgentSettings.DeviceDataPublishIntervalMinutes, Mode=TwoWay}" Minimum="1" Maximum="60"/>
-                                            </ControlTemplate>
-                                            <ControlTemplate x:Key="NormalTemplate">
-                                                <TextBlock Text="{Binding Settings.AgentSettings.DeviceDataPublishIntervalMinutes, StringFormat=\{0\} minutes}" TextWrapping="Wrap"  />
-                                            </ControlTemplate>
-                                        </Style.Resources>
-                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
-                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Control.Style>
-                            </Control>
-                            <TextBlock Text="Device Communication Timeout" Grid.Row="12" Margin="{DynamicResource PanelItemMargin}" />
-                            <Control Grid.Column="1" Grid.Row="12" Margin="{DynamicResource PanelItemMargin}">
                                 <Control.Style>
                                     <Style TargetType="{x:Type Control}">
                                         <Style.Resources>
@@ -360,8 +315,8 @@
                                     </Style>
                                 </Control.Style>
                             </Control>
-                            <TextBlock Text="Device Communication Error Reset" Grid.Row="13" Margin="{DynamicResource PanelItemMargin}" />
-                            <Control Grid.Column="1" Grid.Row="13" Margin="{DynamicResource PanelItemMargin}">
+                            <TextBlock Text="Device Communication Error Reset" Grid.Row="11" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="11" Margin="{DynamicResource PanelItemMargin}">
                                 <Control.Style>
                                     <Style TargetType="{x:Type Control}">
                                         <Style.Resources>
@@ -381,8 +336,8 @@
                                     </Style>
                                 </Control.Style>
                             </Control>
-                            <TextBlock Text="Agent Debug Logging" Grid.Row="14" Margin="{DynamicResource PanelItemMargin}" />
-                            <Control Grid.Column="1" Grid.Row="14" Margin="{DynamicResource PanelItemMargin}">
+                            <TextBlock Text="Agent Debug Logging" Grid.Row="12" Margin="{DynamicResource PanelItemMargin}" />
+                            <Control Grid.Column="1" Grid.Row="12" Margin="{DynamicResource PanelItemMargin}">
                                 <Control.Style>
                                     <Style TargetType="{x:Type Control}">
                                         <Style.Resources>

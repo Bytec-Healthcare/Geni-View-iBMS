@@ -2,70 +2,78 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:app="clr-namespace:GeniView.Engineer"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:fa="http://schemas.fontawesome.io/icons/" x:Class="GeniView.Engineer.View.Notification" 
-             mc:Ignorable="d" Width="380"
-             Foreground="{DynamicResource NotificationMainForeground}" BorderBrush="{DynamicResource NotificationBorderBrush}" BorderThickness="1">
-    <Grid x:Name="LayoutRoot" Background="White">
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:fa="http://schemas.fontawesome.io/icons/"
+             x:Class="GeniView.Engineer.View.Notification"
+             mc:Ignorable="d"
+             MinWidth="440"
+             Background="Transparent"
+             Foreground="{DynamicResource NotificationMainForeground}">
+    <Grid x:Name="LayoutRoot">
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="NotificationTypeVisualStates">
                 <VisualState x:Name="Information"/>
                 <VisualState x:Name="Warning">
                     <Storyboard>
-                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="WarningIcon">
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="WarningWell">
                             <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
                         </ObjectAnimationUsingKeyFrames>
-                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="InfoIcon">
-                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Hidden}"/>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="InfoWell">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
                         </ObjectAnimationUsingKeyFrames>
                     </Storyboard>
                 </VisualState>
                 <VisualState x:Name="Critical">
                     <Storyboard>
-                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="CriticalIcon">
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="CriticalWell">
                             <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
                         </ObjectAnimationUsingKeyFrames>
-                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="InfoIcon">
-                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Hidden}"/>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="InfoWell">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
                         </ObjectAnimationUsingKeyFrames>
                     </Storyboard>
                 </VisualState>
             </VisualStateGroup>
         </VisualStateManager.VisualStateGroups>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        <Grid x:Name="Header" Background="{DynamicResource NotificationTitleBackground}">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="{x:Static Member=app:App.APP_TITLE}" Foreground="{DynamicResource NotificationTitleForeground}" FontSize="16" Margin="10" VerticalAlignment="Center" />
-            <fa:FontAwesome x:Name="CloseIcon" Icon="Close" Foreground="{DynamicResource NotificationTitleForeground}" Grid.Column="1" FontSize="18.667" Margin="10" VerticalAlignment="Center" Visibility="Hidden"/>
-        </Grid>
-        <Grid x:Name="Content" Grid.Row="1" >
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
-            <Grid x:Name="Icons" Margin="20" Height="50" Width="50">
-                <fa:ImageAwesome x:Name="CriticalIcon" Icon="Warning" Foreground="#FFFF5454" Visibility="Hidden"/>
-                <fa:ImageAwesome x:Name="WarningIcon" Icon="Warning" Foreground="#FFFABB3D" Visibility="Hidden"/>
-                <fa:ImageAwesome x:Name="InfoIcon" Icon="InfoCircle" Foreground="#FF36A9E1"/>
+        <Border Margin="22" Background="#FFFFFFFF" BorderBrush="#FFE1E6ED" BorderThickness="1" CornerRadius="18" Padding="22,20">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="28" ShadowDepth="6" Direction="270" Opacity="0.16" Color="#FF1C2B26"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Width="46" Height="46" Margin="0,0,16,0" VerticalAlignment="Top">
+                        <Border x:Name="InfoWell" Background="#FFE8F2F8" CornerRadius="14">
+                            <fa:ImageAwesome x:Name="InfoIcon" Icon="InfoCircle" Foreground="#FF1E4D6B" Width="22" Height="22"/>
+                        </Border>
+                        <Border x:Name="WarningWell" Background="#FFFFF4E2" CornerRadius="14" Visibility="Collapsed">
+                            <fa:ImageAwesome x:Name="WarningIcon" Icon="ExclamationTriangle" Foreground="#FFC47B12" Width="20" Height="20"/>
+                        </Border>
+                        <Border x:Name="CriticalWell" Background="#FFFDECEC" CornerRadius="14" Visibility="Collapsed">
+                            <fa:ImageAwesome x:Name="CriticalIcon" Icon="TimesCircle" Foreground="#FFC45454" Width="22" Height="22"/>
+                        </Border>
+                    </Grid>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static Member=app:App.APP_TITLE}" FontSize="11" FontWeight="SemiBold" Foreground="#FF2C6E8A" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="Message" Text="Saving Application Settings succeeded." FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource NotificationMainForeground}"/>
+                        <TextBlock x:Name="Details" Text="See event history for more details" FontSize="13" TextWrapping="Wrap" Opacity="0.72" Margin="0,6,0,0" Foreground="{DynamicResource NotificationMainForeground}"/>
+                    </StackPanel>
+                </Grid>
+                <StackPanel x:Name="Buttons" Grid.Row="1" Margin="0,22,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
+                    <Button x:Name="ButtonNo" Content="No" MinWidth="96" Margin="0,0,8,0" IsCancel="True" Style="{DynamicResource SecondaryButton}"/>
+                    <Button x:Name="ButtonCancel" Content="Cancel" MinWidth="96" Margin="0,0,8,0" IsCancel="True" Style="{DynamicResource SecondaryButton}"/>
+                    <Button x:Name="ButtonYes" Content="Yes" MinWidth="96" IsDefault="True" Style="{DynamicResource AlertButton}"/>
+                    <Button x:Name="ButtonOK" Content="OK" MinWidth="96" IsDefault="True"/>
+                </StackPanel>
             </Grid>
-            <StackPanel Grid.Column="1" Margin="0,20,30,20" x:Name="Messages">
-                <TextBlock x:Name="Message" Text="Battery has only 10% power remaining" FontSize="16" TextWrapping="Wrap" Foreground="{DynamicResource NotificationMainForeground}" />
-                <TextBlock x:Name="Details" Text="See event history for more details" FontSize="13.333" TextWrapping="Wrap" Foreground="{DynamicResource NotificationMainForeground}" Margin="0,8,0,0" />
-            </StackPanel>
-        </Grid>
-        <StackPanel x:Name="Buttons" Margin="10,0,10,10" Grid.Row="2" HorizontalAlignment="Right" Orientation="Horizontal" >
-            <Button x:Name="ButtonOK" Content="OK" Width="75" Margin="10,0,0,0" IsDefault="True"/>
-            <Button x:Name="ButtonCancel" Content="Cancel" Width="75" Margin="10,0,0,0" IsCancel="True"/>
-            <Button x:Name="ButtonYes" Content="Yes" Width="75" Margin="10,0,0,0" IsDefault="True" Style="{DynamicResource AlertButton}"/>
-            <Button x:Name="ButtonNo" Content="No" Width="75" Margin="10,0,0,0" IsCancel="True"/>
-        </StackPanel>
+        </Border>
     </Grid>
 </UserControl>

@@ -15,7 +15,7 @@
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Border Style="{DynamicResource PanelTitleBorderStyle}">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -27,26 +27,31 @@
                         <Label Content="{Binding DeviceBay.Bay}" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" Padding="0,5,5,5"/>
                     </StackPanel>
                 </Border>
-                <Viewbox Grid.Row="1">
-                    <Grid Height="300" Width="400">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <local:BatteryGauge Padding="10" BatteryLevel="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardStatus.PerceivedStateOfCharge}" BatteryStatus="{Binding DeviceBay.Battery.AgentBatteryLog.Status}" BatteryTitle="{Binding DeviceBay.Battery.AgentBatteryLog.Status, Converter={StaticResource EnumToEnumDescriptionConverter}}" BatterySubtitleVisibility="Collapsed" Grid.ColumnSpan="3" Grid.RowSpan="3"/>
-                        <TextBlock Grid.Row="2" Grid.Column="2" HorizontalAlignment="Right" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardTemperature, StringFormat=\{0\}°C}" FontSize="24" Margin="0,0,10,10" />
-                    </Grid>
-                </Viewbox>
+                <Grid Grid.Row="1" Margin="16,14,16,16" VerticalAlignment="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <local:HexChargeGauge Value="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardStatus.PerceivedStateOfCharge, ValidatesOnNotifyDataErrors=False}"
+                                          HorizontalAlignment="Left" VerticalAlignment="Center"
+                                          Width="148" Height="148" Margin="0,0,16,0"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,0,0">
+                        <TextBlock Text="{Binding DeviceBay.Battery.AgentBatteryLog.Status, Converter={StaticResource EnumToEnumDescriptionConverter}}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                        <Border Style="{DynamicResource MetricCardStyle}" Margin="0">
+                            <StackPanel>
+                                <TextBlock Text="TEMPERATURE" FontSize="11" Opacity="0.55"/>
+                                <TextBlock Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardTemperature, StringFormat=\{0\}°C}" FontSize="28" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
             </Grid>
         </Border>
         <Border x:Name="EmptyBayIndicator"  Visibility="{Binding IsDeviceBayEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" Style="{DynamicResource PanelBorderStyle}" Margin="{DynamicResource PanelOverlayMargin}" d:IsHidden="True">
-            <TextBlock Text="Bay is empty" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18.667" FontWeight="Bold"/>
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Bay is empty" HorizontalAlignment="Center" FontSize="18" Opacity="0.7"/>
+                <TextBlock Text="Seat a battery to see its charge and temperature." HorizontalAlignment="Center" Margin="0,6,0,0" Opacity="0.5"/>
+            </StackPanel>
         </Border>
         <local:BusyIndicator IsBusy="{Binding IsBusy}" d:IsHidden="True"/>
     </Grid>

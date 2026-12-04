@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Geni-View Data/Geni-View Data.csproj" />
+  <Project Path="Geni-View Hardware/Geni-View Hardware.csproj" />
+  <Project Path="Geni-View Hardware Service/Geni-View Hardware Service.csproj" />
+  <Project Path="Geni-View Widget Host/Geni-View Widget Host.csproj" />
+  <Project Path="Geni-View Agent/Geni-View Agent.csproj" />
+  <Project Path="Geni-View Engineer/Geni-View Engineer.csproj" />
+</Solution>

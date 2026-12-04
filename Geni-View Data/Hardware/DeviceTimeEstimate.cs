@@ -1,7 +1,10 @@
 ﻿using System;
 
+using Microsoft.EntityFrameworkCore;
+
 namespace GeniView.Data.Hardware
 {
+    [Owned]
     public class DeviceTimeEstimate : Abstract.Data
     {
         public DeviceTimeEstimate() { }

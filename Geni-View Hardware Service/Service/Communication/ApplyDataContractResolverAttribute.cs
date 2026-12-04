@@ -1,46 +1,30 @@
-﻿using System;
-using System.Data.Entity.Core.Objects;
-using System.ServiceModel.Channels;
-using System.ServiceModel.Description;
+﻿using CoreWCF.Channels;
+using CoreWCF.Description;
+using CoreWCF.Dispatcher;
+using System;
 
 namespace GeniView.Hardware.Service.Communication
 {
     /// <summary>
-    /// The Entity Framework POCO proxy type cannot be directly serialized or deserialized by the Windows Communication Foundation (WCF), 
-    /// because the DataContractSerializer serialization engine can only serialize and deserialize known types. 
-    /// The proxy type is not a known type. To serialize POCO proxies as POCO entities, use the ProxyDataContractResolver 
-    /// class to map proxy types to POCO types during serialization.
-    /// Source: https://msdn.microsoft.com/en-us/library/vstudio/ee705457(v=vs.100).aspx
+    /// Kept so existing operation attributes still attach. EF Core does not emit
+    /// proxy types, so no data-contract resolver is required.
     /// </summary>
     public class ApplyDataContractResolverAttribute : Attribute, IOperationBehavior
     {
-        public ApplyDataContractResolverAttribute()
-        {
-        }
-
         public void AddBindingParameters(OperationDescription description, BindingParameterCollection parameters)
         {
         }
 
-        public void ApplyClientBehavior(OperationDescription description, System.ServiceModel.Dispatcher.ClientOperation proxy)
+        public void ApplyClientBehavior(OperationDescription description, ClientOperation proxy)
         {
-            DataContractSerializerOperationBehavior dataContractSerializerOperationBehavior =
-                description.Behaviors.Find<DataContractSerializerOperationBehavior>();
-            dataContractSerializerOperationBehavior.DataContractResolver =
-                new ProxyDataContractResolver();
         }
 
-        public void ApplyDispatchBehavior(OperationDescription description, System.ServiceModel.Dispatcher.DispatchOperation dispatch)
+        public void ApplyDispatchBehavior(OperationDescription description, DispatchOperation dispatch)
         {
-            DataContractSerializerOperationBehavior dataContractSerializerOperationBehavior =
-                description.Behaviors.Find<DataContractSerializerOperationBehavior>();
-            dataContractSerializerOperationBehavior.DataContractResolver =
-                new ProxyDataContractResolver();
         }
 
         public void Validate(OperationDescription description)
         {
-            // Do validation.
         }
     }
 }

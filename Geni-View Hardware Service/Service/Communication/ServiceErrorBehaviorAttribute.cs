@@ -1,6 +1,8 @@
 ﻿using System;
-using System.ServiceModel.Description;
-using System.ServiceModel.Dispatcher;
+using CoreWCF;
+using CoreWCF.Channels;
+using CoreWCF.Description;
+using CoreWCF.Dispatcher;
 
 namespace GeniView.Hardware.Service.Communication
 {
@@ -17,10 +19,10 @@ namespace GeniView.Hardware.Service.Communication
             this.errorHandlerType = errorHandlerType;
         }
 
-        public void AddBindingParameters(ServiceDescription serviceDescription, System.ServiceModel.ServiceHostBase serviceHostBase, System.Collections.ObjectModel.Collection<ServiceEndpoint> endpoints, System.ServiceModel.Channels.BindingParameterCollection bindingParameters)
+        public void AddBindingParameters(ServiceDescription serviceDescription, ServiceHostBase serviceHostBase, System.Collections.ObjectModel.Collection<ServiceEndpoint> endpoints, BindingParameterCollection bindingParameters)
         { }
 
-        public void ApplyDispatchBehavior(ServiceDescription serviceDescription, System.ServiceModel.ServiceHostBase serviceHostBase)
+        public void ApplyDispatchBehavior(ServiceDescription serviceDescription, ServiceHostBase serviceHostBase)
         {
             IErrorHandler errorHandler;
 
@@ -44,7 +46,7 @@ namespace GeniView.Hardware.Service.Communication
             }
         }
 
-        public void Validate(ServiceDescription serviceDescription, System.ServiceModel.ServiceHostBase serviceHostBase)
+        public void Validate(ServiceDescription serviceDescription, ServiceHostBase serviceHostBase)
         { }
     }
 }

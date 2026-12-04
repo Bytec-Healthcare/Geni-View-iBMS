@@ -5537,16 +5537,16 @@ namespace GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService {
         System.Threading.Tasks.Task<System.Collections.Generic.List<System.DateTime>> GetMissingDeviceEventDatesAsync(string serialNumber, System.Collections.Generic.List<System.DateTime> availableEventDates);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeviceDataPublishService/PublishDeviceData", ReplyAction="http://tempuri.org/IDeviceDataPublishService/PublishDeviceDataResponse")]
-        void PublishDeviceData(GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Device device, System.Collections.Generic.List<GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Battery> batteries, GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Agent agent);
+        void PublishDeviceData(GeniView.Data.Hardware.Device device, System.Collections.Generic.List<GeniView.Data.Hardware.Battery> batteries, GeniView.Data.Agent.Agent agent);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeviceDataPublishService/PublishDeviceData", ReplyAction="http://tempuri.org/IDeviceDataPublishService/PublishDeviceDataResponse")]
-        System.Threading.Tasks.Task PublishDeviceDataAsync(GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Device device, System.Collections.Generic.List<GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Battery> batteries, GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Agent agent);
+        System.Threading.Tasks.Task PublishDeviceDataAsync(GeniView.Data.Hardware.Device device, System.Collections.Generic.List<GeniView.Data.Hardware.Battery> batteries, GeniView.Data.Agent.Agent agent);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeviceDataPublishService/PublishBatteryData", ReplyAction="http://tempuri.org/IDeviceDataPublishService/PublishBatteryDataResponse")]
-        void PublishBatteryData(GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Battery battery, GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Agent agent);
+        void PublishBatteryData(GeniView.Data.Hardware.Battery battery, GeniView.Data.Agent.Agent agent);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeviceDataPublishService/PublishBatteryData", ReplyAction="http://tempuri.org/IDeviceDataPublishService/PublishBatteryDataResponse")]
-        System.Threading.Tasks.Task PublishBatteryDataAsync(GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Battery battery, GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Agent agent);
+        System.Threading.Tasks.Task PublishBatteryDataAsync(GeniView.Data.Hardware.Battery battery, GeniView.Data.Agent.Agent agent);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5557,19 +5557,18 @@ namespace GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public partial class DeviceDataPublishServiceClient : System.ServiceModel.ClientBase<GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.IDeviceDataPublishService>, GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.IDeviceDataPublishService {
         
-        public DeviceDataPublishServiceClient() {
+        public DeviceDataPublishServiceClient() :
+                base(CreateBinding(), new System.ServiceModel.EndpointAddress("http://bytec.azurewebsites.net/Services/GeniViewDeviceDataPublishService.svc")) {
         }
-        
-        public DeviceDataPublishServiceClient(string endpointConfigurationName) : 
-                base(endpointConfigurationName) {
-        }
-        
-        public DeviceDataPublishServiceClient(string endpointConfigurationName, string remoteAddress) : 
-                base(endpointConfigurationName, remoteAddress) {
-        }
-        
-        public DeviceDataPublishServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
-                base(endpointConfigurationName, remoteAddress) {
+
+        private static System.ServiceModel.Channels.Binding CreateBinding() {
+            System.ServiceModel.Channels.CustomBinding binding = new System.ServiceModel.Channels.CustomBinding();
+            binding.Elements.Add(new System.ServiceModel.Channels.BinaryMessageEncodingBindingElement());
+            binding.Elements.Add(new System.ServiceModel.Channels.HttpTransportBindingElement {
+                MaxBufferSize = 1048576,
+                MaxReceivedMessageSize = 1048576
+            });
+            return binding;
         }
         
         public DeviceDataPublishServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
@@ -5688,19 +5687,19 @@ namespace GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService {
             return base.Channel.GetMissingDeviceEventDatesAsync(serialNumber, availableEventDates);
         }
         
-        public void PublishDeviceData(GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Device device, System.Collections.Generic.List<GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Battery> batteries, GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Agent agent) {
+        public void PublishDeviceData(GeniView.Data.Hardware.Device device, System.Collections.Generic.List<GeniView.Data.Hardware.Battery> batteries, GeniView.Data.Agent.Agent agent) {
             base.Channel.PublishDeviceData(device, batteries, agent);
         }
         
-        public System.Threading.Tasks.Task PublishDeviceDataAsync(GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Device device, System.Collections.Generic.List<GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Battery> batteries, GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Agent agent) {
+        public System.Threading.Tasks.Task PublishDeviceDataAsync(GeniView.Data.Hardware.Device device, System.Collections.Generic.List<GeniView.Data.Hardware.Battery> batteries, GeniView.Data.Agent.Agent agent) {
             return base.Channel.PublishDeviceDataAsync(device, batteries, agent);
         }
         
-        public void PublishBatteryData(GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Battery battery, GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Agent agent) {
+        public void PublishBatteryData(GeniView.Data.Hardware.Battery battery, GeniView.Data.Agent.Agent agent) {
             base.Channel.PublishBatteryData(battery, agent);
         }
         
-        public System.Threading.Tasks.Task PublishBatteryDataAsync(GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Battery battery, GeniView.Hardware.Service.GeniViewCloudDeviceDataPublishService.Agent agent) {
+        public System.Threading.Tasks.Task PublishBatteryDataAsync(GeniView.Data.Hardware.Battery battery, GeniView.Data.Agent.Agent agent) {
             return base.Channel.PublishBatteryDataAsync(battery, agent);
         }
     }

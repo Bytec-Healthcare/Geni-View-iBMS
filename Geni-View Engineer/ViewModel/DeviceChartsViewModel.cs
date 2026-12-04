@@ -1,11 +1,12 @@
 ﻿using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.CommandWpf;
 using GeniView.Data.Hardware;
-using GeniView.Engineer.GeniViewAgentCommunicationService;
+using GeniView.Hardware.Service.Repository;
 using GeniView.Engineer.Model;
 using NLog;
 using OxyPlot;
 using OxyPlot.Axes;
+using OxyPlot.Legends;
 using OxyPlot.Series;
 using System;
 using System.Collections.Generic;
@@ -131,9 +132,38 @@ namespace GeniView.Engineer.ViewModel
             try
             {
                 if (isLiveMode)
+                {
                     Devices = _serviceManager.SafeExecute(x => x.GetDevices());
+                }
                 else
-                    Devices = _serviceManager.SafeExecute(x => x.GetLoggedDevices());
+                {
+                    var deviceList = new List<Device>();
+                    try
+                    {
+                        var loggedDevices = _serviceManager.SafeExecute(x => x.GetLoggedDevices());
+                        if (loggedDevices != null)
+                            deviceList.AddRange(loggedDevices);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.Error(ex, "Obtaining list of Devices from repository failed.");
+                    }
+
+                    var connected = _serviceManager.SafeExecute(x => x.GetDevices());
+                    if (connected != null)
+                    {
+                        foreach (var device in connected)
+                        {
+                            if (device == null || string.IsNullOrWhiteSpace(device.SerialNumber))
+                                continue;
+
+                            if (!deviceList.Any(d => d.SerialNumber == device.SerialNumber))
+                                deviceList.Add(device);
+                        }
+                    }
+
+                    Devices = deviceList;
+                }
 
                 if (Devices != null && Devices.Count() > 0)
                     SelectedDevice = Devices.First();
@@ -158,7 +188,7 @@ namespace GeniView.Engineer.ViewModel
             //plotModel.Title = "Device Parameters";
             plotModel.TextColor = OxyColors.Gray;
             plotModel.PlotAreaBorderColor = OxyColors.Gray;
-            plotModel.LegendPlacement = LegendPlacement.Outside;
+            plotModel.Legends.Add(new Legend { LegendPlacement = LegendPlacement.Outside });
 
             plotModel.MouseDown += (sender, args) =>
             {

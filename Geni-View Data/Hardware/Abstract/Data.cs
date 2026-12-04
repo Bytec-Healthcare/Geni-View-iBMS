@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
 using System.Text;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Xml.Serialization;
 
 namespace GeniView.Data.Hardware.Abstract
@@ -20,9 +21,11 @@ namespace GeniView.Data.Hardware.Abstract
             Errors = new Dictionary<string, List<string>>();
         }
 
+        [NotMapped]
         [XmlIgnore] // Need this for XmlSerializer used for exporting settings to XML file.
         public Dictionary<string, List<string>> Errors { get; set; }
 
+        [NotMapped]
         public bool HasErrors
         {
             get

@@ -11,21 +11,21 @@
         </Setter>
     </Style>
     
-    <SolidColorBrush x:Key="RadioButton.Static.Foreground" Color="#CCFFFFFF"/>
-    <SolidColorBrush x:Key="RadioButton.Static.Background" Color="#FF263238"/>
+    <SolidColorBrush x:Key="RadioButton.Static.Foreground" Color="#FFF4F7FB"/>
+    <SolidColorBrush x:Key="RadioButton.Static.Background" Color="#FF0E1624"/>
     <SolidColorBrush x:Key="RadioButton.Static.Border"/>
     <SolidColorBrush x:Key="RadioButton.MouseOver.Foreground" Color="White"/>
     <SolidColorBrush x:Key="RadioButton.MouseOver.Background" Color="#10FFFFFF"/>
     <SolidColorBrush x:Key="RadioButton.MouseOver.Border"/>
-    <SolidColorBrush x:Key="RadioButton.MouseOver.Glyph" Color="#FFFF5454"/>
+    <SolidColorBrush x:Key="RadioButton.MouseOver.Glyph" Color="#FFD5E3F0"/>
     <SolidColorBrush x:Key="RadioButton.Disabled.Foreground" Color="#4CFFFFFF"/>
     <SolidColorBrush x:Key="RadioButton.Disabled.Background"/>
     <SolidColorBrush x:Key="RadioButton.Disabled.Border"/>
     <SolidColorBrush x:Key="RadioButton.Disabled.Glyph"/>
     <SolidColorBrush x:Key="RadioButton.Pressed.Foreground" Color="White"/>
-    <SolidColorBrush x:Key="RadioButton.Pressed.Background" Color="#FF15252C"/>
+    <SolidColorBrush x:Key="RadioButton.Pressed.Background" Color="#FF1B2A40"/>
     <SolidColorBrush x:Key="RadioButton.Pressed.Border"/>
-    <SolidColorBrush x:Key="RadioButton.Pressed.Glyph" Color="#FF36A9E1"/>
+    <SolidColorBrush x:Key="RadioButton.Pressed.Glyph" Color="#FF9EBFDC"/>
     <SolidColorBrush x:Key="RadioButton.Static.Glyph"/>
     <Style x:Key="MainMenuButtonStyle" TargetType="{x:Type RadioButton}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
@@ -82,6 +82,6 @@
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Stretch"/>
         <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="Height" Value="30"/>
+        <Setter Property="Height" Value="36"/>
     </Style>
 </ResourceDictionary>

@@ -3,6 +3,7 @@ using GeniView.Engineer.View;
 using Microsoft.Win32;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Media;
 
 namespace GeniView.Engineer.Service
 {
@@ -10,16 +11,9 @@ namespace GeniView.Engineer.Service
     {
         public bool ShowMessageBox(NotificationTypes type, string message, string details, NotificationButtons buttons)
         {
-            Window mw = new Window();
-            mw.WindowStyle = WindowStyle.None;
-            mw.ShowInTaskbar = false;
-            mw.SizeToContent = SizeToContent.WidthAndHeight;
-            mw.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-            mw.ResizeMode = ResizeMode.NoResize;
-            mw.SnapsToDevicePixels = true;
+            Window mw = CreateDialogWindow();
 
             Notification n = new Notification(type, message, details, buttons);
-            n.Width = 500;
             n.ButtonOK.Click += (o, e) => { mw.DialogResult = true; };
             n.ButtonCancel.Click += (o, e) => { mw.DialogResult = false; };
             n.ButtonYes.Click += (o, e) => { mw.DialogResult = true; };
@@ -39,14 +33,7 @@ namespace GeniView.Engineer.Service
 
             Application.Current.Dispatcher.Invoke(() =>
             {
-                Window mw = new Window();
-                mw.WindowStyle = WindowStyle.None;
-                mw.ShowInTaskbar = false;
-                mw.SizeToContent = SizeToContent.WidthAndHeight;
-                mw.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-                mw.ResizeMode = ResizeMode.NoResize;
-                mw.SnapsToDevicePixels = true;
-                mw.Title = App.APP_TITLE;
+                Window mw = CreateDialogWindow();
 
                 mw.Content = content;
 
@@ -65,14 +52,7 @@ namespace GeniView.Engineer.Service
             {
                 Application.Current.Dispatcher.Invoke(() =>
                 {
-                    Window mw = new Window();
-                    mw.WindowStyle = WindowStyle.None;
-                    mw.ShowInTaskbar = false;
-                    mw.SizeToContent = SizeToContent.WidthAndHeight;
-                    mw.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-                    mw.ResizeMode = ResizeMode.NoResize;
-                    mw.SnapsToDevicePixels = true;
-                    mw.Title = App.APP_TITLE;
+                    Window mw = CreateDialogWindow();
 
                     mw.Content = content;
 
@@ -82,6 +62,23 @@ namespace GeniView.Engineer.Service
                     mw.ShowDialog();
                 });
             });
+        }
+
+        private static Window CreateDialogWindow()
+        {
+            return new Window
+            {
+                WindowStyle = WindowStyle.None,
+                AllowsTransparency = true,
+                Background = Brushes.Transparent,
+                ShowInTaskbar = false,
+                SizeToContent = SizeToContent.WidthAndHeight,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                ResizeMode = ResizeMode.NoResize,
+                SnapsToDevicePixels = true,
+                UseLayoutRounding = true,
+                Title = App.APP_TITLE
+            };
         }
 
         public string ShowOpenFileDialog(string fileName, string extension, string filter)

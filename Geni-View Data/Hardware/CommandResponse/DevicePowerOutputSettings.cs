@@ -1,7 +1,10 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
+using Microsoft.EntityFrameworkCore;
+
 namespace GeniView.Data.Hardware
 {
+    [Owned]
     public class DevicePowerOutputSettings : Abstract.Data
     {
         public DevicePowerOutputSettings DeepCopy()

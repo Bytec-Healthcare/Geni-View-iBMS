@@ -97,23 +97,31 @@ namespace GeniView.Hardware
             {
                 _logger.Error("Device did not return an expected response.");
 
-                try
+                // A reply that starts with R is another command's answer, not a dead link.
+                // Closing and reopening here sends a new command and makes the next read
+                // pick up that reply, so the live values keep dropping out and coming back.
+                bool shiftedReply = readData != null && readData.StartsWith("R");
+                if (shiftedReply == false)
                 {
-                    // Get reset setting from app settings. Need to make sure we can read the value.
-                    var settings = (ClientSettingsSection)ConfigurationManager.GetSection("userSettings/GeniView.Hardware.Service.Properties.Settings");
-                    var resetSetting = bool.Parse(settings.Settings.Get("DeviceCommunicationErrorResetEnabled").Value.ValueXml.LastChild.InnerText);
-
-                    // 0 means disabled.
-                    if (resetSetting)
+                    try
                     {
-                        var result = this._device.Reset();
-                        _logger.Warn("Resetting Device communication {0}", (result ? "succeeded." : "failed."));
+                        // Get reset setting from app settings. Need to make sure we can read the value.
+                        var settings = (ClientSettingsSection)ConfigurationManager.GetSection("userSettings/GeniView.Hardware.Service.Properties.Settings");
+                        string resetText = settings.Settings.Get("DeviceCommunicationErrorResetEnabled").Value.ValueXml.InnerText;
+                        var resetSetting = bool.Parse(resetText.Trim());
+
+                        // 0 means disabled.
+                        if (resetSetting)
+                        {
+                            var result = this._device.Reset();
+                            _logger.Warn("Resetting Device communication {0}", (result ? "succeeded." : "failed."));
+                        }
                     }
-                }
-                catch (Exception)
-                {
-                    // To be safe that we can read the property value always even when namespace changes.
-                    throw new InvalidOperationException("DeviceCommunicationErrorResetEnabled must be set");
+                    catch (Exception)
+                    {
+                        // To be safe that we can read the property value always even when namespace changes.
+                        throw new InvalidOperationException("DeviceCommunicationErrorResetEnabled must be set");
+                    }
                 }
 
                 throw new DeviceException(ERROR_INVALID_DATA + " Command: " + (securityTokenToHide == null ? command : command.Replace(securityTokenToHide, SECURITY_TOKEN_REPLACEMENT))

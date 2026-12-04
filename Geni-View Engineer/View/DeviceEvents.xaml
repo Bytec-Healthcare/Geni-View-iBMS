@@ -65,9 +65,9 @@
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" SharedSizeGroup="ListColumnOne"/>
                                         <ColumnDefinition Width="Auto" SharedSizeGroup="ListColumnTwo"/>
-                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ListColumnThree"/>
+                                        <ColumnDefinition Width="*" SharedSizeGroup="ListColumnThree"/>
                                         <ColumnDefinition Width="Auto" SharedSizeGroup="ListColumnFour"/>
-                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <Label Content="Time" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" Margin="10,0"/>
                                     <Label Grid.Column="1" Content="Type" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" Margin="10,0"/>
@@ -76,20 +76,20 @@
                                     <Label Grid.Column="4" Content="Device Serial Number" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" Margin="10,0"/>
                                 </Grid>
                             </Border>
-                            <ListBox ItemsSource="{Binding DeviceEvents}" HorizontalContentAlignment="Stretch" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Auto" BorderBrush="{x:Null}" BorderThickness="0" Margin="2" Foreground="{DynamicResource MainForeground}">
+                            <ListBox ItemsSource="{Binding DeviceEvents}" HorizontalContentAlignment="Stretch" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" BorderBrush="{x:Null}" BorderThickness="0" Margin="2" Foreground="{DynamicResource MainForeground}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" SharedSizeGroup="ListColumnOne"/>
                                                 <ColumnDefinition Width="Auto" SharedSizeGroup="ListColumnTwo"/>
-                                                <ColumnDefinition Width="Auto" SharedSizeGroup="ListColumnThree"/>
+                                                <ColumnDefinition Width="*" SharedSizeGroup="ListColumnThree"/>
                                                 <ColumnDefinition Width="Auto" SharedSizeGroup="ListColumnFour"/>
                                                 <ColumnDefinition/>
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Text="{Binding Timestamp}" Margin="10,0"/>
                                             <TextBlock Text="{Binding EventTypeText}" Grid.Column="1" Margin="10,0"/>
-                                            <TextBlock Text="{Binding Description}" Grid.Column="2" Margin="10,0"/>
+                                            <TextBlock Text="{Binding Description}" Grid.Column="2" Margin="10,0" TextWrapping="Wrap"/>
                                             <TextBlock Text="{Binding SourceText}" Grid.Column="3" Margin="10,0"/>
                                             <TextBlock Text="{Binding DeviceSerialNumber}" Grid.Column="4" Margin="10,0"/>
                                         </Grid>

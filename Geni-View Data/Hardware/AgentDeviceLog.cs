@@ -89,6 +89,7 @@ namespace GeniView.Data.Hardware
 
         public DevicePower PowerOutput { get; set; }
 
+        [NotMapped]
         public double ChargingPower { get { return Math.Abs(PowerInput.Power - PowerOutput.Power); } }
 
         public int DeviceCapacity { get; set; }

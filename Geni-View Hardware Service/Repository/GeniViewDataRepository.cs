@@ -1,32 +1,17 @@
 ﻿using GeniView.Data.Hardware;
+using GeniView.Data.Hardware.Event;
+using Microsoft.EntityFrameworkCore;
 using System;
-using System.Data.Entity;
 using System.IO;
 
 namespace GeniView.Hardware.Service.Repository
 {
     class GeniViewDataRepository : DbContext
     {
-        public GeniViewDataRepository() : base("GeniViewDataRepository")
+        public GeniViewDataRepository()
         {
-            string dataDirectoryPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + @"\Bytec\Geni-View Agent");
-
-            if(!Directory.Exists(dataDirectoryPath))
-            {
-                try
-                {
-                    Directory.CreateDirectory(dataDirectoryPath);
-                }
-                catch (Exception)
-                {
-
-                    throw;
-                }
-            }
-
-            // To set data directory dynamically, i.e. without hardcoding in config file. Use connectionString="|DataDirectory|\GeniViewDataRepository.sdf".
-            AppDomain.CurrentDomain.SetData("DataDirectory", dataDirectoryPath);
-            DatabaseFullPath = Path.Combine(dataDirectoryPath, "GeniViewDataRepository.sdf");
+            DatabaseFullPath = GetDatabasePath();
+            Database.EnsureCreated();
         }
 
         internal string DatabaseFullPath { get; private set; }
@@ -42,5 +27,21 @@ namespace GeniView.Hardware.Service.Repository
         public virtual DbSet<AgentBatteryLog> AgentBatteryLogs { get; set; }
 
         public virtual DbSet<InternalBatteryLog> InternalBatteryLogs { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            optionsBuilder.UseSqlite($"Data Source={GetDatabasePath()}");
+        }
+
+        private static string GetDatabasePath()
+        {
+            string dataDirectoryPath = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+                "Bytec",
+                "Geni-View Service");
+
+            Directory.CreateDirectory(dataDirectoryPath);
+            return Path.Combine(dataDirectoryPath, "GeniViewDataRepository.db");
+        }
     }
 }

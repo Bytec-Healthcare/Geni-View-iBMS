@@ -10,6 +10,7 @@ using NLog;
 using SimpleInjector;
 using System;
 using System.Reflection;
+using System.Threading.Tasks;
 using System.Windows;
 
 namespace GeniView.Engineer
@@ -23,7 +24,7 @@ namespace GeniView.Engineer
         // ENGINEER - fully featured app for Bytec engineers.
         // USER - limited app for Bytec customers. This version has password protected features.
 #if ENGINEER
-        public const string APP_TITLE = "Geni-View Engineer";
+        public const string APP_TITLE = "Geni-View Service";
         public static readonly string APP_DATA_FOLDER = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + @"\Bytec\" + APP_TITLE;
 #endif
 
@@ -171,6 +172,15 @@ namespace GeniView.Engineer
         {
             _logger.Info($"{APP_TITLE} version {Assembly.GetEntryAssembly().GetName().Version} has started.");
 
+            try
+            {
+                Task.Run(() => InProcessAgentHost.StartAsync()).GetAwaiter().GetResult();
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex, "The in-process device link did not start. Live dock data will stay unavailable until it is started from Tools.");
+            }
+
             // Call ViewModelLocator so that it gets initialized.
             var d = this.FindResource("ViewModelLocator");
 
@@ -193,6 +203,23 @@ namespace GeniView.Engineer
         private void Application_Exit(object sender, ExitEventArgs e)
         {
             _logger.Info($"{APP_TITLE} is shutting down.");
+            try
+            {
+                NotifyIcon?.Dispose();
+                NotifyIcon = null;
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex, "Removing the tray icon failed.");
+            }
+            try
+            {
+                Task.Run(() => InProcessAgentHost.StopAsync()).GetAwaiter().GetResult();
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex, "Stopping the in-process device link failed.");
+            }
         }
     }
 }

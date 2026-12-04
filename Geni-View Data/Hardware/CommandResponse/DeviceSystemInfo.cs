@@ -1,5 +1,8 @@
-﻿namespace GeniView.Data.Hardware
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace GeniView.Data.Hardware
 {
+    [Owned]
     public class DeviceSystemInfo : Abstract.Data
     {
         public DeviceSystemInfo DeepCopy()
