@@ -5,7 +5,7 @@
     <RootNamespace>GeniView.Engineer</RootNamespace>
     <AssemblyName>GeniView.Application</AssemblyName>
     <ApplicationIcon>Resources\gv_icon.ico</ApplicationIcon>
-    <DefineConstants>$(DefineConstants);USER</DefineConstants>
+    <DefineConstants>$(DefineConstants);ENGINEER</DefineConstants>
     <AssetTargetFallback>$(AssetTargetFallback);net48;net472;net462;net461;net46;net45;net40</AssetTargetFallback>
   </PropertyGroup>
 
@@ -58,7 +58,7 @@
     <ItemGroup>
       <_ConditionalPage Include="MainWindow.xaml;View\About.xaml;View\DeviceInformation.xaml;View\BatteryInformation.xaml" />
     </ItemGroup>
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\build\Expand-ConditionalXaml.ps1&quot; -Source &quot;%(_ConditionalPage.FullPath)&quot; -Define USER" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\build\Expand-ConditionalXaml.ps1&quot; -Source &quot;%(_ConditionalPage.FullPath)&quot; -Define ENGINEER" />
     <ItemGroup>
       <Page Remove="@(_ConditionalPage)" />
       <Page Include="%(_ConditionalPage.RelativeDir)%(_ConditionalPage.Filename).engine.xaml" />

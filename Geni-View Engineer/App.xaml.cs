@@ -24,7 +24,7 @@ namespace GeniView.Engineer
         // ENGINEER - fully featured app for Bytec engineers.
         // USER - limited app for Bytec customers. This version has password protected features.
 #if ENGINEER
-        public const string APP_TITLE = "Geni-View Service";
+        public const string APP_TITLE = "Geni-View Engineer";
         public static readonly string APP_DATA_FOLDER = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + @"\Bytec\" + APP_TITLE;
 #endif
 

@@ -251,7 +251,7 @@
                                     <Style TargetType="{x:Type Control}">
                                         <Style.Resources>
                                             <ControlTemplate x:Key="EditTemplate">
-                                                <TextBox Text="{Binding DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceInterval, Mode=TwoWay}" TextWrapping="Wrap" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
+                                                <TextBox Text="{Binding DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceInterval, Mode=TwoWay}" TextWrapping="Wrap"/>
                                             </ControlTemplate>
                                             <ControlTemplate x:Key="NormalTemplate">
                                                 <TextBlock Text="{Binding DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceInterval}" TextWrapping="Wrap"  />
@@ -281,7 +281,7 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Button Content="Reset Service Counter" Margin="{DynamicResource PanelItemMargin}" Grid.ColumnSpan="2" Command="{Binding ResetBatteryServiceSettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}" IsEnabled="{Binding IsAdminMode}"  />
+                            <Button Content="Reset Service Counter" Margin="{DynamicResource PanelItemMargin}" Grid.ColumnSpan="2" Command="{Binding ResetBatteryServiceSettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}" IsEnabled="{Binding Device.IsOpen}"  />
                             <engineer:Button Content="Erase Internal Logs" Margin="{DynamicResource PanelItemMargin}" Command="{Binding EraseBatteryLogsCommand, Mode=OneWay}" Grid.Row="1" Grid.ColumnSpan="2" Style="{DynamicResource AlertButton}"  />
                         </Grid>
                     </StackPanel>

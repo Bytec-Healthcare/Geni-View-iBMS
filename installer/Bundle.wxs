@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
-  <Bundle Name="Geni-View User"
+  <Bundle Name="Geni-View Engineer"
           Manufacturer="Bytec"
           Version="2.0.0.0"
-          UpgradeCode="dc62953d-f840-4f3b-aa0d-8fdbb7649987"
+          UpgradeCode="7c2d9e41-5a83-4f06-b1e8-6d4a0c9f2b57"
           IconSourceFile="$(var.IconPath)">
     <BootstrapperApplication>
       <bal:WixStandardBootstrapperApplication Theme="rtfLicense"
@@ -12,7 +12,7 @@
                                               ShowVersion="yes" />
     </BootstrapperApplication>
     <Chain>
-      <MsiPackage Id="GeniViewUser" SourceFile="$(var.MsiPath)" />
+      <MsiPackage Id="GeniViewEngineer" SourceFile="$(var.MsiPath)" />
     </Chain>
   </Bundle>
 </Wix>

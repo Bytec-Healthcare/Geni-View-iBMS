@@ -740,7 +740,7 @@ namespace GeniView.Engineer.ViewModel
 
             set
             {
-                if (value || _isInEditMode == value)
+                if (_isInEditMode == value)
                 {
                     return;
                 }
