@@ -34,7 +34,8 @@
                     <RowDefinition/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <Image Source="pack://application:,,,/Resources/gvs_logo.png" Width="168" HorizontalAlignment="Left" Margin="22,24,18,12" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <engineer:Image Source="pack://application:,,,/Resources/gvs_logo.png" Width="168" HorizontalAlignment="Left" Margin="22,24,18,12" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <user:Image Source="pack://application:,,,/Resources/gvu_mark.png" Width="168" HorizontalAlignment="Left" Margin="22,24,18,12" RenderOptions.BitmapScalingMode="HighQuality"/>
                 <StackPanel Grid.Row="1" >
                     <Label Content="Devices" Foreground="{DynamicResource AccentBrush}" Margin="{DynamicResource MainMenuGroupTitleMargin}"/>
                     <StackPanel x:Name="DeviceButtonList" Orientation="Vertical">

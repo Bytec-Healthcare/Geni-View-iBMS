@@ -6,6 +6,11 @@ using System.IO;
 
 namespace GeniView.Hardware.Service.Repository
 {
+    public static class GeniViewDataPaths
+    {
+        public static string DataDirectory { get; set; }
+    }
+
     class GeniViewDataRepository : DbContext
     {
         public GeniViewDataRepository()
@@ -35,10 +40,14 @@ namespace GeniView.Hardware.Service.Repository
 
         private static string GetDatabasePath()
         {
-            string dataDirectoryPath = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
-                "Bytec",
-                "Geni-View Service");
+            string dataDirectoryPath = GeniViewDataPaths.DataDirectory;
+            if (string.IsNullOrWhiteSpace(dataDirectoryPath))
+            {
+                dataDirectoryPath = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+                    "Bytec",
+                    "Geni-View Service");
+            }
 
             Directory.CreateDirectory(dataDirectoryPath);
             return Path.Combine(dataDirectoryPath, "GeniViewDataRepository.db");

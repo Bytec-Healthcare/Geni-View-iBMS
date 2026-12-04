@@ -24,7 +24,9 @@ namespace GeniView.Engineer.GeniViewAgentCommunicationService
             NetTcpBinding binding = new NetTcpBinding(SecurityMode.None)
             {
                 MaxReceivedMessageSize = 20000000,
-                MaxBufferSize = 20000000
+                MaxBufferSize = 20000000,
+                SendTimeout = TimeSpan.FromMinutes(10),
+                ReceiveTimeout = TimeSpan.FromMinutes(10)
             };
             return binding;
         }
@@ -56,6 +58,8 @@ namespace GeniView.Engineer.GeniViewAgentCommunicationService
         public IEnumerable<Device> GetLoggedDevices() => Channel.GetLoggedDevices();
         public IEnumerable<DeviceEvent> GetDeviceEvents(Device device, DeviceDataFilters filters, int page) => Channel.GetDeviceEvents(device, filters, page);
         public IEnumerable<InternalDeviceLog> GetInternalDeviceLogs(Device device, DeviceDataFilters filters, int page) => Channel.GetInternalDeviceLogs(device, filters, page);
+        public IEnumerable<AgentDeviceLog> GetAgentDeviceLogs(Device device, DeviceDataFilters filters, int page) => Channel.GetAgentDeviceLogs(device, filters, page);
+        public IEnumerable<AgentBatteryLog> GetAgentBatteryLogs(Battery battery, DeviceDataFilters filters, int page) => Channel.GetAgentBatteryLogs(battery, filters, page);
         public IEnumerable<Battery> GetLoggedBatteries() => Channel.GetLoggedBatteries();
         public IEnumerable<InternalBatteryLog> GetInternalBatteryLogs(Battery battery, DeviceDataFilters filters, int page) => Channel.GetInternalBatteryLogs(battery, filters, page);
         public DeviceDataRepositoryStats GetDeviceDataRepositoryStats(Device device, Battery battery) => Channel.GetDeviceDataRepositoryStats(device, battery);

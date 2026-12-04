@@ -161,6 +161,16 @@ namespace GeniView.Hardware.Service.Communication
         [OperationContract]
         [System.ServiceModel.OperationContract]
         [ApplyDataContractResolver]
+        IEnumerable<AgentDeviceLog> GetAgentDeviceLogs(Device device, DeviceDataFilters filters, int page);
+
+        [OperationContract]
+        [System.ServiceModel.OperationContract]
+        [ApplyDataContractResolver]
+        IEnumerable<AgentBatteryLog> GetAgentBatteryLogs(Battery battery, DeviceDataFilters filters, int page);
+
+        [OperationContract]
+        [System.ServiceModel.OperationContract]
+        [ApplyDataContractResolver]
         IEnumerable<Battery> GetLoggedBatteries();
 
         [OperationContract]

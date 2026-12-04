@@ -9,5 +9,7 @@ namespace GeniView.Hardware.Service.Repository
         public DateTime? FromDate { get; set; }
 
         public DateTime? ToDate { get; set; }
+
+        public int MaxItems { get; set; }
     }
 }

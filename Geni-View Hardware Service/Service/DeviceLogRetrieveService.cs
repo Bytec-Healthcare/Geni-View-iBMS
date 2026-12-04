@@ -20,8 +20,21 @@ namespace GeniView.Hardware.Service
 
         private static volatile DeviceLogRetrieveService instance;
         private static object syncRoot = new Object();
+        private readonly object _retrieveLock = new object();
 
         private DeviceLogRetrieveService() { }
+
+        /// <summary>
+        /// Downloads onboard dock logs before a date-range export. Newest logs are read
+        /// first and reading stops once the selected start date has been passed.
+        /// </summary>
+        public void RetrieveForExport(string serialNumber, DateTime? oldestInclusive, int maxLogs)
+        {
+            lock (_retrieveLock)
+            {
+                RetrieveDeviceLogs(CancellationToken.None, serialNumber, oldestInclusive, maxLogs, true);
+            }
+        }
 
         public static DeviceLogRetrieveService Instance
         {
@@ -57,7 +70,10 @@ namespace GeniView.Hardware.Service
 
                 while (true)
                 {
-                    RetrieveDeviceLogs(cancellationToken);
+                    lock (_retrieveLock)
+                    {
+                        RetrieveDeviceLogs(cancellationToken, null, null, 0, false);
+                    }
 
                     await Task.Delay(TimeSpan.FromMinutes(AgentSettingsManager.GetSettings().InternalDeviceLogRetrievalIntervalMinutes), cancellationToken);
 
@@ -69,9 +85,9 @@ namespace GeniView.Hardware.Service
             { }
         }
 
-        private void RetrieveDeviceLogs(CancellationToken cancellationToken)
+        private void RetrieveDeviceLogs(CancellationToken cancellationToken, string onlySerialNumber, DateTime? oldestInclusive, int maxLogs, bool throwOnFailure)
         {
-            if (AgentSettingsManager.GetSettings().InternalDeviceLogRetrievalEnabled)
+            if (throwOnFailure || AgentSettingsManager.GetSettings().InternalDeviceLogRetrievalEnabled)
             {
                 try
                 {
@@ -92,12 +108,46 @@ namespace GeniView.Hardware.Service
                             cancellationToken.ThrowIfCancellationRequested();
 
                             DeviceInfo deviceInfo = usbDevice.Commands.GetDeviceInfo();
+                            if (onlySerialNumber != null && deviceInfo.SerialNumber != onlySerialNumber)
+                                continue;
+
                             Device originalDevice = db.Devices.FirstOrDefault(d => d.SerialNumber == deviceInfo.SerialNumber);
+                            if (originalDevice == null && !string.IsNullOrWhiteSpace(deviceInfo.SerialNumber))
+                            {
+                                originalDevice = new Device
+                                {
+                                    SerialNumber = deviceInfo.SerialNumber,
+                                    FirmwareVersion = deviceInfo.FirmwareVersion
+                                };
+                                db.Devices.Add(originalDevice);
+                                db.SaveChanges();
+                            }
 
                             if (originalDevice != null)
                             {
-                                // Get currently available logs in device memory.
-                                LogInfo dli = usbDevice.Commands.GetDeviceLogIndices();
+                                usbDevice.Commands.SuspendUnreadLogPolling = true;
+                                try
+                                {
+                                LogInfo dli;
+                                try
+                                {
+                                    dli = usbDevice.Commands.GetDeviceLogIndices();
+                                }
+                                catch (DeviceException)
+                                {
+                                    _logger.Info("Log index command was not accepted. Reading the newest onboard log instead.");
+                                    InternalDeviceLog latestLog = usbDevice.Commands.GetUnreadDeviceLog(true);
+                                    if (latestLog == null)
+                                        throw new DeviceException("The dock did not return an onboard log.");
+                                    _logger.Info("Newest onboard log index is {0}, recorded at {1}.", latestLog.LogIndex, latestLog.Timestamp);
+
+                                    dli = new LogInfo
+                                    {
+                                        StartIndex = 0,
+                                        EndIndex = latestLog.LogIndex
+                                    };
+                                    repo.AddInternalDeviceLog(deviceInfo.SerialNumber, latestLog);
+                                }
 
                                 if (dli.LogCount > 0)
                                 {
@@ -125,19 +175,45 @@ namespace GeniView.Hardware.Service
 
                                         // Note: Log retrieval with internal pointers vs. by explicit index did not have significant performance
                                         //       difference. Considering the benefits of having the latest logs first, we changed to retrieval from newest to oldest.
+                                        int savedLogs = 0;
+                                        int consecutiveReadFailures = 0;
                                         for (long i = dli.EndIndex; i >= newLogsStartIndex; i--)
                                         {
                                             // Check for cancellation.
                                             cancellationToken.ThrowIfCancellationRequested();
 
-                                            var deviceLog = usbDevice.Commands.GetDeviceLog(i);
-                                            if (deviceLog != null)
-                                                repo.AddInternalDeviceLog(deviceInfo.SerialNumber, deviceLog);
+                                            InternalDeviceLog deviceLog;
+                                            try
+                                            {
+                                                deviceLog = usbDevice.Commands.GetDeviceLog(i);
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                consecutiveReadFailures++;
+                                                _logger.Warn(ex, "Skipping device log index {0}.", i);
+                                                if (consecutiveReadFailures >= 5)
+                                                    throw;
+                                                continue;
+                                            }
+
+                                            consecutiveReadFailures = 0;
+                                            if (deviceLog == null)
+                                                continue;
+
+                                            repo.AddInternalDeviceLog(deviceInfo.SerialNumber, deviceLog);
+                                            savedLogs++;
+
+                                            if (oldestInclusive.HasValue && deviceLog.Timestamp < oldestInclusive.Value)
+                                                break;
+
+                                            if (maxLogs > 0 && savedLogs >= maxLogs)
+                                                break;
                                         }
                                     }
 
-                                    // If, after above ops, data count still less than available logs in device memory, we must be missing some.
-                                    if (dli.LogCount > logsInDbQuery.Count())
+                                    // A date-range export stops at the selected start date. Filling every
+                                    // older gap would ignore that range and read the dock's whole memory.
+                                    if (oldestInclusive.HasValue == false && maxLogs <= 0 && dli.LogCount > logsInDbQuery.Count())
                                     {
                                         _logger.Warn("Missing Device internal logs in repository, trying to retrieve individually by Index.");
 
@@ -187,6 +263,11 @@ namespace GeniView.Hardware.Service
                                     _logger.Debug($"Processing Device internal logs for Device {deviceInfo.SerialNumber} has completed.");
                                     _logger.Debug($"Available logs in Repository after processing: Start Index {startIndexInDb}, End Index {endIndexInDb}, Count {logsInDbQuery.Count()}.");
                                 }
+                                }
+                                finally
+                                {
+                                    usbDevice.Commands.SuspendUnreadLogPolling = false;
+                                }
                             }
                         }
                     }
@@ -197,6 +278,8 @@ namespace GeniView.Hardware.Service
                 {
                     string message = "Retrieving Device internal logs failed.";
                     _logger.Error(ex, message);
+                    if (throwOnFailure)
+                        throw;
                 }
             }
         }

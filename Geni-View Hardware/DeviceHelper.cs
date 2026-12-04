@@ -149,15 +149,11 @@ namespace GeniView.Hardware
                 var po = SafeExecute(usbDevice, x => x.GetDevicePowerOutput());
                 deviceData.PowerOutput = po.Success ? po.Data : (DevicePower)SetDataError(new DevicePower());
 
-                //DeviceLogCount
-                var dlc = SafeExecute(usbDevice, x => x.GetDeviceLogIndices());
-                if (dlc.Success == false)
-                {
-                    deviceData.InternalDeviceLogCount = null;
-                    SetDataError(deviceData, "DeviceLogCount");
-                }
+                LogInfo deviceLogInfo;
+                if (usbDevice.Commands.TryGetDeviceLogIndices(out deviceLogInfo))
+                    deviceData.InternalDeviceLogCount = deviceLogInfo.LogCount;
                 else
-                    deviceData.InternalDeviceLogCount = dlc.Data.LogCount;
+                    deviceData.InternalDeviceLogCount = null;
 
                 //BayCount
                 var bc = SafeExecute(usbDevice, x => x.GetDeviceBayCount());
@@ -564,7 +560,6 @@ namespace GeniView.Hardware
                             else
                                 bay.Battery.AgentBatteryLog.SlowChangingDataB = bsdb.Data;
 
-                            //BatteryLogCount
                             var blc = SafeExecute(usbDevice, x => x.GetBatteryLogIndices(i));
                             if (blc.Success == false)
                             {
@@ -652,8 +647,10 @@ namespace GeniView.Hardware
                 int logTimeToleranceSeconds = 60;
 
                 // If log is too old, move to latest log and only include if it's within tolerated time difference between present and log time.
-                var log = SafeExecute(usbDevice, x => x.GetUnreadDeviceLog(false));
-                if (log.Success && log.Data != null)
+                var log = usbDevice.Commands.SuspendUnreadLogPolling
+                    ? null
+                    : SafeExecute(usbDevice, x => x.GetUnreadDeviceLog(false));
+                if (log != null && log.Success && log.Data != null)
                 {
                     if (Math.Abs(log.Data.Timestamp.Subtract(timestamp).TotalSeconds) <= logTimeToleranceSeconds)
                         device.InternalDeviceLog = log.Data; // No need to set error for log as there might not be new log(s).

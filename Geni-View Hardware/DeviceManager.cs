@@ -4,7 +4,8 @@ using NLog;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
+using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace GeniView.Hardware
 {
@@ -31,12 +32,6 @@ namespace GeniView.Hardware
         private DeviceManager()
         {
             _currentDevices = new SynchronizedCollection<UsbDevice>(_syncRoot);
-            _deviceListProvider = DeviceList.Local;
-
-            // Create the initial list.
-            EnumerateDevices();
-
-            // Start monitoring the devices.
             StartMonitoringDevices();
         }
 
@@ -96,15 +91,87 @@ namespace GeniView.Hardware
 
         private void StartMonitoringDevices()
         {
-            Task.Run(() =>
+            // HidSharp reports a newly attached dock through a window message.
+            // The old agent missed that message, so a device connected after
+            // startup stayed invisible until the Windows service was restarted.
+            var thread = new Thread(MonitorDevices)
             {
-                while (true)
+                IsBackground = true,
+                Name = "Geni-View device monitor"
+            };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+        }
+
+        private void MonitorDevices()
+        {
+            _deviceListProvider = DeviceList.Local;
+            _deviceListProvider.Changed += (sender, args) =>
+            {
+                try
                 {
                     EnumerateDevices();
-
-                    System.Threading.Thread.Sleep(1000);
                 }
-            });
+                catch (Exception ex)
+                {
+                    _logger.Warn(ex, "Device list refresh failed.");
+                }
+            };
+
+            var nextEnumerate = DateTime.UtcNow;
+            while (true)
+            {
+                // Keep the HidSharp window responsive. A one-second sleep here
+                // used to hide a dock until the next poll, and a thread with no
+                // pump hid it until the process was restarted.
+                PumpPendingMessages();
+                if (DateTime.UtcNow >= nextEnumerate)
+                {
+                    try
+                    {
+                        EnumerateDevices();
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.Warn(ex, "Device enumeration failed.");
+                    }
+
+                    nextEnumerate = DateTime.UtcNow.AddSeconds(1);
+                }
+
+                Thread.Sleep(200);
+            }
+        }
+
+        private static void PumpPendingMessages()
+        {
+            NativeMessage message;
+            while (PeekMessage(out message, IntPtr.Zero, 0, 0, 1))
+            {
+                TranslateMessage(ref message);
+                DispatchMessage(ref message);
+            }
+        }
+
+        [DllImport("user32.dll")]
+        private static extern bool PeekMessage(out NativeMessage message, IntPtr window, uint filterMin, uint filterMax, uint remove);
+
+        [DllImport("user32.dll")]
+        private static extern bool TranslateMessage(ref NativeMessage message);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr DispatchMessage(ref NativeMessage message);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct NativeMessage
+        {
+            public IntPtr Window;
+            public uint Message;
+            public IntPtr WParam;
+            public IntPtr LParam;
+            public uint Time;
+            public int X;
+            public int Y;
         }
 
         private void OnDeviceChanged(DeviceChangedEventArgs<UsbDevice> e)

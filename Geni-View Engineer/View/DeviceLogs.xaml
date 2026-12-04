@@ -166,7 +166,7 @@
                             <Border x:Name="DeviceLogExport" Style="{DynamicResource PanelBorderStyle}">
                                 <StackPanel>
                                     <Border Style="{DynamicResource PanelTitleBorderStyle}">
-                                        <Label Content="Export Internal Device Logs" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                        <Label Content="Export Device Logs" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
                                     </Border>
                                     <Grid >
                                         <Grid.RowDefinitions>
@@ -198,7 +198,7 @@
                             <Border x:Name="BatteryLogExport" Grid.Row="1" Style="{DynamicResource PanelBorderStyle}">
                                 <StackPanel>
                                     <Border Style="{DynamicResource PanelTitleBorderStyle}">
-                                        <Label Content="Export Internal Battery Logs" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                        <Label Content="Export Battery Logs" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
                                     </Border>
                                     <Grid >
                                         <Grid.RowDefinitions>

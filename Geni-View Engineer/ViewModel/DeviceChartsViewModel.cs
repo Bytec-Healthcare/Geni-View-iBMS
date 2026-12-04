@@ -40,7 +40,7 @@ namespace GeniView.Engineer.ViewModel
             else
             {
                 // Code runs "for real"
-                FromDate = DateTime.Now.AddDays(-1);
+                FromDate = DateTime.Now.AddDays(-7);
                 ToDate = DateTime.Now;
 
                 _serviceManager = serviceManager;
@@ -288,6 +288,9 @@ namespace GeniView.Engineer.ViewModel
 
             DeviceChartDataModel dataModel = new DeviceChartDataModel();
             dataModel.ChartSeries = new List<ChartSeries>();
+
+            if (to.TimeOfDay == TimeSpan.Zero)
+                to = to.Date.AddDays(1).AddTicks(-1);
 
             try
             {

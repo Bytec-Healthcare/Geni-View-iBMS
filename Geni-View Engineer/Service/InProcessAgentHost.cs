@@ -62,7 +62,9 @@ namespace GeniView.Engineer.Service
 
                             NetTcpBinding binding = new NetTcpBinding(SecurityMode.None)
                             {
-                                MaxReceivedMessageSize = 20000000
+                                MaxReceivedMessageSize = 20000000,
+                                SendTimeout = TimeSpan.FromMinutes(10),
+                                ReceiveTimeout = TimeSpan.FromMinutes(10)
                             };
                             serviceBuilder.AddServiceEndpoint<AgentCommunicationService, IAgentCommunicationService>(
                                 binding,

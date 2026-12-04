@@ -56,7 +56,7 @@
                     </VisualState>
                 </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
-            <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
+            <Viewbox Stretch="Uniform">
             <Grid x:Name="BatteryInfo" Grid.IsSharedSizeScope="True">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -64,7 +64,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition/>
@@ -104,11 +104,11 @@
                         </Border>
                         <Grid >
                             <Grid.RowDefinitions>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
@@ -179,13 +179,13 @@
                         </Border>
                         <Grid >
                             <Grid.RowDefinitions>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
@@ -238,8 +238,8 @@
                         </Border>
                         <Grid>
                             <Grid.RowDefinitions>
-                                <RowDefinition/>
-                                <RowDefinition/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
@@ -278,8 +278,8 @@
                         </Border>
                         <Grid >
                             <Grid.RowDefinitions>
-                                <RowDefinition/>
-                                <RowDefinition/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <Button Content="Reset Service Counter" Margin="{DynamicResource PanelItemMargin}" Grid.ColumnSpan="2" Command="{Binding ResetBatteryServiceSettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}" IsEnabled="{Binding IsAdminMode}"  />
                             <engineer:Button Content="Erase Internal Logs" Margin="{DynamicResource PanelItemMargin}" Command="{Binding EraseBatteryLogsCommand, Mode=OneWay}" Grid.Row="1" Grid.ColumnSpan="2" Style="{DynamicResource AlertButton}"  />
@@ -293,18 +293,18 @@
                         </Border>
                         <Grid>
                             <Grid.RowDefinitions>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Status" Margin="{DynamicResource PanelItemMargin}" />
-                            <TextBlock Grid.Column="2"  Text="{Binding DeviceBay.Battery.AgentBatteryLog.Status, Converter={StaticResource EnumToEnumDescriptionConverter}}" Margin="{DynamicResource PanelItemMargin}" />
-                            <TextBlock Text="Operating Status A" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                            <local:ToggleView Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <TextBlock Grid.Column="1" Text="{Binding DeviceBay.Battery.AgentBatteryLog.Status, Converter={StaticResource EnumToEnumDescriptionConverter}}" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Operating Status A" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
+                            <local:ToggleView Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1">
                                 <local:ToggleView.PrimaryContent>
                                     <TextBlock Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.BatteryOperatingStatus.StatusA, Converter={StaticResource EnumToEnumDescriptionConverter}}" TextWrapping="Wrap" />
                                 </local:ToggleView.PrimaryContent>
@@ -312,8 +312,8 @@
                                     <TextBlock Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.BatteryOperatingStatus.StatusARaw, StringFormat=0x\{0:X4\}}" TextWrapping="Wrap" />
                                 </local:ToggleView.AlternativeContent>
                             </local:ToggleView>
-                            <TextBlock Text="Operating Status B" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                            <local:ToggleView Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <TextBlock Text="Operating Status B" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
+                            <local:ToggleView Grid.Column="1" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}">
                                 <local:ToggleView.PrimaryContent>
                                     <TextBlock Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.BatteryOperatingStatus.StatusB, Converter={StaticResource EnumToEnumDescriptionConverter}}" TextWrapping="Wrap" />
                                 </local:ToggleView.PrimaryContent>
@@ -331,11 +331,11 @@
                         </Border>
                         <Grid>
                             <Grid.RowDefinitions>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
@@ -361,25 +361,25 @@
                         </Border>
                         <Grid >
                             <Grid.RowDefinitions>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
@@ -395,32 +395,32 @@
                             <TextBlock Grid.Column="1" Grid.Row="3" Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.CycleCount}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
                             <TextBlock Text="Relative State of Charge" Grid.Row="4" Margin="{DynamicResource PanelItemMargin}" />
                             <TextBlock Grid.Column="1" Grid.Row="4" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.RelativeStateOfCharge, StringFormat=\{0\}%}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="Absolute State of Charge" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="5" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.AbsoluteStateOfCharge, StringFormat=\{0\}%}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Absolute State of Charge" Grid.Row="5" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="5" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.AbsoluteStateOfCharge, StringFormat=\{0\}%}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
                             <TextBlock Text="Remaining Capacity" Grid.Row="6" Margin="{DynamicResource PanelItemMargin}" />
                             <TextBlock Grid.Column="1" Grid.Row="6" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.RemainingCapacity, StringFormat=\{0:F3\} Ah}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="End of Life Capacity" Grid.Row="7" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="7" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.EndOfLifeCapacity, StringFormat=\{0\}%}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="Calculated Capacity" Grid.Row="8" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="8" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.CalculatedCapacity, StringFormat=\{0:F3\} Ah}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="Discharge Capacity" Grid.Row="9" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="9" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.DischargeCapacity, StringFormat=\{0:F1\} Ah}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="Passed Charge" Grid.Row="10" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="10" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.PassedCharge, StringFormat=\{0\} mAh}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="Internal Temperature" Grid.Row="11" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="11" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.BatteryInternalTemperature, StringFormat=\{0\}°C}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="Display Board Temperature" Grid.Row="12" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="12" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardTemperature, StringFormat=\{0\}°C}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="Average Time to Empty" Grid.Row="13" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="13" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AverageTimeToEmpty, StringFormat=\{0\} minutes}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="Average Time to Full" Grid.Row="14" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="14" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AverageTimeToFull, StringFormat=\{0\} minutes}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="Available Energy" Grid.Row="15" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="15" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AvailableEnergy, StringFormat=\{0\} 10mWh}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="Available Power" Grid.Row="16" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="16" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AvailablePower, StringFormat=\{0\} 10mW}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Text="Lifetime" Grid.Row="17" Margin="{DynamicResource PanelItemMargin}" />
-                            <engineer:TextBlock Grid.Column="1" Grid.Row="17" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.LifeTime, StringFormat=\{0\} min V}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="End of Life Capacity" Grid.Row="7" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="7" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.EndOfLifeCapacity, StringFormat=\{0\}%}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Calculated Capacity" Grid.Row="8" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="8" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.CalculatedCapacity, StringFormat=\{0:F3\} Ah}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Discharge Capacity" Grid.Row="9" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="9" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataA.DischargeCapacity, StringFormat=\{0:F1\} Ah}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Passed Charge" Grid.Row="10" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="10" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.PassedCharge, StringFormat=\{0\} mAh}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Internal Temperature" Grid.Row="11" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="11" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.BatteryInternalTemperature, StringFormat=\{0\}°C}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Display Board Temperature" Grid.Row="12" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="12" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.DisplayBoardTemperature, StringFormat=\{0\}°C}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Average Time to Empty" Grid.Row="13" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="13" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AverageTimeToEmpty, StringFormat=\{0\} minutes}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Average Time to Full" Grid.Row="14" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="14" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AverageTimeToFull, StringFormat=\{0\} minutes}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Available Energy" Grid.Row="15" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="15" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AvailableEnergy, StringFormat=\{0\} 10mWh}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Available Power" Grid.Row="16" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="16" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.AvailablePower, StringFormat=\{0\} 10mW}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Text="Lifetime" Grid.Row="17" Margin="{DynamicResource PanelItemMargin}" />
+                            <TextBlock Grid.Column="1" Grid.Row="17" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.LifeTime, StringFormat=\{0\} min V}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
                             <TextBlock Text="Internal Logs" Margin="{DynamicResource PanelItemMargin}" Grid.Row="18" />
                             <TextBlock Grid.Column="1" Text="{Binding DeviceBay.Battery.AgentBatteryLog.InternalBatteryLogCount}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" Grid.Row="18" />
                         </Grid>

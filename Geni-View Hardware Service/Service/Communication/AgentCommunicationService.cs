@@ -2,6 +2,7 @@
 using GeniView.Data.Hardware;
 using GeniView.Data.Hardware.Event;
 using GeniView.Hardware.Service.Agent;
+using GeniView.Hardware.Service;
 using GeniView.Hardware.Service.Repository;
 using NLog;
 using System;
@@ -326,7 +327,24 @@ namespace GeniView.Hardware.Service.Communication
 
         public IEnumerable<InternalDeviceLog> GetInternalDeviceLogs(Device device, DeviceDataFilters filters, int page)
         {
+            if (page <= 1 && device != null && string.IsNullOrWhiteSpace(device.SerialNumber) == false)
+            {
+                DateTime? oldest = filters != null && filters.FilterByDate ? filters.FromDate : (DateTime?)null;
+                int maxLogs = filters != null && filters.MaxItems > 0 ? filters.MaxItems : 10000;
+                DeviceLogRetrieveService.Instance.RetrieveForExport(device.SerialNumber, oldest, maxLogs);
+            }
+
             return _deviceDataRepository.GetInternalDeviceLogs(device, filters, page);
+        }
+
+        public IEnumerable<AgentDeviceLog> GetAgentDeviceLogs(Device device, DeviceDataFilters filters, int page)
+        {
+            return _deviceDataRepository.GetAgentDeviceLogs(device, filters, page);
+        }
+
+        public IEnumerable<AgentBatteryLog> GetAgentBatteryLogs(Battery battery, DeviceDataFilters filters, int page)
+        {
+            return _deviceDataRepository.GetAgentBatteryLogs(battery, filters, page);
         }
 
         public IEnumerable<Battery> GetLoggedBatteries()

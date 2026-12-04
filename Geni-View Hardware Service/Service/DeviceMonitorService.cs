@@ -333,7 +333,7 @@ namespace GeniView.Hardware.Service
             foreach (var device in devices)
             {
                 if (device == null || string.IsNullOrWhiteSpace(device.SerialNumber) || device.AgentDeviceLog == null)
-                    return;
+                    continue;
 
                 // Check for Device events.
                 var incomingEvents = _eventsChecker.CheckForEvents(device.SerialNumber, device.AgentDeviceLog, device.InternalDeviceLog);

@@ -3,6 +3,7 @@ using GeniView.Data.Hardware;
 using NLog;
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 
@@ -29,6 +30,7 @@ namespace GeniView.Hardware
 
         // Used for caching command results that are static/do not change frequently
         private ConcurrentDictionary<string, object> _dataCache = new ConcurrentDictionary<string, object>();
+        private readonly HashSet<string> _unsupportedLogIndexCommands = new HashSet<string>();
 
         private enum BatteryRegisters
         {
@@ -60,6 +62,12 @@ namespace GeniView.Hardware
                 return _bayCount;
             }
         }
+
+        /// <summary>
+        /// While a log download is walking onboard memory, the one-second
+        /// reading must not send its own log command on the same link.
+        /// </summary>
+        public bool SuspendUnreadLogPolling { get; set; }
 
         public string[] ExecuteCommand(string command, out string readData, bool ignoreDeviceErrorCharacter = false, string securityTokenToHide = null)
         {
@@ -606,6 +614,44 @@ namespace GeniView.Hardware
         /// <exception cref="System.IO.IOException">Thrown when the device is closed or detached. Try opening the device.</exception>
         /// <exception cref="System.TimeoutException">Thrown when the command does not complete within the time limit.</exception>
         /// <exception cref="GeniView.Hardware.Data.DeviceException">Thrown for general errors related to device.</exception>
+        /// <summary>
+        /// Reads dock log indices. A dock that answers "U" is remembered so later
+        /// samples do not send the command again.
+        /// </summary>
+        public bool TryGetDeviceLogIndices(out LogInfo logInfo)
+        {
+            return TryReadLogIndices("RA1", () => GetDeviceLogIndices(), out logInfo);
+        }
+
+        /// <summary>
+        /// Reads battery log indices for one bay. An unsupported bay command is remembered.
+        /// </summary>
+        public bool TryGetBatteryLogIndices(int bay, out LogInfo logInfo)
+        {
+            string command = "RA2" + bay.ToString("X");
+            return TryReadLogIndices(command, () => GetBatteryLogIndices(bay), out logInfo);
+        }
+
+        private bool TryReadLogIndices(string command, Func<LogInfo> read, out LogInfo logInfo)
+        {
+            logInfo = null;
+
+            if (_unsupportedLogIndexCommands.Contains(command))
+                return false;
+
+            try
+            {
+                logInfo = read();
+                return logInfo != null;
+            }
+            catch (DeviceException ex) when (ex.Message.IndexOf(ERROR_INVALID_COMMAND, StringComparison.Ordinal) >= 0)
+            {
+                _unsupportedLogIndexCommands.Add(command);
+                _logger.Warn("Log index command {0} was not accepted by this dock.", command);
+                return false;
+            }
+        }
+
         public LogInfo GetDeviceLogIndices()
         {
             string command = "RA1";

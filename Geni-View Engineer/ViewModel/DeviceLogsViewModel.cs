@@ -21,20 +21,84 @@ namespace GeniView.Engineer.ViewModel
         private IAgentCommunicationServiceManager _serviceManager;
         private IDialogService _dialogService;
 
-        // For exporting logs only.
-        public class DeviceLogs
+        public class DeviceLogExportFile
         {
-            // Using the XmlElement with sub-item type will remove the Items itself from XML hierarchy.
-            [XmlElement("DeviceLog")]
-            public InternalDeviceLog[] Items { get; set; }
+            public string SerialNumber { get; set; }
+
+            public bool FilteredByDate { get; set; }
+
+            public DateTime? From { get; set; }
+
+            public DateTime? Until { get; set; }
+
+            [XmlElement("Log")]
+            public DeviceLogReading[] Logs { get; set; }
         }
 
-        // For exporting logs only.
-        public class BatteryLogs
+        public class DeviceLogReading
         {
-            // Using the XmlElement with sub-item type will remove the Items itself from XML hierarchy.
-            [XmlElement("BatteryLog")]
-            public InternalBatteryLog[] Items { get; set; }
+            public DateTime Timestamp { get; set; }
+
+            public int ChargePercent { get; set; }
+
+            public double InputVoltage { get; set; }
+
+            public double InputCurrent { get; set; }
+
+            public double InputPower { get; set; }
+
+            public double OutputVoltage { get; set; }
+
+            public double OutputCurrent { get; set; }
+
+            public double OutputPower { get; set; }
+
+            public int Temperature { get; set; }
+
+            public string Status { get; set; }
+
+            public string BatteriesPresent { get; set; }
+
+            public string BatteriesPowering { get; set; }
+
+            public string BatteriesCharging { get; set; }
+
+            public string Runtime { get; set; }
+        }
+
+        public class BatteryLogExportFile
+        {
+            public string SerialNumber { get; set; }
+
+            public bool FilteredByDate { get; set; }
+
+            public DateTime? From { get; set; }
+
+            public DateTime? Until { get; set; }
+
+            [XmlElement("Log")]
+            public BatteryLogReading[] Logs { get; set; }
+        }
+
+        public class BatteryLogReading
+        {
+            public DateTime Timestamp { get; set; }
+
+            public string DeviceSerialNumber { get; set; }
+
+            public int Bay { get; set; }
+
+            public double Voltage { get; set; }
+
+            public double Current { get; set; }
+
+            public int ChargePercent { get; set; }
+
+            public int InternalTemperature { get; set; }
+
+            public int DisplayTemperature { get; set; }
+
+            public string Status { get; set; }
         }
 
         public DeviceLogsViewModel(IAgentCommunicationServiceManager serviceManager, IDialogService dialogService)
@@ -207,96 +271,119 @@ namespace GeniView.Engineer.ViewModel
             }
         }
 
-        private async Task ExportDeviceLogsAsync(Device device, DeviceDataFilterSettings settings, string path)
+        private async Task<int> ExportDeviceLogsAsync(Device device, DeviceDataFilterSettings settings, string path)
         {
-            try
+            return await Task.Run(() =>
             {
-                await Task.Run(() =>
+                DeviceDataFilters filters = settings.ToDeviceDataFilters();
+                int limit = settings.MaxItems > 0 ? settings.MaxItems : 10000;
+                List<DeviceLogReading> readings = new List<DeviceLogReading>();
+                int page = 1;
+
+                while (readings.Count < limit)
                 {
-                    List<InternalDeviceLog> deviceLogs = new List<InternalDeviceLog>();
-                    DeviceDataFilters filters = settings.ToDeviceDataFilters();
+                    var obtainedLogs = _serviceManager.SafeExecute(x => x.GetAgentDeviceLogs(device, filters, page++));
+                    if (obtainedLogs == null)
+                        break;
 
-                    int page = 1;
-
-                    // Obtain device logs.
-                    while (deviceLogs.Count < settings.MaxItems)
+                    foreach (AgentDeviceLog log in obtainedLogs)
                     {
-                        var obtainedLogs = _serviceManager.SafeExecute(x => x.GetInternalDeviceLogs(device, filters, page++));
-
-                        // Reached the end of data.
-                        if (obtainedLogs == null)
+                        if (readings.Count >= limit)
                             break;
 
-                        deviceLogs.AddRange(obtainedLogs);
+                        readings.Add(new DeviceLogReading
+                        {
+                            Timestamp = log.Timestamp,
+                            ChargePercent = log.DeviceCapacity,
+                            InputVoltage = log.PowerInput == null ? 0 : log.PowerInput.Voltage,
+                            InputCurrent = log.PowerInput == null ? 0 : log.PowerInput.Current,
+                            InputPower = log.PowerInput == null ? 0 : log.PowerInput.Power,
+                            OutputVoltage = log.PowerOutput == null ? 0 : log.PowerOutput.Voltage,
+                            OutputCurrent = log.PowerOutput == null ? 0 : log.PowerOutput.Current,
+                            OutputPower = log.PowerOutput == null ? 0 : log.PowerOutput.Power,
+                            Temperature = log.Status == null ? 0 : log.Status.Temperature,
+                            Status = log.Status == null ? null : log.Status.StatusText,
+                            BatteriesPresent = log.BatteriesPresentText,
+                            BatteriesPowering = log.BatteriesPoweringSystemText,
+                            BatteriesCharging = log.BatteriesChargingText,
+                            Runtime = log.TimeEstimate == null ? null : log.TimeEstimate.EstimateDescription
+                        });
                     }
+                }
 
-                    if (deviceLogs.Count == 0)
-                    {
-                        throw new Exception("Current data export settings returned no data.");
-                    }
-                    else
-                    {
-                        DeviceLogs logstoExport = new DeviceLogs();
-                        logstoExport.Items = deviceLogs.Take(settings.MaxItems).ToArray(); // Limit to max log export settings.
+                if (readings.Count == 0)
+                    throw new Exception("No saved logs match the selected dates.");
 
-                        XmlSerializer xs = new XmlSerializer(typeof(DeviceLogs));
-                        StreamWriter sw = new StreamWriter(path);
+                DeviceLogExportFile file = new DeviceLogExportFile
+                {
+                    SerialNumber = device == null ? null : device.SerialNumber,
+                    FilteredByDate = filters.FilterByDate,
+                    From = filters.FromDate,
+                    Until = filters.ToDate,
+                    Logs = readings.ToArray()
+                };
 
-                        xs.Serialize(sw, logstoExport);
-                        sw.Close();
-                    }
-                });
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+                XmlSerializer serializer = new XmlSerializer(typeof(DeviceLogExportFile));
+                using (StreamWriter writer = new StreamWriter(path))
+                    serializer.Serialize(writer, file);
+
+                return readings.Count;
+            });
         }
 
-        private async Task ExportBatteryLogsAsync(Battery battery, DeviceDataFilterSettings settings, string path)
+        private async Task<int> ExportBatteryLogsAsync(Battery battery, DeviceDataFilterSettings settings, string path)
         {
-            try
+            return await Task.Run(() =>
             {
-                await Task.Run(() =>
+                DeviceDataFilters filters = settings.ToDeviceDataFilters();
+                int limit = settings.MaxItems > 0 ? settings.MaxItems : 10000;
+                List<BatteryLogReading> readings = new List<BatteryLogReading>();
+                int page = 1;
+
+                while (readings.Count < limit)
                 {
-                    List<InternalBatteryLog> batteryLogs = new List<InternalBatteryLog>();
-                    DeviceDataFilters filters = settings.ToDeviceDataFilters();
+                    var obtainedLogs = _serviceManager.SafeExecute(x => x.GetAgentBatteryLogs(battery, filters, page++));
+                    if (obtainedLogs == null)
+                        break;
 
-                    int page = 1;
-
-                    // Obtain device logs.
-                    while (batteryLogs.Count < settings.MaxItems)
+                    foreach (AgentBatteryLog log in obtainedLogs)
                     {
-                        var obtainedLogs = _serviceManager.SafeExecute(x => x.GetInternalBatteryLogs(battery, filters, page++));
-
-                        // Reached the end of data.
-                        if (obtainedLogs == null)
+                        if (readings.Count >= limit)
                             break;
 
-                        batteryLogs.AddRange(obtainedLogs);
+                        readings.Add(new BatteryLogReading
+                        {
+                            Timestamp = log.Timestamp,
+                            DeviceSerialNumber = log.DeviceSerialNumber,
+                            Bay = log.Bay,
+                            Voltage = log.OperatingData == null ? 0 : log.OperatingData.Voltage,
+                            Current = log.OperatingData == null ? 0 : log.OperatingData.Current,
+                            ChargePercent = log.SlowChangingDataA == null ? 0 : log.SlowChangingDataA.RelativeStateOfCharge,
+                            InternalTemperature = log.SlowChangingDataB == null ? 0 : log.SlowChangingDataB.BatteryInternalTemperature,
+                            DisplayTemperature = log.SlowChangingDataB == null ? 0 : log.SlowChangingDataB.DisplayBoardTemperature,
+                            Status = log.StatusText
+                        });
                     }
+                }
 
-                    if (batteryLogs.Count == 0)
-                    {
-                        throw new Exception("Current data export settings returned no data.");
-                    }
-                    else
-                    {
-                        BatteryLogs logstoExport = new BatteryLogs();
-                        logstoExport.Items = batteryLogs.Take(settings.MaxItems).ToArray(); // Limit to max log export settings.
+                if (readings.Count == 0)
+                    throw new Exception("No saved logs match the selected dates.");
 
-                        XmlSerializer xs = new XmlSerializer(typeof(BatteryLogs));
-                        StreamWriter sw = new StreamWriter(path);
+                BatteryLogExportFile file = new BatteryLogExportFile
+                {
+                    SerialNumber = battery == null ? null : battery.SerialNumber,
+                    FilteredByDate = filters.FilterByDate,
+                    From = filters.FromDate,
+                    Until = filters.ToDate,
+                    Logs = readings.ToArray()
+                };
 
-                        xs.Serialize(sw, logstoExport);
-                        sw.Close();
-                    }
-                });
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+                XmlSerializer serializer = new XmlSerializer(typeof(BatteryLogExportFile));
+                using (StreamWriter writer = new StreamWriter(path))
+                    serializer.Serialize(writer, file);
+
+                return readings.Count;
+            });
         }
 
 
@@ -383,17 +470,17 @@ namespace GeniView.Engineer.ViewModel
                     {
                         try
                         {
-                            string path = _dialogService.ShowSaveFileDialog("Geni-View Internal Device Logs", ".xml", "XML Files | *.xml");
+                            string path = _dialogService.ShowSaveFileDialog("Geni-View Device Logs", ".xml", "XML Files | *.xml");
 
                             if (path != null)
                             {
                                 IsBusy = true;
 
-                                await ExportDeviceLogsAsync(SelectedDeviceForDataExport, DeviceLogExportSettings, path);
+                                int count = await ExportDeviceLogsAsync(SelectedDeviceForDataExport, DeviceLogExportSettings, path);
 
                                 IsBusy = false;
 
-                                string message = "Exporting Internal Device Logs succeeded.";
+                                string message = "Exporting Device Logs succeeded. " + count + " logs were saved.";
 
                                 _logger.Info(message);
                                 _dialogService.ShowMessageBox(NotificationTypes.Information, message, null, NotificationButtons.OK);
@@ -403,7 +490,7 @@ namespace GeniView.Engineer.ViewModel
                         {
                             IsBusy = false;
 
-                            string message = "Exporting Internal Device Logs failed.";
+                            string message = "Exporting Device Logs failed.";
 
                             _logger.Error(ex, message);
                             _dialogService.ShowMessageBox(NotificationTypes.Critical, message, ex.Message, NotificationButtons.OK);
@@ -428,17 +515,17 @@ namespace GeniView.Engineer.ViewModel
                    {
                        try
                        {
-                           string path = _dialogService.ShowSaveFileDialog("Geni-View Internal Battery Logs", ".xml", "XML Files | *.xml");
+                           string path = _dialogService.ShowSaveFileDialog("Geni-View Battery Logs", ".xml", "XML Files | *.xml");
 
                            if (path != null)
                            {
                                IsBusy = true;
 
-                               await ExportBatteryLogsAsync(SelectedBatteryForDataExport, BatteryLogExportSettings, path);
+                               int count = await ExportBatteryLogsAsync(SelectedBatteryForDataExport, BatteryLogExportSettings, path);
 
                                IsBusy = false;
 
-                               string message = "Exporting Internal Battery Logs succeeded.";
+                               string message = "Exporting Battery Logs succeeded. " + count + " logs were saved.";
 
                                _logger.Info(message);
                                _dialogService.ShowMessageBox(NotificationTypes.Information, message, null, NotificationButtons.OK);
@@ -448,7 +535,7 @@ namespace GeniView.Engineer.ViewModel
                        {
                            IsBusy = false;
 
-                           string message = "Exporting Internal Battery Logs failed.";
+                           string message = "Exporting Battery Logs failed.";
 
                            _logger.Error(ex, message);
                            _dialogService.ShowMessageBox(NotificationTypes.Critical, message, ex.Message, NotificationButtons.OK);
@@ -817,7 +904,7 @@ namespace GeniView.Engineer.ViewModel
             MaxItems = 10000,
             FromDate = DateTime.Now.AddDays(-7),
             ToDate = DateTime.Now,
-            FilterByDate = false,
+            FilterByDate = true,
         };
 
         /// <summary>
@@ -853,7 +940,7 @@ namespace GeniView.Engineer.ViewModel
             MaxItems = 10000,
             FromDate = DateTime.Now.AddDays(-7),
             ToDate = DateTime.Now,
-            FilterByDate = false,
+            FilterByDate = true,
         };
 
         /// <summary>

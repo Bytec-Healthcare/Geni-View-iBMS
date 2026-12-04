@@ -111,8 +111,8 @@ namespace GeniView.Engineer.ViewModel
             if (_isRunning == false)
                 return;
 
-            // If editing, don't assign data.
-            if (IsInEditMode == false)
+            // If editing, don't assign data. A live sample would put the old voltage back.
+            if (IsInEditMode == false && IsPowerEditMode == false)
             {
                 try
                 {
@@ -234,6 +234,9 @@ namespace GeniView.Engineer.ViewModel
                     if (ForceSaveDeviceData || Device.DeviceSettings.LoggingInterval != _originalDevice.DeviceSettings.LoggingInterval)
                         _serviceManager.SafeExecute(x => x.SetDeviceLoggingInterval(DeviceSecurityTokens.SetDeviceLoggingInterval, Device, Device.DeviceSettings.LoggingInterval));
 #endif
+#if USER
+                    SaveVoltageAndPower();
+#else
                     if (ForceSaveDeviceData || Device.DeviceSettings.BatteryStateOfChargeSettings != _originalDevice.DeviceSettings.BatteryStateOfChargeSettings)
                         _serviceManager.SafeExecute(x => x.SetBatteryStateOfChargeSettings(Device, Device.DeviceSettings.BatteryStateOfChargeSettings));
 
@@ -251,11 +254,52 @@ namespace GeniView.Engineer.ViewModel
 
                     if (ForceSaveDeviceData || Device.DeviceSettings.PowerOutputSettings != _originalDevice.DeviceSettings.PowerOutputSettings)
                         _serviceManager.SafeExecute(x => x.SetDevicePowerOutputSettings(Device, Device.DeviceSettings.PowerOutputSettings));
+#endif
                 }
             });
         }
 
+#if USER
+        private void SaveVoltageAndPower()
+        {
+            if (_originalDevice == null || Device?.DeviceSettings?.PowerOutputSettings == null)
+                return;
+
+            var edited = Device.DeviceSettings.PowerOutputSettings;
+            var original = _originalDevice.DeviceSettings.PowerOutputSettings;
+            if (edited.Voltage == original.Voltage && edited.Power == original.Power)
+                return;
+
+            edited.Trim = original.Trim;
+            edited.PotValue = original.PotValue;
+            edited.IsDCConverterFitted = original.IsDCConverterFitted;
+            edited.SaveToDigitalPot = original.SaveToDigitalPot;
+            _serviceManager.SafeExecute(x => x.SetDevicePowerOutputSettings(Device, edited));
+        }
+#endif
+
         #region Commands
+
+#if USER
+        private RelayCommand _beginPowerEditCommand;
+
+        /// <summary>
+        /// Starts an edit of output voltage and power. Other device settings stay read-only.
+        /// </summary>
+        public RelayCommand BeginPowerEditCommand
+        {
+            get
+            {
+                return _beginPowerEditCommand
+                    ?? (_beginPowerEditCommand = new RelayCommand(
+                    () =>
+                    {
+                        IsPowerEditMode = true;
+                    },
+                    () => IsAdminMode && IsPowerEditMode == false && IsBusy == false && Device != null && Device.IsOpen));
+            }
+        }
+#endif
 
         private RelayCommand _saveDeviceSettingsCommand;
 
@@ -285,6 +329,7 @@ namespace GeniView.Engineer.ViewModel
                             await SaveDeviceSettingsAsync(ForceSaveDeviceData);
 
                             IsInEditMode = false;
+                            IsPowerEditMode = false;
                             ForceSaveDeviceData = false;
 
                             string message = "Saving Device Settings succeeded.";
@@ -307,7 +352,7 @@ namespace GeniView.Engineer.ViewModel
                             _dialogService.ShowMessageBox(NotificationTypes.Critical, message, ex.Message, NotificationButtons.OK);
                         }
                     },
-                    () => IsInEditMode && Device != null && Device.IsOpen));
+                    () => (IsInEditMode || IsPowerEditMode) && Device != null && Device.IsOpen));
             }
         }
 
@@ -330,8 +375,9 @@ namespace GeniView.Engineer.ViewModel
 
                         // End edit mode.
                         IsInEditMode = false;
+                        IsPowerEditMode = false;
                     },
-                    () => IsInEditMode));
+                    () => IsInEditMode || IsPowerEditMode));
             }
         }
 
@@ -772,7 +818,50 @@ namespace GeniView.Engineer.ViewModel
                 }
 
                 _isAdminMode = value;
+                if (_isAdminMode == false)
+                    IsPowerEditMode = false;
                 RaisePropertyChanged(IsAdminModePropertyName);
+            }
+        }
+
+        /// <summary>
+        /// True while an administrator is editing output voltage and power.
+        /// </summary>
+        public const string IsPowerEditModePropertyName = "IsPowerEditMode";
+
+        private bool _isPowerEditMode = false;
+
+        public bool IsPowerEditMode
+        {
+            get
+            {
+                return _isPowerEditMode;
+            }
+
+            set
+            {
+                if (_isPowerEditMode == value)
+                    return;
+
+                if (value && IsAdminMode == false)
+                    return;
+
+                _isPowerEditMode = value;
+
+                if (_isPowerEditMode)
+                {
+                    if (Device != null)
+                    {
+                        _originalDevice = Device.DeepCopy();
+                        Device = _originalDevice.DeepCopy();
+                    }
+                }
+                else
+                {
+                    _originalDevice = null;
+                }
+
+                RaisePropertyChanged(IsPowerEditModePropertyName);
             }
         }
 

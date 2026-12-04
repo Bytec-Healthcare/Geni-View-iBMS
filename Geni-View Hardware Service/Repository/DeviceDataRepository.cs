@@ -192,43 +192,46 @@ namespace GeniView.Hardware.Service.Repository
         public void AddAgentDeviceData(Device device)
         {
             // Don't log without SN.
-            if (device.SerialNumber == null)
+            if (device.SerialNumber == null || device.AgentDeviceLog == null)
                 return;
 
             try
             {
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
-                    // Device data
+                    // The sample and the settings are separate rows. The navigation
+                    // lists are not loaded, so inserting through them dropped the sample.
                     Device originalDevice = db.Devices.FirstOrDefault(d => d.SerialNumber == device.SerialNumber);
 
-                    if (originalDevice != null)
+                    if (originalDevice == null)
                     {
-                        // Update all relevant properties.
+                        originalDevice = new Device
+                        {
+                            SerialNumber = device.SerialNumber,
+                            FirmwareVersion = device.FirmwareVersion,
+                            Manufacturer = device.Manufacturer,
+                            ProductName = device.ProductName,
+                            DeviceType = device.DeviceType
+                        };
+                        db.Devices.Add(originalDevice);
+                    }
+                    else
+                    {
                         originalDevice.FirmwareVersion = device.FirmwareVersion;
                         originalDevice.Manufacturer = device.Manufacturer;
                         originalDevice.ProductName = device.ProductName;
                         originalDevice.DeviceType = device.DeviceType;
-
-                        originalDevice.AgentDeviceLogCollection.Add(device.AgentDeviceLog);
-
-                        // Update DeviceSettingsCollection only if it changes.
-                        var latestDeviceSettings = originalDevice.DeviceSettingsCollection.OrderByDescending(x => x.Timestamp).FirstOrDefault();
-
-                        if (latestDeviceSettings == null || latestDeviceSettings != device.DeviceSettings)
-                            originalDevice.DeviceSettingsCollection.Add(device.DeviceSettings);
-                    }
-                    else
-                    {
-                        db.Devices.Add(device);
                     }
 
-                    // Battery data
-                    foreach (var bay in device.AgentDeviceLog.BayData)
+                    AttachDeviceLog(db, originalDevice, device.AgentDeviceLog);
+                    AttachDeviceSettings(db, originalDevice, device.DeviceSettings);
+
+                    if (device.AgentDeviceLog.BayData != null)
                     {
-                        if (bay.Battery != null)
+                        foreach (var bay in device.AgentDeviceLog.BayData)
                         {
-                            AddAgentBatteryData(bay.Battery, db);
+                            if (bay.Battery != null)
+                                AddAgentBatteryData(bay.Battery, db);
                         }
                     }
 
@@ -244,6 +247,36 @@ namespace GeniView.Hardware.Service.Repository
             }
         }
 
+        private static void AttachDeviceLog(GeniViewDataRepository db, Device device, GeniView.Data.Hardware.AgentDeviceLog log)
+        {
+            log.ClearNavigationProperties();
+            log.Device = device;
+            db.AgentDeviceLogs.Add(log);
+        }
+
+        private static void AttachDeviceSettings(GeniViewDataRepository db, Device device, GeniView.Data.Hardware.DeviceSettings settings)
+        {
+            if (settings == null)
+                return;
+
+            GeniView.Data.Hardware.DeviceSettings latest = null;
+            if (device.ID != 0)
+            {
+                long deviceId = device.ID;
+                latest = db.Set<GeniView.Data.Hardware.DeviceSettings>()
+                    .Where(item => EF.Property<long?>(item, "DeviceID") == deviceId)
+                    .OrderByDescending(item => item.Timestamp)
+                    .FirstOrDefault();
+            }
+
+            if (latest != null && latest == settings)
+                return;
+
+            settings.ClearNavigationProperties();
+            settings.Device = device;
+            db.Set<GeniView.Data.Hardware.DeviceSettings>().Add(settings);
+        }
+
         private void AddAgentBatteryData(Battery battery, GeniViewDataRepository db)
         {
             // Don't log without SN.
@@ -252,7 +285,21 @@ namespace GeniView.Hardware.Service.Repository
 
             Battery originalBattery = db.Batteries.FirstOrDefault(b => b.SerialNumberCode == battery.SerialNumberCode);
 
-            if (originalBattery != null)
+            if (originalBattery == null)
+            {
+                originalBattery = new Battery(battery.SerialNumberCode.Value)
+                {
+                    DesignCapacity = battery.DesignCapacity,
+                    DesignVoltage = battery.DesignVoltage,
+                    FirmwareVersion = battery.FirmwareVersion,
+                    BatteryConfiguration = battery.BatteryConfiguration,
+                    BatteryPackFirmwareVersion = battery.BatteryPackFirmwareVersion,
+                    BatteryChemistry = battery.BatteryChemistry,
+                    BatteryTechnology = battery.BatteryTechnology
+                };
+                db.Batteries.Add(originalBattery);
+            }
+            else
             {
                 originalBattery.DesignCapacity = battery.DesignCapacity;
                 originalBattery.DesignVoltage = battery.DesignVoltage;
@@ -261,19 +308,34 @@ namespace GeniView.Hardware.Service.Repository
                 originalBattery.BatteryPackFirmwareVersion = battery.BatteryPackFirmwareVersion;
                 originalBattery.BatteryChemistry = battery.BatteryChemistry;
                 originalBattery.BatteryTechnology = battery.BatteryTechnology;
-
-                originalBattery.AgentBatteryLogCollection.Add(battery.AgentBatteryLog);
-
-                // Update BatterySettingsCollection only if it changes.
-                var latestBatterySettings = originalBattery.BatterySettingsCollection.OrderByDescending(x => x.Timestamp).FirstOrDefault();
-
-                if (latestBatterySettings == null || latestBatterySettings != battery.BatterySettings)
-                    originalBattery.BatterySettingsCollection.Add(battery.BatterySettings);
             }
-            else
+
+            if (battery.AgentBatteryLog != null)
             {
-                db.Batteries.Add(battery);
+                battery.AgentBatteryLog.ClearNavigationProperties();
+                battery.AgentBatteryLog.Battery = originalBattery;
+                db.AgentBatteryLogs.Add(battery.AgentBatteryLog);
             }
+
+            if (battery.BatterySettings == null)
+                return;
+
+            GeniView.Data.Hardware.BatterySettings latestBatterySettings = null;
+            if (originalBattery.ID != 0)
+            {
+                long batteryId = originalBattery.ID;
+                latestBatterySettings = db.Set<GeniView.Data.Hardware.BatterySettings>()
+                    .Where(item => EF.Property<long?>(item, "BatteryID") == batteryId)
+                    .OrderByDescending(item => item.Timestamp)
+                    .FirstOrDefault();
+            }
+
+            if (latestBatterySettings != null && latestBatterySettings == battery.BatterySettings)
+                return;
+
+            battery.BatterySettings.ClearNavigationProperties();
+            battery.BatterySettings.Battery = originalBattery;
+            db.Set<GeniView.Data.Hardware.BatterySettings>().Add(battery.BatterySettings);
         }
 
         public IEnumerable<Device> GetDevices()
@@ -316,20 +378,35 @@ namespace GeniView.Hardware.Service.Repository
                     if (originalDevice == null)
                         return null;
 
-                    // Load data explicitly.
-                    var availableDeviceEventCollection = db.Entry(originalDevice).Collection(x => x.DeviceEventCollection)
-                                                                                 .Query()
-                                                                                 .AsNoTracking()
-                                                                                 .OrderByDescending(d => d.Timestamp)
-                                                                                 // If filter by date is not set, get everything, else get within date contraints.
-                                                                                 .Where(x => (filters.FilterByDate == false ? true : ((x.Timestamp >= filters.FromDate && x.Timestamp <= filters.ToDate) ? true : false)))
-                                                                                 .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
-                                                                                 .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
-                                                                                 .ToList();
+                    long deviceId = originalDevice.ID;
+                    IQueryable<DeviceEvent> eventQuery = db.Set<DeviceEvent>().AsNoTracking()
+                        .Where(x => EF.Property<long?>(x, "DeviceID") == deviceId);
 
-                    // If, after the selection, the items are 0, it means no more data.
-                    if (availableDeviceEventCollection.Count() > 0)
-                        return availableDeviceEventCollection.AsEnumerable();
+                    if (filters.FilterByDate)
+                    {
+                        if (filters.FromDate.HasValue)
+                        {
+                            DateTime from = filters.FromDate.Value;
+                            eventQuery = eventQuery.Where(x => x.Timestamp >= from);
+                        }
+                        if (filters.ToDate.HasValue)
+                        {
+                            DateTime to = filters.ToDate.Value;
+                            eventQuery = eventQuery.Where(x => x.Timestamp <= to);
+                        }
+                    }
+
+                    List<DeviceEvent> availableDeviceEventCollection = eventQuery
+                        .OrderByDescending(d => d.Timestamp)
+                        .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
+                        .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
+                        .ToList();
+
+                    foreach (DeviceEvent item in availableDeviceEventCollection)
+                        item.ClearNavigationProperties();
+
+                    if (availableDeviceEventCollection.Count > 0)
+                        return availableDeviceEventCollection;
                     else
                         return null;
                 }
@@ -364,12 +441,25 @@ namespace GeniView.Hardware.Service.Repository
                         return null;
 
                     // Load data explicitly.
-                    var availableDeviceLogCollection = db.Entry(originalDevice).Collection(x => x.InternalDeviceLogCollection)
-                                                                               .Query()
-                                                                               .AsNoTracking()
-                                                                               .OrderBy(d => d.Timestamp)
-                                                                               // If filter by date is not set, get everything, else get within date contraints.
-                                                                               .Where(x => (filters.FilterByDate == false ? true : ((x.Timestamp >= filters.FromDate && x.Timestamp <= filters.ToDate) ? true : false)))
+                    IQueryable<InternalDeviceLog> deviceLogQuery = db.Entry(originalDevice).Collection(x => x.InternalDeviceLogCollection)
+                                                                          .Query()
+                                                                          .AsNoTracking()
+                                                                          .OrderBy(d => d.Timestamp);
+                    if (filters.FilterByDate)
+                    {
+                        if (filters.FromDate.HasValue)
+                        {
+                            DateTime from = filters.FromDate.Value;
+                            deviceLogQuery = deviceLogQuery.Where(x => x.Timestamp >= from);
+                        }
+                        if (filters.ToDate.HasValue)
+                        {
+                            DateTime to = filters.ToDate.Value;
+                            deviceLogQuery = deviceLogQuery.Where(x => x.Timestamp <= to);
+                        }
+                    }
+
+                    var availableDeviceLogCollection = deviceLogQuery
                                                                                .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
                                                                                .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
                                                                                .ToList();
@@ -384,6 +474,112 @@ namespace GeniView.Hardware.Service.Repository
             catch (Exception ex)
             {
                 string message = "Obtaining Device logs from repository failed.";
+                _logger.Error(ex, message);
+                throw new Exception(message, ex);
+            }
+        }
+
+        public IEnumerable<GeniView.Data.Hardware.AgentDeviceLog> GetAgentDeviceLogs(Device device, DeviceDataFilters filters, int page)
+        {
+            try
+            {
+                if (page < 1)
+                    page = 1;
+
+                if (device == null || filters == null || string.IsNullOrWhiteSpace(device.SerialNumber))
+                    return null;
+
+                using (GeniViewDataRepository db = new GeniViewDataRepository())
+                {
+                    Device originalDevice = db.Devices.AsNoTracking().FirstOrDefault(d => d.SerialNumber == device.SerialNumber);
+                    if (originalDevice == null)
+                        return null;
+
+                    long deviceId = originalDevice.ID;
+                    IQueryable<GeniView.Data.Hardware.AgentDeviceLog> query = db.AgentDeviceLogs.AsNoTracking()
+                        .Where(x => EF.Property<long?>(x, "DeviceID") == deviceId);
+
+                    if (filters.FilterByDate)
+                    {
+                        if (filters.FromDate.HasValue)
+                        {
+                            DateTime from = filters.FromDate.Value;
+                            query = query.Where(x => x.Timestamp >= from);
+                        }
+                        if (filters.ToDate.HasValue)
+                        {
+                            DateTime to = filters.ToDate.Value;
+                            query = query.Where(x => x.Timestamp <= to);
+                        }
+                    }
+
+                    List<GeniView.Data.Hardware.AgentDeviceLog> logs = query.OrderBy(x => x.Timestamp)
+                        .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
+                        .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
+                        .ToList();
+
+                    foreach (GeniView.Data.Hardware.AgentDeviceLog log in logs)
+                        log.ClearNavigationProperties();
+
+                    return logs.Count > 0 ? logs : null;
+                }
+            }
+            catch (Exception ex)
+            {
+                string message = "Obtaining agent device logs from repository failed.";
+                _logger.Error(ex, message);
+                throw new Exception(message, ex);
+            }
+        }
+
+        public IEnumerable<GeniView.Data.Hardware.AgentBatteryLog> GetAgentBatteryLogs(Battery battery, DeviceDataFilters filters, int page)
+        {
+            try
+            {
+                if (page < 1)
+                    page = 1;
+
+                if (battery == null || filters == null || battery.SerialNumberCode.HasValue == false)
+                    return null;
+
+                using (GeniViewDataRepository db = new GeniViewDataRepository())
+                {
+                    Battery originalBattery = db.Batteries.AsNoTracking().FirstOrDefault(d => d.SerialNumberCode == battery.SerialNumberCode);
+                    if (originalBattery == null)
+                        return null;
+
+                    long batteryId = originalBattery.ID;
+                    IQueryable<GeniView.Data.Hardware.AgentBatteryLog> query = db.AgentBatteryLogs.AsNoTracking()
+                        .Where(x => EF.Property<long?>(x, "BatteryID") == batteryId);
+
+                    if (filters.FilterByDate)
+                    {
+                        if (filters.FromDate.HasValue)
+                        {
+                            DateTime from = filters.FromDate.Value;
+                            query = query.Where(x => x.Timestamp >= from);
+                        }
+                        if (filters.ToDate.HasValue)
+                        {
+                            DateTime to = filters.ToDate.Value;
+                            query = query.Where(x => x.Timestamp <= to);
+                        }
+                    }
+
+                    List<GeniView.Data.Hardware.AgentBatteryLog> logs = query.OrderBy(x => x.Timestamp)
+                        .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
+                        .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
+                        .ToList();
+
+                    foreach (GeniView.Data.Hardware.AgentBatteryLog log in logs)
+                        log.ClearNavigationProperties();
+
+                    return logs.Count > 0 ? logs : null;
+                }
+            }
+            catch (Exception ex)
+            {
+                string message = "Obtaining agent battery logs from repository failed.";
                 _logger.Error(ex, message);
                 throw new Exception(message, ex);
             }
@@ -706,18 +902,13 @@ namespace GeniView.Hardware.Service.Repository
 
                     if (originalDevice != null)
                     {
-                        originalDevice.AgentDeviceLogCollection = originalDevice.AgentDeviceLogCollection.Where(x =>
-                                                                                                 {
-                                                                                                     // Data must be within date limits.
-                                                                                                     if ((x.Timestamp >= from && x.Timestamp <= to))
-                                                                                                         return true;
-                                                                                                     else
-                                                                                                         return false;
-                                                                                                 })
-                                                                                                 .OrderBy(x => x.Timestamp)
-                                                                                                 .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
-                                                                                                 .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
-                                                                                                 .ToList();
+                        long deviceId = originalDevice.ID;
+                        originalDevice.AgentDeviceLogCollection = db.AgentDeviceLogs.AsNoTracking()
+                            .Where(x => EF.Property<long?>(x, "DeviceID") == deviceId && x.Timestamp >= from && x.Timestamp <= to)
+                            .OrderBy(x => x.Timestamp)
+                            .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
+                            .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
+                            .ToList();
 
                         // If, after the selection, the items are 0, it means no more data.
                         if (originalDevice.AgentDeviceLogCollection.Count > 0)
@@ -727,15 +918,20 @@ namespace GeniView.Hardware.Service.Repository
 
                             foreach (var item in originalDevice.AgentDeviceLogCollection)
                             {
-                                sysPowerSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = item.PowerOutput.Current * item.PowerOutput.Voltage });
-                                deviceTemperatureSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = item.Status.Temperature });
+                                double power = item.PowerOutput == null ? 0 : item.PowerOutput.Current * item.PowerOutput.Voltage;
+                                int temperature = item.Status == null ? 0 : item.Status.Temperature;
+                                sysPowerSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = power });
+                                deviceTemperatureSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = temperature });
                             }
 
                             data.ChartSeries.Add(sysPowerSeries);
                             data.ChartSeries.Add(deviceTemperatureSeries);
                         }
 
-                        originalDevice.DeviceSettings = originalDevice.DeviceSettingsCollection.OrderByDescending(x => x.Timestamp).FirstOrDefault();
+                        originalDevice.DeviceSettings = db.Set<GeniView.Data.Hardware.DeviceSettings>().AsNoTracking()
+                            .Where(item => EF.Property<long?>(item, "DeviceID") == originalDevice.ID)
+                            .OrderByDescending(item => item.Timestamp)
+                            .FirstOrDefault();
 
                         if (originalDevice.DeviceSettings != null && originalDevice.DeviceSettings.Bays > 0)
                         {
@@ -743,21 +939,12 @@ namespace GeniView.Hardware.Service.Repository
                             for (int i = 0; i < originalDevice.DeviceSettings.Bays; i++)
                             {
                                 int currentBay = i + 1;
-                                var batteryData = db.AgentBatteryLogs.AsEnumerable() // It appears we need this otherwise lambda expressions will fail while converting to SQL.
-                                                                                     // This gets it to memory so not executed as SQL.
-                                                                .Where(x =>
-                                                                            {
-                                                                                // Data must be for the current device and bay, and within date limits.
-                                                                                if (x.DeviceSerialNumber == originalDevice.SerialNumber && x.Bay == currentBay &&
-                                                                                    (x.Timestamp >= from && x.Timestamp <= to))
-                                                                                    return true;
-                                                                                else
-                                                                                    return false;
-                                                                            })
-                                                                .OrderBy(x => x.Timestamp)
-                                                                .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
-                                                                .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
-                                                                .ToList();
+                                var batteryData = db.AgentBatteryLogs.AsNoTracking()
+                                    .Where(x => x.DeviceSerialNumber == originalDevice.SerialNumber && x.Bay == currentBay && x.Timestamp >= from && x.Timestamp <= to)
+                                    .OrderBy(x => x.Timestamp)
+                                    .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
+                                    .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
+                                    .ToList();
 
                                 // If no more data for current bay, move to next bay.
                                 if (batteryData.Count == 0)
@@ -771,11 +958,24 @@ namespace GeniView.Hardware.Service.Repository
 
                                 foreach (var item in batteryData)
                                 {
-                                    voltageSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = item.OperatingData.Voltage });
-                                    currentSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = item.OperatingData.Current });
-                                    chargeSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = item.SlowChangingDataB.DisplayBoardStatus.PerceivedStateOfCharge });
-                                    temperatureSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = item.SlowChangingDataB.BatteryInternalTemperature });
-                                    displayTemperatureSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = item.SlowChangingDataB.DisplayBoardTemperature });
+                                    double voltage = item.OperatingData == null ? 0 : item.OperatingData.Voltage;
+                                    double current = item.OperatingData == null ? 0 : item.OperatingData.Current;
+                                    int charge = 0;
+                                    int internalTemperature = 0;
+                                    int displayTemperature = 0;
+                                    if (item.SlowChangingDataB != null)
+                                    {
+                                        internalTemperature = item.SlowChangingDataB.BatteryInternalTemperature;
+                                        displayTemperature = item.SlowChangingDataB.DisplayBoardTemperature;
+                                        if (item.SlowChangingDataB.DisplayBoardStatus != null)
+                                            charge = item.SlowChangingDataB.DisplayBoardStatus.PerceivedStateOfCharge;
+                                    }
+
+                                    voltageSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = voltage });
+                                    currentSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = current });
+                                    chargeSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = charge });
+                                    temperatureSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = internalTemperature });
+                                    displayTemperatureSeries.Data.Add(new ChartSeries.ChartDataPoint() { X = item.Timestamp, Y = displayTemperature });
                                 }
 
                                 data.ChartSeries.Add(voltageSeries);

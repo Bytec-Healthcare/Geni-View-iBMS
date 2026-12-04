@@ -76,6 +76,9 @@
                                     <Label Content="{Binding Device.SerialNumber, ValidatesOnNotifyDataErrors=False}" Padding="0,5,5,5" Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Grid.Column="2">
+                                    <user:Button Content="Edit" VerticalAlignment="Center" Margin="5,0" Command="{Binding BeginPowerEditCommand, Mode=OneWay}" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                    <user:Button Content="Save" VerticalAlignment="Center" Margin="5,0" Command="{Binding SaveDeviceSettingsCommand, Mode=OneWay}" Visibility="{Binding IsPowerEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                    <user:Button Content="Cancel" VerticalAlignment="Center" Margin="5,0" Command="{Binding CancelEditCommand, Mode=OneWay}" Visibility="{Binding IsPowerEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                                     <Button x:Name="ExportConfigButton" Content="Export Configuration" VerticalAlignment="Center" Margin="5,0" Command="{Binding ExportDeviceConfigurationCommand, Mode=OneWay}" IsEnabled="{Binding Device.IsOpen}"/>
                                 </StackPanel>
                             </Grid>
@@ -604,7 +607,7 @@
                                                     <Style TargetType="{x:Type Control}">
                                                         <Style.Resources>
                                                             <ControlTemplate x:Key="EditTemplate">
-                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.PowerOutputSettings.Voltage, Mode=TwoWay, StringFormat=\{0:F1\}}" Minimum="12" Maximum="28" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
+                                                                <xctk:DoubleUpDown Value="{Binding Device.DeviceSettings.PowerOutputSettings.Voltage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Minimum="12" Maximum="28" Increment="1" FormatString="F1" ClipValueToMinMax="True"/>
                                                             </ControlTemplate>
                                                             <ControlTemplate x:Key="NormalTemplate">
                                                                 <TextBlock Text="{Binding Device.DeviceSettings.PowerOutputSettings.Voltage, StringFormat=\{0:F1\} V}" TextWrapping="Wrap"  />
@@ -612,7 +615,7 @@
                                                         </Style.Resources>
                                                         <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <DataTrigger Binding="{Binding IsPowerEditMode}" Value="True">
                                                                 <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
                                                             </DataTrigger>
                                                         </Style.Triggers>
@@ -633,7 +636,7 @@
                                                         </Style.Resources>
                                                         <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
+                                                            <DataTrigger Binding="{Binding IsPowerEditMode}" Value="True">
                                                                 <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
                                                             </DataTrigger>
                                                         </Style.Triggers>
@@ -906,15 +909,21 @@
                         <TextBlock Text="Batteries" FontSize="{DynamicResource PageTitleFontSize}"/>
                     </StackPanel>
                 </TabItem.Header>
-                <ItemsControl ItemsSource="{Binding Batteries}">
+                <ItemsControl ItemsSource="{Binding Batteries}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <UniformGrid Rows="1"/>
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="VerticalAlignment" Value="Stretch"/>
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type vm:BatteryInformationViewModel}">
-                                <local:BatteryInformation DataContext="{Binding}"/>
+                                <local:BatteryInformation DataContext="{Binding}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                 </ItemsControl>

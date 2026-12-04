@@ -174,6 +174,8 @@ namespace GeniView.Engineer
 
             try
             {
+                GeniView.Hardware.Service.Repository.GeniViewDataPaths.DataDirectory = APP_DATA_FOLDER;
+                GeniView.Hardware.Service.Repository.HistoricalAgentLogImport.ImportIfPresent();
                 Task.Run(() => InProcessAgentHost.StartAsync()).GetAwaiter().GetResult();
             }
             catch (Exception ex)

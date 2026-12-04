@@ -72,16 +72,6 @@ namespace GeniView.Hardware
                             throw new InvalidOperationException("DeviceCommunicationTimeoutSeconds must be set");
                         }
 
-                        try
-                        {
-                            // Looks like this command does not always return last unread log.
-                            // Move to latest log so internally the index is set to a known state.
-                            this.Commands.GetUnreadDeviceLog(true);
-                        }
-                        catch
-                        {
-                        }
-
                         _logger.Info("Device communication opened successfully");
                         _logger.Info("Device communication timeout set to {0}.", (_hidStream.ReadTimeout == System.Threading.Timeout.Infinite ? "DISABLED" : _hidStream.ReadTimeout + " milliseconds"));
                     }

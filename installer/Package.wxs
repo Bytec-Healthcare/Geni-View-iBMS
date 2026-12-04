@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
-  <Package Name="Geni-View Service"
+  <Package Name="Geni-View User"
            Manufacturer="Bytec"
            Version="2.0.0.0"
-           UpgradeCode="c4a8e1b2-7d3f-4a91-9c6e-2b5f8a1d4e70"
+           UpgradeCode="74e48d6e-3d75-48a6-b844-f291df3b50e8"
            Scope="perMachine"
            Compressed="yes">
 
-    <SummaryInformation Description="Geni-View Service" />
-    <MajorUpgrade DowngradeErrorMessage="A newer version of Geni-View Service is already installed." />
+    <SummaryInformation Description="Geni-View User" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Geni-View User is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <Icon Id="icon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="icon.ico" />
 
-    <Launch Condition="VersionNT64" Message="Geni-View Service requires 64-bit Windows 10 or later." />
+    <Launch Condition="VersionNT64" Message="Geni-View User requires 64-bit Windows 10 or later." />
 
     <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="AppFolder" />
 
-    <Feature Id="Main" Title="Geni-View Service" Level="1">
+    <Feature Id="Main" Title="Geni-View User" Level="1">
       <ComponentGroupRef Id="PublishedFiles" />
       <ComponentRef Id="ApplicationShortcut" />
     </Feature>
@@ -28,11 +28,11 @@
   <Fragment>
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="CompanyFolder" Name="Bytec">
-        <Directory Id="AppFolder" Name="Geni-View Service" />
+        <Directory Id="AppFolder" Name="Geni-View User" />
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder">
-      <Directory Id="ApplicationProgramsFolder" Name="Geni-View Service" />
+      <Directory Id="ApplicationProgramsFolder" Name="Geni-View User" />
     </StandardDirectory>
   </Fragment>
 
@@ -43,16 +43,16 @@
       </Files>
     </ComponentGroup>
 
-    <Component Id="ApplicationShortcut" Directory="ApplicationProgramsFolder" Guid="a7c3e4d1-6b28-4f5a-9e10-3c8d2f6a1b44">
+    <Component Id="ApplicationShortcut" Directory="ApplicationProgramsFolder" Guid="992c96d0-c1fc-44bc-8e6f-3cedb521bea9">
       <Shortcut Id="ApplicationStartMenuShortcut"
-                Name="Geni-View Service"
-                Description="Geni-View Service"
+                Name="Geni-View User"
+                Description="Geni-View User"
                 Target="[AppFolder]GeniView.Application.exe"
                 WorkingDirectory="AppFolder"
                 Icon="icon.ico" />
       <RemoveFolder Id="RemoveShortcutFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
       <RegistryValue Root="HKLM"
-                     Key="Software\Bytec\Geni-View Service"
+                     Key="Software\Bytec\Geni-View User"
                      Name="Installed"
                      Type="integer"
                      Value="1"

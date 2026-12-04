@@ -27,7 +27,8 @@
             <Grid>
                 <StackPanel Orientation="Vertical" MaxWidth="720" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20">
                         <TextBlock Text="GENI-VIEW" FontSize="12" FontWeight="Bold" Foreground="#FF2C6E8A"/>
-                        <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Service" FontSize="36" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                        <engineer:TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Service" FontSize="36" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                        <user:TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Geni-View User" FontSize="36" FontWeight="SemiBold" Margin="0,4,0,0"/>
                         <TextBlock Text="The console for Geni-Tec docks and batteries." Opacity="0.7" Margin="0,8,0,0" TextWrapping="Wrap"/>
                         <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
                             <Border Background="#FFE8F2F8" CornerRadius="8" Padding="10,6" VerticalAlignment="Center">
