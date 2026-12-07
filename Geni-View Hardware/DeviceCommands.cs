@@ -2152,49 +2152,49 @@ namespace GeniView.Hardware
         //    SetBatteryRegisterData(securityToken, BatteryRegisters.DateOfManufacture, bay, (ushort)intDate);
         //}
 
-        //public void SetBatterySerialNumber(string securityToken, int bay, uint serial)
-        //{
-        //    // Battery serial number is a 32 bit value. Because the WF7 command accepts only 16 bit values,
-        //    // the high word and low words of the serial number must be written separately.
+        public void SetBatterySerialNumber(string securityToken, int bay, uint serial)
+        {
+            // Battery serial number is a 32 bit value. Because the WF7 command accepts only 16 bit values,
+            // the high word and low words of the serial number must be written separately.
 
-        //    ushort low = (ushort)(serial & 0xFFFF);
-        //    ushort high = (ushort)(serial >> 16);
+            ushort low = (ushort)(serial & 0xFFFF);
+            ushort high = (ushort)(serial >> 16);
 
-        //    SetBatteryRegisterData(securityToken, BatteryRegisters.SerialNumberLowWord, bay, low);
-        //    SetBatteryRegisterData(securityToken, BatteryRegisters.SerialNumberHighWord, bay, high);
-        //}
+            SetBatteryRegisterData(securityToken, BatteryRegisters.SerialNumberLowWord, bay, low);
+            SetBatteryRegisterData(securityToken, BatteryRegisters.SerialNumberHighWord, bay, high);
+        }
 
-        //public void SetBatteryOemIdentifier(string securityToken, int bay, ushort id)
-        //{
-        //    SetBatteryRegisterData(securityToken, BatteryRegisters.OemIdentifier, bay, id);
-        //}
+        public void SetBatteryOemIdentifier(string securityToken, int bay, ushort id)
+        {
+            SetBatteryRegisterData(securityToken, BatteryRegisters.OemIdentifier, bay, id);
+        }
 
-        ///// <summary>
-        ///// Writes to the battery register.
-        ///// </summary>
-        ///// <param name="register">Battery register to write to.</param>
-        ///// <param name="bay">Device bay the battery is attached to.</param>
-        ///// <param name="data">Data to write to, unsigned integer 16.</param>
-        ///// <exception cref="System.IO.IOException">Thrown when the device is closed or detached. Try opening the device.</exception>
-        ///// <exception cref="System.TimeoutException">Thrown when the command does not complete within the time limit.</exception>
-        ///// <exception cref="GeniView.Hardware.Data.DeviceException">Thrown for general errors related to device.</exception>
-        ///// <exception cref="System.ArgumentException">Thrown when invalid arguments are specified.</exception>
-        //private void SetBatteryRegisterData(string securityToken, BatteryRegisters register, int bay, ushort data)
-        //{
-        //    // Check arguments.
-        //    CheckDeviceBayArgument(bay);
+        /// <summary>
+        /// Writes to the battery register.
+        /// </summary>
+        /// <param name="register">Battery register to write to.</param>
+        /// <param name="bay">Device bay the battery is attached to.</param>
+        /// <param name="data">Data to write to, unsigned integer 16.</param>
+        /// <exception cref="System.IO.IOException">Thrown when the device is closed or detached. Try opening the device.</exception>
+        /// <exception cref="System.TimeoutException">Thrown when the command does not complete within the time limit.</exception>
+        /// <exception cref="GeniView.Hardware.Data.DeviceException">Thrown for general errors related to device.</exception>
+        /// <exception cref="System.ArgumentException">Thrown when invalid arguments are specified.</exception>
+        private void SetBatteryRegisterData(string securityToken, BatteryRegisters register, int bay, ushort data)
+        {
+            // Check arguments.
+            CheckDeviceBayArgument(bay);
 
-        //    string command = "WF7" + bay.ToString("X") + " " + securityToken + "," + ((ushort)register).ToString("X2") + "," + data.ToString("X");
-        //    string readData;
+            string command = "WF7" + bay.ToString("X") + " " + securityToken + "," + ((ushort)register).ToString("X2") + "," + data.ToString("X");
+            string readData;
 
-        //    ExecuteCommand(command, out readData, securityTokenToHide: securityToken);
+            ExecuteCommand(command, out readData, securityTokenToHide: securityToken);
 
-        //    // Success. The reponse should have been echo of the command.
-        //    if (readData.Trim() == command.Trim())
-        //        return;
-        //    else
-        //        throw new DeviceException(ERROR_INVALID_DATA + " Command: " + command.Replace(securityToken, SECURITY_TOKEN_REPLACEMENT) + ", Response: " + readData.Replace(securityToken, SECURITY_TOKEN_REPLACEMENT));
-        //}
+            // Success. The reponse should have been echo of the command.
+            if (readData.Trim() == command.Trim())
+                return;
+            else
+                throw new DeviceException(ERROR_INVALID_DATA + " Command: " + command.Replace(securityToken, SECURITY_TOKEN_REPLACEMENT) + ", Response: " + readData.Replace(securityToken, SECURITY_TOKEN_REPLACEMENT));
+        }
 
         /// <summary>
         /// Write all variable dock/charger settings to non-volatile memory, excluding User definable fields (E1-EF).

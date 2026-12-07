@@ -71,12 +71,23 @@ namespace GeniView.Engineer.View
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            int result = 0;
-
-            if (int.TryParse((string)value, NumberStyles.HexNumber, null, out result))
-                return result;
-            else
+            string text = value as string;
+            if (string.IsNullOrWhiteSpace(text))
                 return null;
+
+            Type type = Nullable.GetUnderlyingType(targetType) ?? targetType;
+            if (type == typeof(long))
+            {
+                long longResult;
+                if (long.TryParse(text, NumberStyles.HexNumber, null, out longResult))
+                    return longResult;
+                return null;
+            }
+
+            int result;
+            if (int.TryParse(text, NumberStyles.HexNumber, null, out result))
+                return result;
+            return null;
         }
     }
 

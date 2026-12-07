@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.CommandWpf;
+using GeniView.Data;
 using GeniView.Data.Hardware;
 using GeniView.Data.Hardware.Event;
 using GeniView.Hardware.Service.Repository;
@@ -141,17 +142,54 @@ namespace GeniView.Engineer.ViewModel
 
                     int page = 1;
 
-                    // Obtain device logs.
                     while (deviceEvents.Count < settings.MaxItems)
                     {
                         var obtainedEvents = _serviceManager.SafeExecute(x => x.GetDeviceEvents(device, filters, page++));
 
-                        // Reached the end of data.
                         if (obtainedEvents == null)
                             break;
 
                         deviceEvents.AddRange(obtainedEvents);
                     }
+
+                    // Onboard logs keep events from times this application was not connected.
+                    int logPage = 1;
+                    while (true)
+                    {
+                        var onboardLogs = _serviceManager.SafeExecute(x => x.GetInternalDeviceLogs(device, filters, logPage++));
+                        if (onboardLogs == null)
+                            break;
+
+                        foreach (InternalDeviceLog log in onboardLogs)
+                        {
+                            string description = log.EventCodeText;
+                            if (string.IsNullOrWhiteSpace(description) && log.EventCodeRaw != 0 && Enum.IsDefined(typeof(InternalDeviceLogEventCodes), log.EventCodeRaw))
+                                description = EnumHelper.GetFriendlyText((InternalDeviceLogEventCodes)log.EventCodeRaw, ",");
+                            if (string.IsNullOrWhiteSpace(description))
+                                continue;
+
+                            bool alreadyListed = deviceEvents.Any(existing =>
+                                existing.Timestamp == log.Timestamp &&
+                                existing.Description == description);
+                            if (alreadyListed)
+                                continue;
+
+                            deviceEvents.Add(new DeviceEvent
+                            {
+                                DeviceSerialNumber = device.SerialNumber,
+                                Timestamp = log.Timestamp,
+                                Description = description,
+                                Source = DeviceEventSources.InternalDeviceLog,
+                                SourceText = "Internal Device Log",
+                                EventType = DeviceEventTypes.Information,
+                                EventTypeText = "Information"
+                            });
+                        }
+                    }
+
+                    deviceEvents.Sort((left, right) => right.Timestamp.CompareTo(left.Timestamp));
+                    if (settings.MaxItems > 0 && deviceEvents.Count > settings.MaxItems)
+                        deviceEvents.RemoveRange(settings.MaxItems, deviceEvents.Count - settings.MaxItems);
                 });
 
                 if (deviceEvents.Count == 0)

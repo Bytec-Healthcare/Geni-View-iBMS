@@ -435,16 +435,15 @@ namespace GeniView.Hardware.Service.Repository
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
 
-                    Device originalDevice = db.Devices.FirstOrDefault(d => d.SerialNumber == device.SerialNumber);
+                    Device originalDevice = db.Devices.AsNoTracking().FirstOrDefault(d => d.SerialNumber == device.SerialNumber);
 
                     if (originalDevice == null)
                         return null;
 
-                    // Load data explicitly.
-                    IQueryable<InternalDeviceLog> deviceLogQuery = db.Entry(originalDevice).Collection(x => x.InternalDeviceLogCollection)
-                                                                          .Query()
-                                                                          .AsNoTracking()
-                                                                          .OrderBy(d => d.Timestamp);
+                    long deviceId = originalDevice.ID;
+                    IQueryable<InternalDeviceLog> deviceLogQuery = db.InternalDeviceLogs.AsNoTracking()
+                        .Where(x => EF.Property<long?>(x, "DeviceID") == deviceId)
+                        .OrderBy(d => d.Timestamp);
                     if (filters.FilterByDate)
                     {
                         if (filters.FromDate.HasValue)
@@ -620,18 +619,31 @@ namespace GeniView.Hardware.Service.Repository
                 using (GeniViewDataRepository db = new GeniViewDataRepository())
                 {
 
-                    Battery originalBattery = db.Batteries.FirstOrDefault(d => d.SerialNumberCode == battery.SerialNumberCode);
+                    Battery originalBattery = db.Batteries.AsNoTracking().FirstOrDefault(d => d.SerialNumberCode == battery.SerialNumberCode);
 
                     if (originalBattery == null)
                         return null;
 
-                    // Load data explicitly.
-                    var availableBatteryLogCollection = db.Entry(originalBattery).Collection(x => x.InternalBatteryLogCollection)
-                                                                                 .Query()
-                                                                                 .AsNoTracking()
-                                                                                 .OrderBy(d => d.Timestamp)
-                                                                                 // If filter by date is not set, get everything, else get within date contraints.
-                                                                                 .Where(x => (filters.FilterByDate == false ? true : ((x.Timestamp >= filters.FromDate && x.Timestamp <= filters.ToDate) ? true : false)))
+                    long batteryId = originalBattery.ID;
+                    IQueryable<InternalBatteryLog> batteryLogQuery = db.InternalBatteryLogs.AsNoTracking()
+                        .Where(x => EF.Property<long?>(x, "BatteryID") == batteryId)
+                        .OrderBy(d => d.Timestamp);
+
+                    if (filters.FilterByDate)
+                    {
+                        if (filters.FromDate.HasValue)
+                        {
+                            DateTime from = filters.FromDate.Value;
+                            batteryLogQuery = batteryLogQuery.Where(x => x.Timestamp >= from);
+                        }
+                        if (filters.ToDate.HasValue)
+                        {
+                            DateTime to = filters.ToDate.Value;
+                            batteryLogQuery = batteryLogQuery.Where(x => x.Timestamp <= to);
+                        }
+                    }
+
+                    var availableBatteryLogCollection = batteryLogQuery
                                                                                  .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
                                                                                  .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
                                                                                  .ToList();

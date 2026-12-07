@@ -4,9 +4,9 @@
     {
         //public static readonly string SetDeviceFactoryParameters = "7E2B";
 
-        //public static readonly string SetBatteryOemIdentifier = "6FAB";
+        public static readonly string SetBatteryOemIdentifier = "6FAB";
 
-        //public static readonly string SetBatterySerialNumber = "6FAB";
+        public static readonly string SetBatterySerialNumber = "6FAB";
 
         //public static readonly string SetBatteryDateOfManufacture = "6FAB";
 

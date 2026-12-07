@@ -259,21 +259,21 @@ namespace GeniView.Hardware.Service.Communication
         //    dev.Commands.SetBatteryDateOfManufacture(securityToken, bay, date);
         //}
 
-        //public void SetBatterySerialNumber(string securityToken, Device device, int bay, uint serial)
-        //{
-        //    // Locate and check device, exception is thrown if cannot find or open.
-        //    UsbDevice dev = _deviceHelper.GetUsbDevice(device);
+        public void SetBatterySerialNumber(string securityToken, Device device, int bay, uint serial)
+        {
+            // Locate and check device, exception is thrown if cannot find or open.
+            UsbDevice dev = _deviceHelper.GetUsbDevice(device);
 
-        //    dev.Commands.SetBatterySerialNumber(securityToken, bay, serial);
-        //}
+            dev.Commands.SetBatterySerialNumber(securityToken, bay, serial);
+        }
 
-        //public void SetBatteryOemIdentifier(string securityToken, Device device, int bay, ushort id)
-        //{
-        //    // Locate and check device, exception is thrown if cannot find or open.
-        //    UsbDevice dev = _deviceHelper.GetUsbDevice(device);
+        public void SetBatteryOemIdentifier(string securityToken, Device device, int bay, ushort id)
+        {
+            // Locate and check device, exception is thrown if cannot find or open.
+            UsbDevice dev = _deviceHelper.GetUsbDevice(device);
 
-        //    dev.Commands.SetBatteryOemIdentifier(securityToken, bay, id);
-        //}
+            dev.Commands.SetBatteryOemIdentifier(securityToken, bay, id);
+        }
 
         public void SaveDeviceFactoryDefaults(string securityToken, Device device)
         {
@@ -327,13 +327,6 @@ namespace GeniView.Hardware.Service.Communication
 
         public IEnumerable<InternalDeviceLog> GetInternalDeviceLogs(Device device, DeviceDataFilters filters, int page)
         {
-            if (page <= 1 && device != null && string.IsNullOrWhiteSpace(device.SerialNumber) == false)
-            {
-                DateTime? oldest = filters != null && filters.FilterByDate ? filters.FromDate : (DateTime?)null;
-                int maxLogs = filters != null && filters.MaxItems > 0 ? filters.MaxItems : 10000;
-                DeviceLogRetrieveService.Instance.RetrieveForExport(device.SerialNumber, oldest, maxLogs);
-            }
-
             return _deviceDataRepository.GetInternalDeviceLogs(device, filters, page);
         }
 

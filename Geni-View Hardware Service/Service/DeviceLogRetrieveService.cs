@@ -151,6 +151,9 @@ namespace GeniView.Hardware.Service
 
                                 if (dli.LogCount > 0)
                                 {
+                                    // A full memory scan talks to the dock for every index and blocks live updates.
+                                    const int readsPerCycle = 25;
+
                                     _logger.Debug($"Processing Device internal logs for Device {deviceInfo.SerialNumber}.");
 
                                     _logger.Debug($"Available logs on Device: Start Index {dli.StartIndex}, End Index {dli.EndIndex}, Count {dli.LogCount}.");
@@ -166,6 +169,7 @@ namespace GeniView.Hardware.Service
 
                                     // New log indexes are between dli.EndIndex ~ endIndexInDb + 1, or dli.EndIndex ~ dli.StartIndex if no data in DB.
                                     long newLogsStartIndex = endIndexInDb.HasValue ? endIndexInDb.Value + 1 : dli.StartIndex;
+                                    int savedLogs = 0;
 
                                     // If there are new logs...
                                     if (dli.EndIndex >= newLogsStartIndex)
@@ -175,8 +179,8 @@ namespace GeniView.Hardware.Service
 
                                         // Note: Log retrieval with internal pointers vs. by explicit index did not have significant performance
                                         //       difference. Considering the benefits of having the latest logs first, we changed to retrieval from newest to oldest.
-                                        int savedLogs = 0;
                                         int consecutiveReadFailures = 0;
+                                        int cycleLimit = maxLogs > 0 ? maxLogs : readsPerCycle;
                                         for (long i = dli.EndIndex; i >= newLogsStartIndex; i--)
                                         {
                                             // Check for cancellation.
@@ -206,22 +210,23 @@ namespace GeniView.Hardware.Service
                                             if (oldestInclusive.HasValue && deviceLog.Timestamp < oldestInclusive.Value)
                                                 break;
 
-                                            if (maxLogs > 0 && savedLogs >= maxLogs)
+                                            if (savedLogs >= cycleLimit)
                                                 break;
                                         }
                                     }
 
                                     // A date-range export stops at the selected start date. Filling every
                                     // older gap would ignore that range and read the dock's whole memory.
-                                    if (oldestInclusive.HasValue == false && maxLogs <= 0 && dli.LogCount > logsInDbQuery.Count())
+                                    if (savedLogs == 0 && oldestInclusive.HasValue == false && maxLogs <= 0 && dli.LogCount > logsInDbQuery.Count())
                                     {
                                         _logger.Warn("Missing Device internal logs in repository, trying to retrieve individually by Index.");
 
                                         List<long> logsInDbIndexes = new List<long>();
                                         const int maxIndexes = 1000;
                                         int dataPage = 1;
+                                        int gapReads = 0;
 
-                                        for (long i = dli.EndIndex; i >= dli.StartIndex; i--)
+                                        for (long i = dli.EndIndex; i >= dli.StartIndex && gapReads < readsPerCycle; i--)
                                         {
                                             // Check for cancellation.
                                             cancellationToken.ThrowIfCancellationRequested();
@@ -251,6 +256,7 @@ namespace GeniView.Hardware.Service
                                                 // TODO: Implement logic for permanently lost logs to prevent keep trying.
 
                                                 var deviceLog = usbDevice.Commands.GetDeviceLog(i);
+                                                gapReads++;
                                                 if (deviceLog != null)
                                                     repo.AddInternalDeviceLog(deviceInfo.SerialNumber, deviceLog);
                                             }

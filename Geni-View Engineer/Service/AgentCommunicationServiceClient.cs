@@ -37,6 +37,8 @@ namespace GeniView.Engineer.GeniViewAgentCommunicationService
         public IEnumerable<DeviceEvent> GetActiveDeviceEvents(Device device) => Channel.GetActiveDeviceEvents(device);
         public string ExecuteDeviceCommand(Device device, string command) => Channel.ExecuteDeviceCommand(device, command);
         public void SetBatteryServiceSettings(Device device, int bay, int serviceInterval) => Channel.SetBatteryServiceSettings(device, bay, serviceInterval);
+        public void SetBatterySerialNumber(string securityToken, Device device, int bay, uint serial) => Channel.SetBatterySerialNumber(securityToken, device, bay, serial);
+        public void SetBatteryOemIdentifier(string securityToken, Device device, int bay, ushort id) => Channel.SetBatteryOemIdentifier(securityToken, device, bay, id);
         public void SetDeviceToFirmwareUpdateMode(Device device) => Channel.SetDeviceToFirmwareUpdateMode(device);
         public void SetDeviceChargingMode(string securityToken, Device device, ChargingDischargingModes mode) => Channel.SetDeviceChargingMode(securityToken, device, mode);
         public void SetDeviceDischargingMode(string securityToken, Device device, ChargingDischargingModes mode) => Channel.SetDeviceDischargingMode(securityToken, device, mode);

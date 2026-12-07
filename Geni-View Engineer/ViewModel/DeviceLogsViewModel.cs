@@ -282,11 +282,11 @@ namespace GeniView.Engineer.ViewModel
 
                 while (readings.Count < limit)
                 {
-                    var obtainedLogs = _serviceManager.SafeExecute(x => x.GetAgentDeviceLogs(device, filters, page++));
-                    if (obtainedLogs == null)
+                    var onboardLogs = _serviceManager.SafeExecute(x => x.GetInternalDeviceLogs(device, filters, page++));
+                    if (onboardLogs == null)
                         break;
 
-                    foreach (AgentDeviceLog log in obtainedLogs)
+                    foreach (InternalDeviceLog log in onboardLogs)
                     {
                         if (readings.Count >= limit)
                             break;
@@ -294,20 +294,50 @@ namespace GeniView.Engineer.ViewModel
                         readings.Add(new DeviceLogReading
                         {
                             Timestamp = log.Timestamp,
-                            ChargePercent = log.DeviceCapacity,
-                            InputVoltage = log.PowerInput == null ? 0 : log.PowerInput.Voltage,
-                            InputCurrent = log.PowerInput == null ? 0 : log.PowerInput.Current,
-                            InputPower = log.PowerInput == null ? 0 : log.PowerInput.Power,
                             OutputVoltage = log.PowerOutput == null ? 0 : log.PowerOutput.Voltage,
                             OutputCurrent = log.PowerOutput == null ? 0 : log.PowerOutput.Current,
-                            OutputPower = log.PowerOutput == null ? 0 : log.PowerOutput.Power,
+                            OutputPower = log.PowerOutput == null ? 0 : log.PowerOutput.Voltage * log.PowerOutput.Current,
                             Temperature = log.Status == null ? 0 : log.Status.Temperature,
-                            Status = log.Status == null ? null : log.Status.StatusText,
+                            Status = string.IsNullOrWhiteSpace(log.EventCodeText) ? (log.Status == null ? null : log.Status.StatusText) : log.EventCodeText,
                             BatteriesPresent = log.BatteriesPresentText,
                             BatteriesPowering = log.BatteriesPoweringSystemText,
-                            BatteriesCharging = log.BatteriesChargingText,
-                            Runtime = log.TimeEstimate == null ? null : log.TimeEstimate.EstimateDescription
+                            BatteriesCharging = log.BatteriesChargingText
                         });
+                    }
+                }
+
+                if (readings.Count == 0)
+                {
+                    page = 1;
+                    while (readings.Count < limit)
+                    {
+                        var obtainedLogs = _serviceManager.SafeExecute(x => x.GetAgentDeviceLogs(device, filters, page++));
+                        if (obtainedLogs == null)
+                            break;
+
+                        foreach (AgentDeviceLog log in obtainedLogs)
+                        {
+                            if (readings.Count >= limit)
+                                break;
+
+                            readings.Add(new DeviceLogReading
+                            {
+                                Timestamp = log.Timestamp,
+                                ChargePercent = log.DeviceCapacity,
+                                InputVoltage = log.PowerInput == null ? 0 : log.PowerInput.Voltage,
+                                InputCurrent = log.PowerInput == null ? 0 : log.PowerInput.Current,
+                                InputPower = log.PowerInput == null ? 0 : log.PowerInput.Power,
+                                OutputVoltage = log.PowerOutput == null ? 0 : log.PowerOutput.Voltage,
+                                OutputCurrent = log.PowerOutput == null ? 0 : log.PowerOutput.Current,
+                                OutputPower = log.PowerOutput == null ? 0 : log.PowerOutput.Power,
+                                Temperature = log.Status == null ? 0 : log.Status.Temperature,
+                                Status = log.Status == null ? null : log.Status.StatusText,
+                                BatteriesPresent = log.BatteriesPresentText,
+                                BatteriesPowering = log.BatteriesPoweringSystemText,
+                                BatteriesCharging = log.BatteriesChargingText,
+                                Runtime = log.TimeEstimate == null ? null : log.TimeEstimate.EstimateDescription
+                            });
+                        }
                     }
                 }
 
@@ -342,11 +372,11 @@ namespace GeniView.Engineer.ViewModel
 
                 while (readings.Count < limit)
                 {
-                    var obtainedLogs = _serviceManager.SafeExecute(x => x.GetAgentBatteryLogs(battery, filters, page++));
-                    if (obtainedLogs == null)
+                    var onboardLogs = _serviceManager.SafeExecute(x => x.GetInternalBatteryLogs(battery, filters, page++));
+                    if (onboardLogs == null)
                         break;
 
-                    foreach (AgentBatteryLog log in obtainedLogs)
+                    foreach (InternalBatteryLog log in onboardLogs)
                     {
                         if (readings.Count >= limit)
                             break;
@@ -356,13 +386,42 @@ namespace GeniView.Engineer.ViewModel
                             Timestamp = log.Timestamp,
                             DeviceSerialNumber = log.DeviceSerialNumber,
                             Bay = log.Bay,
-                            Voltage = log.OperatingData == null ? 0 : log.OperatingData.Voltage,
-                            Current = log.OperatingData == null ? 0 : log.OperatingData.Current,
-                            ChargePercent = log.SlowChangingDataA == null ? 0 : log.SlowChangingDataA.RelativeStateOfCharge,
-                            InternalTemperature = log.SlowChangingDataB == null ? 0 : log.SlowChangingDataB.BatteryInternalTemperature,
-                            DisplayTemperature = log.SlowChangingDataB == null ? 0 : log.SlowChangingDataB.DisplayBoardTemperature,
-                            Status = log.StatusText
+                            Voltage = log.Voltage,
+                            Current = log.Current,
+                            ChargePercent = log.RelativeStateOfCharge,
+                            InternalTemperature = log.Temperature,
+                            Status = string.IsNullOrWhiteSpace(log.EventCodeText) ? log.StatusText : log.EventCodeText
                         });
+                    }
+                }
+
+                if (readings.Count == 0)
+                {
+                    page = 1;
+                    while (readings.Count < limit)
+                    {
+                        var obtainedLogs = _serviceManager.SafeExecute(x => x.GetAgentBatteryLogs(battery, filters, page++));
+                        if (obtainedLogs == null)
+                            break;
+
+                        foreach (AgentBatteryLog log in obtainedLogs)
+                        {
+                            if (readings.Count >= limit)
+                                break;
+
+                            readings.Add(new BatteryLogReading
+                            {
+                                Timestamp = log.Timestamp,
+                                DeviceSerialNumber = log.DeviceSerialNumber,
+                                Bay = log.Bay,
+                                Voltage = log.OperatingData == null ? 0 : log.OperatingData.Voltage,
+                                Current = log.OperatingData == null ? 0 : log.OperatingData.Current,
+                                ChargePercent = log.SlowChangingDataA == null ? 0 : log.SlowChangingDataA.RelativeStateOfCharge,
+                                InternalTemperature = log.SlowChangingDataB == null ? 0 : log.SlowChangingDataB.BatteryInternalTemperature,
+                                DisplayTemperature = log.SlowChangingDataB == null ? 0 : log.SlowChangingDataB.DisplayBoardTemperature,
+                                Status = log.StatusText
+                            });
+                        }
                     }
                 }
 

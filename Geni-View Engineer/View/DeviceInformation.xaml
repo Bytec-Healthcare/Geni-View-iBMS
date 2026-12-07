@@ -48,6 +48,12 @@
                         <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="EditButton">
                             <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
                         </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ForceSaveCheckBox">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ImportConfigButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                        </ObjectAnimationUsingKeyFrames>
                     </Storyboard>
                 </VisualState>
             </VisualStateGroup>
@@ -109,14 +115,17 @@
                                     </engineer:Button>
                                     <engineer:Button x:Name="CancelEditButton" Content="Cancel" Visibility="Collapsed" VerticalAlignment="Center" Margin="5,0" Command="{Binding CancelEditCommand, Mode=OneWay}"/>
                                     <engineer:Button x:Name="SaveButton" Content="Save" Visibility="Collapsed" VerticalAlignment="Center" Margin="5,0" Command="{Binding SaveDeviceSettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}"/>
+                                    <CheckBox x:Name="ForceSaveCheckBox" IsChecked="{Binding ForceSaveDeviceData, Mode=TwoWay}" Content="Force Save" VerticalAlignment="Center" Margin="5,0" Foreground="{DynamicResource PanelTitleForeground}" Visibility="Collapsed"/>
                                     <user:Button Content="Edit" VerticalAlignment="Center" Margin="5,0" Command="{Binding BeginPowerEditCommand, Mode=OneWay}" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                                     <user:Button Content="Save" VerticalAlignment="Center" Margin="5,0" Command="{Binding SaveDeviceSettingsCommand, Mode=OneWay}" Visibility="{Binding IsPowerEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                                     <user:Button Content="Cancel" VerticalAlignment="Center" Margin="5,0" Command="{Binding CancelEditCommand, Mode=OneWay}" Visibility="{Binding IsPowerEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                                     <Button x:Name="ExportConfigButton" Content="Export Configuration" VerticalAlignment="Center" Margin="5,0" Command="{Binding ExportDeviceConfigurationCommand, Mode=OneWay}" IsEnabled="{Binding Device.IsOpen}"/>
+                                    <Button x:Name="ImportConfigButton" Content="Import Configuration" VerticalAlignment="Center" Margin="5,0" Command="{Binding ImportDeviceConfigurationCommand, Mode=OneWay}" Visibility="Collapsed" IsEnabled="{Binding Device.IsOpen}"/>
                                 </StackPanel>
                             </Grid>
                         </Border>
-                        <Grid Grid.Row="1" Grid.IsSharedSizeScope="True">
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Grid Grid.IsSharedSizeScope="True" VerticalAlignment="Top">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition/>
@@ -616,6 +625,10 @@
                                 </StackPanel>
                             </Border>
                             <Grid Grid.Row="1" Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
                                 <Border x:Name="DeviceOutputSettings" Style="{DynamicResource PanelBorderStyle}" >
                                     <StackPanel>
                                         <Border Style="{DynamicResource PanelTitleBorderStyle}">
@@ -750,6 +763,29 @@
                                                     </Style>
                                                 </Control.Style>
                                             </engineer:Control>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="DeviceControls" Style="{DynamicResource PanelBorderStyle}" Grid.Row="1" VerticalAlignment="Top">
+                                    <StackPanel>
+                                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
+                                            <Label Content="Controls" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
+                                        </Border>
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <Button Content="Sync Device Time" Margin="{DynamicResource PanelItemMargin}" Command="{Binding SyncDeviceTimeCommand, Mode=OneWay}"/>
+                                            <engineer:Button Content="Set Device to Firmware Update Mode" Margin="{DynamicResource PanelItemMargin}" Command="{Binding SetDeviceToFirmwareUpdateModeCommand, Mode=OneWay}" Grid.Row="1" Style="{DynamicResource AlertButton}"/>
+                                            <engineer:Button Content="Erase Internal Logs" Margin="{DynamicResource PanelItemMargin}" Command="{Binding EraseDeviceLogsCommand, Mode=OneWay}" Grid.Row="2" Style="{DynamicResource AlertButton}"/>
+                                            <engineer:Button Content="Save Factory Defaults" Command="{Binding SaveDeviceFactoryDefaultsCommand, Mode=OneWay}" Margin="{DynamicResource PanelItemMargin}" Style="{DynamicResource AlertButton}" Grid.Row="3"/>
+                                            <Button Content="Reset to Factory Defaults" Command="{Binding ResetDeviceToFactoryDefaultsCommand, Mode=OneWay}" Margin="{DynamicResource PanelItemMargin}" Style="{DynamicResource AlertButton}" Grid.Row="4"/>
+                                            <Button Content="Reset Device" Margin="{DynamicResource PanelItemMargin}" Command="{Binding ResetDeviceCommand, Mode=OneWay}" Grid.Row="5" Style="{DynamicResource AlertButton}"/>
                                         </Grid>
                                     </StackPanel>
                                 </Border>
@@ -938,6 +974,7 @@
                                 </StackPanel>
                             </Border>
                         </Grid>
+                        </ScrollViewer>
                         <local:BusyIndicator IsBusy="{Binding IsBusy}" Grid.RowSpan="2" d:IsHidden="True"/>
                 </Grid>
             </TabItem>

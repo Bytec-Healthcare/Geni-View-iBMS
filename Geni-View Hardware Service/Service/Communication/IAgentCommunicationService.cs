@@ -115,11 +115,13 @@ namespace GeniView.Hardware.Service.Communication
         //[OperationContract]
         //void SetBatteryDateOfManufacture(string securityToken, Device device, int bay, DateTime date);
 
-        //[OperationContract]
-        //void SetBatterySerialNumber(string securityToken, Device device, int bay, uint serial);
+        [OperationContract]
+        [System.ServiceModel.OperationContract]
+        void SetBatterySerialNumber(string securityToken, Device device, int bay, uint serial);
 
-        //[OperationContract]
-        //void SetBatteryOemIdentifier(string securityToken, Device device, int bay, ushort id);
+        [OperationContract]
+        [System.ServiceModel.OperationContract]
+        void SetBatteryOemIdentifier(string securityToken, Device device, int bay, ushort id);
 
         [OperationContract]
         [System.ServiceModel.OperationContract]

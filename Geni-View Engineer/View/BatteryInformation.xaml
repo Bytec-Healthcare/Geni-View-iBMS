@@ -56,8 +56,8 @@
                     </VisualState>
                 </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
-            <Viewbox Stretch="Uniform">
-            <Grid x:Name="BatteryInfo" Grid.IsSharedSizeScope="True">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid x:Name="BatteryInfo" Grid.IsSharedSizeScope="True" VerticalAlignment="Top">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -117,10 +117,7 @@
                             <TextBlock Text="Serial Number" Grid.Row="0" Margin="{DynamicResource PanelItemMargin}" />
                             <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding DeviceBay.Battery.SerialNumber}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
                             <TextBlock Text="Serial Number Code" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
-
-                            <TextBlock Text="{Binding DeviceBay.Battery.SerialNumberCode, StringFormat=\{0:X8\}}" TextWrapping="Wrap" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
-
-                            <!--<Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1">
+                            <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1">
                                 <Control.Style>
                                     <Style TargetType="{x:Type Control}">
                                         <Style.Resources>
@@ -139,15 +136,12 @@
                                         </Style.Triggers>
                                     </Style>
                                 </Control.Style>
-                            </Control>-->
+                            </Control>
 
                             <TextBlock Text="Firmware Version" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
                             <TextBlock Text="{Binding DeviceBay.Battery.FirmwareVersion}" TextWrapping="Wrap" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="2" />
                             <TextBlock Text="OEM Identifier" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
-
-                            <TextBlock Text="{Binding DeviceBay.Battery.BatterySettings.OemIdentifier, StringFormat=\{0:X4\}}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
-
-                            <!--<Control Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}">
+                            <Control Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}">
                                 <Control.Style>
                                     <Style TargetType="{x:Type Control}">
                                         <Style.Resources>
@@ -166,7 +160,7 @@
                                         </Style.Triggers>
                                     </Style>
                                 </Control.Style>
-                            </Control>-->
+                            </Control>
 
                             <TextBlock Grid.Row="4" Text="{Binding DeviceBay.Battery.AgentBatteryLog.TimeEstimate.EstimateDescription, FallbackValue=Calculating time estimates...}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" Grid.ColumnSpan="2" />
                         </Grid>
@@ -427,7 +421,7 @@
                     </StackPanel>
                 </Border>
             </Grid>
-            </Viewbox>
+            </ScrollViewer>
             <Border x:Name="EmptyBayIndicator"  Visibility="{Binding IsDeviceBayEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" Style="{DynamicResource PanelBorderStyle}" Margin="{DynamicResource PanelOverlayMargin}" d:IsHidden="True">
                 <TextBlock Text="Bay is empty" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18.667" FontWeight="Bold"/>
             </Border>

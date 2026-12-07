@@ -12,6 +12,11 @@ namespace GeniView.Data.Hardware.Event
 
             foreach (var item in _eventDefinitions.DeviceEvents)
             {
+                if (item.Source == DeviceEventSources.AgentDeviceLog && deviceData == null)
+                    continue;
+                if (item.Source == DeviceEventSources.InternalDeviceLog && deviceLog == null)
+                    continue;
+
                 if (item.CheckForEvent(deviceData, deviceLog))
                 {
                     // If not deep copied, properties will be global causing undesirable effects (IsHandled true etc.)
