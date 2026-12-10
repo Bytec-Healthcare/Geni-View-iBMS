@@ -31,36 +31,6 @@
         <Binding Mode="OneWay" Path="DeviceInformationViewModel" Source="{StaticResource ViewModelLocator}"/>
     </UserControl.DataContext>
     <Grid x:Name="LayoutRoot">
-        <VisualStateManager.CustomVisualStateManager>
-            <ei:ExtendedVisualStateManager/>
-        </VisualStateManager.CustomVisualStateManager>
-        <VisualStateManager.VisualStateGroups>
-            <VisualStateGroup x:Name="DataModes">
-                <VisualState x:Name="Normal"/>
-                <VisualState x:Name="EditMode">
-                    <Storyboard>
-                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="CancelEditButton">
-                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
-                        </ObjectAnimationUsingKeyFrames>
-                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="SaveButton">
-                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
-                        </ObjectAnimationUsingKeyFrames>
-                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="EditButton">
-                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Collapsed}"/>
-                        </ObjectAnimationUsingKeyFrames>
-                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ForceSaveCheckBox">
-                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
-                        </ObjectAnimationUsingKeyFrames>
-                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ImportConfigButton">
-                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
-                        </ObjectAnimationUsingKeyFrames>
-                    </Storyboard>
-                </VisualState>
-            </VisualStateGroup>
-        </VisualStateManager.VisualStateGroups>
-        <i:Interaction.Behaviors>
-            <ei:DataStateBehavior Binding="{Binding IsInEditMode}" Value="True" TrueState="EditMode" FalseState="Normal"/>
-        </i:Interaction.Behaviors>
         <TabControl>
             <TabItem>
                 <TabItem.Header>
@@ -106,26 +76,11 @@
                                     <Label Content="{Binding Device.SerialNumber, ValidatesOnNotifyDataErrors=False}" Padding="0,5,5,5" Foreground="{DynamicResource PageTitleForeground}" FontSize="{DynamicResource PageTitleFontSize}" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Grid.Column="2">
-                                    <engineer:Button x:Name="EditButton" Content="Edit" VerticalAlignment="Center" Margin="5,0" IsEnabled="{Binding Device.IsOpen}">
-                                        <i:Interaction.Triggers>
-                                            <i:EventTrigger EventName="Click">
-                                                <ei:ChangePropertyAction PropertyName="IsInEditMode" TargetObject="{Binding Mode=OneWay}" Value="True"/>
-                                            </i:EventTrigger>
-                                        </i:Interaction.Triggers>
-                                    </engineer:Button>
-                                    <engineer:Button x:Name="CancelEditButton" Content="Cancel" Visibility="Collapsed" VerticalAlignment="Center" Margin="5,0" Command="{Binding CancelEditCommand, Mode=OneWay}"/>
-                                    <engineer:Button x:Name="SaveButton" Content="Save" Visibility="Collapsed" VerticalAlignment="Center" Margin="5,0" Command="{Binding SaveDeviceSettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}"/>
-                                    <CheckBox x:Name="ForceSaveCheckBox" IsChecked="{Binding ForceSaveDeviceData, Mode=TwoWay}" Content="Force Save" VerticalAlignment="Center" Margin="5,0" Foreground="{DynamicResource PanelTitleForeground}" Visibility="Collapsed"/>
-                                    <user:Button Content="Edit" VerticalAlignment="Center" Margin="5,0" Command="{Binding BeginPowerEditCommand, Mode=OneWay}" Visibility="{Binding IsAdminMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                                    <user:Button Content="Save" VerticalAlignment="Center" Margin="5,0" Command="{Binding SaveDeviceSettingsCommand, Mode=OneWay}" Visibility="{Binding IsPowerEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                                    <user:Button Content="Cancel" VerticalAlignment="Center" Margin="5,0" Command="{Binding CancelEditCommand, Mode=OneWay}" Visibility="{Binding IsPowerEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                                     <Button x:Name="ExportConfigButton" Content="Export Configuration" VerticalAlignment="Center" Margin="5,0" Command="{Binding ExportDeviceConfigurationCommand, Mode=OneWay}" IsEnabled="{Binding Device.IsOpen}"/>
-                                    <Button x:Name="ImportConfigButton" Content="Import Configuration" VerticalAlignment="Center" Margin="5,0" Command="{Binding ImportDeviceConfigurationCommand, Mode=OneWay}" Visibility="Collapsed" IsEnabled="{Binding Device.IsOpen}"/>
                                 </StackPanel>
                             </Grid>
                         </Border>
-                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <Grid Grid.IsSharedSizeScope="True" VerticalAlignment="Top">
+                        <Grid Grid.Row="1" Grid.IsSharedSizeScope="True">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition/>
@@ -256,7 +211,7 @@
                                                     <Style TargetType="{x:Type Control}">
                                                         <Style.Resources>
                                                             <ControlTemplate x:Key="EditTemplate">
-                                                                <TextBox Text="{Binding Device.DeviceSettings.UserInformation.Name, Mode=TwoWay}" TextWrapping="Wrap"/>
+                                                                <TextBox Text="{Binding Device.DeviceSettings.UserInformation.Name, Mode=TwoWay}" TextWrapping="Wrap" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
                                                             </ControlTemplate>
                                                             <ControlTemplate x:Key="NormalTemplate">
                                                                 <TextBlock Text="{Binding Device.DeviceSettings.UserInformation.Name}" TextWrapping="Wrap"  />
@@ -387,7 +342,7 @@
                                                     <Style TargetType="{x:Type Control}">
                                                         <Style.Resources>
                                                             <ControlTemplate x:Key="EditTemplate">
-                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.StandbySettings.Current, Mode=TwoWay}" Minimum="0" Maximum="1000"/>
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.StandbySettings.Current, Mode=TwoWay}" Minimum="0" Maximum="1000" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
                                                             </ControlTemplate>
                                                             <ControlTemplate x:Key="NormalTemplate">
                                                                 <TextBlock Text="{Binding Device.DeviceSettings.StandbySettings.Current, StringFormat=\{0\} mA}" TextWrapping="Wrap"  />
@@ -408,7 +363,7 @@
                                                     <Style TargetType="{x:Type Control}">
                                                         <Style.Resources>
                                                             <ControlTemplate x:Key="EditTemplate">
-                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.StandbySettings.Time, Mode=TwoWay}" Minimum="0" Maximum="200"/>
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.StandbySettings.Time, Mode=TwoWay}" Minimum="0" Maximum="200" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
                                                             </ControlTemplate>
                                                             <ControlTemplate x:Key="NormalTemplate">
                                                                 <TextBlock Text="{Binding Device.DeviceSettings.StandbySettings.Time, StringFormat=\{0\} minutes}" TextWrapping="Wrap"  />
@@ -429,7 +384,7 @@
                                                     <Style TargetType="{x:Type Control}">
                                                         <Style.Resources>
                                                             <ControlTemplate x:Key="EditTemplate">
-                                                                <CheckBox IsChecked="{Binding Device.DeviceSettings.StandbySettings.StandbyOnExternalPowerInput, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToYesNoConverter}, RelativeSource={RelativeSource Self}}"/>
+                                                                <CheckBox IsChecked="{Binding Device.DeviceSettings.StandbySettings.StandbyOnExternalPowerInput, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToYesNoConverter}, RelativeSource={RelativeSource Self}}" IsEnabled="{Binding IsAdminMode}"/>
                                                             </ControlTemplate>
                                                             <ControlTemplate x:Key="NormalTemplate">
                                                                 <TextBlock Text="{Binding Device.DeviceSettings.StandbySettings.StandbyOnExternalPowerInput, Converter={StaticResource BooleanToYesNoConverter}}" TextWrapping="Wrap"  />
@@ -493,7 +448,7 @@
                                                     <Style TargetType="{x:Type Control}">
                                                         <Style.Resources>
                                                             <ControlTemplate x:Key="EditTemplate">
-                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.BatteryStateOfChargeSettings.PercentageCutOff, Mode=TwoWay}" Minimum="0" Maximum="50"/>
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.BatteryStateOfChargeSettings.PercentageCutOff, Mode=TwoWay}" Minimum="0" Maximum="50" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
                                                             </ControlTemplate>
                                                             <ControlTemplate x:Key="NormalTemplate">
                                                                 <TextBlock Text="{Binding Device.DeviceSettings.BatteryStateOfChargeSettings.PercentageCutOff, StringFormat=\{0\}%}" TextWrapping="Wrap"  />
@@ -534,7 +489,7 @@
                                                 <Style TargetType="{x:Type Control}">
                                                     <Style.Resources>
                                                         <ControlTemplate x:Key="EditTemplate">
-                                                            <CheckBox IsChecked="{Binding Device.DeviceSettings.BargraphDimming, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}"/>
+                                                            <CheckBox IsChecked="{Binding Device.DeviceSettings.BargraphDimming, Mode=TwoWay}" Content="{Binding IsChecked, Converter={StaticResource BooleanToOnOffConverter}, RelativeSource={RelativeSource Self}}" IsEnabled="{Binding IsAdminMode}"/>
                                                         </ControlTemplate>
                                                         <ControlTemplate x:Key="NormalTemplate">
                                                             <TextBlock Text="{Binding Device.DeviceSettings.BargraphDimming, Converter={StaticResource BooleanToOnOffConverter}}" TextWrapping="Wrap"  />
@@ -625,10 +580,6 @@
                                 </StackPanel>
                             </Border>
                             <Grid Grid.Row="1" Grid.Column="1">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition/>
-                                </Grid.RowDefinitions>
                                 <Border x:Name="DeviceOutputSettings" Style="{DynamicResource PanelBorderStyle}" >
                                     <StackPanel>
                                         <Border Style="{DynamicResource PanelTitleBorderStyle}">
@@ -653,7 +604,7 @@
                                                     <Style TargetType="{x:Type Control}">
                                                         <Style.Resources>
                                                             <ControlTemplate x:Key="EditTemplate">
-                                                                <xctk:DoubleUpDown Value="{Binding Device.DeviceSettings.PowerOutputSettings.Voltage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Minimum="12" Maximum="28" Increment="1" FormatString="F1" ClipValueToMinMax="True"/>
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.PowerOutputSettings.Voltage, Mode=TwoWay, StringFormat=\{0:F1\}}" Minimum="12" Maximum="28" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
                                                             </ControlTemplate>
                                                             <ControlTemplate x:Key="NormalTemplate">
                                                                 <TextBlock Text="{Binding Device.DeviceSettings.PowerOutputSettings.Voltage, StringFormat=\{0:F1\} V}" TextWrapping="Wrap"  />
@@ -662,9 +613,6 @@
                                                         <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
                                                         <Style.Triggers>
                                                             <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
-                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding IsPowerEditMode}" Value="True">
                                                                 <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
                                                             </DataTrigger>
                                                         </Style.Triggers>
@@ -677,7 +625,7 @@
                                                     <Style TargetType="{x:Type Control}">
                                                         <Style.Resources>
                                                             <ControlTemplate x:Key="EditTemplate">
-                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.PowerOutputSettings.Power, Mode=TwoWay}" Minimum="10" Maximum="160"/>
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.PowerOutputSettings.Power, Mode=TwoWay}" Minimum="10" Maximum="160" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
                                                             </ControlTemplate>
                                                             <ControlTemplate x:Key="NormalTemplate">
                                                                 <TextBlock Text="{Binding Device.DeviceSettings.PowerOutputSettings.Power, StringFormat=\{0\} W}" TextWrapping="Wrap"  />
@@ -686,9 +634,6 @@
                                                         <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
                                                         <Style.Triggers>
                                                             <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
-                                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding IsPowerEditMode}" Value="True">
                                                                 <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
                                                             </DataTrigger>
                                                         </Style.Triggers>
@@ -701,7 +646,7 @@
                                                     <Style TargetType="{x:Type Control}">
                                                         <Style.Resources>
                                                             <ControlTemplate x:Key="EditTemplate">
-                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.PowerOutputSettings.Trim, Mode=TwoWay}" Minimum="-10" Maximum="10"/>
+                                                                <xctk:IntegerUpDown Value="{Binding Device.DeviceSettings.PowerOutputSettings.Trim, Mode=TwoWay}" Minimum="-10" Maximum="10" IsReadOnly="{Binding IsAdminMode, Converter={StaticResource InverseBooleanConverter}}"/>
                                                             </ControlTemplate>
                                                             <ControlTemplate x:Key="NormalTemplate">
                                                                 <TextBlock Text="{Binding Device.DeviceSettings.PowerOutputSettings.Trim, StringFormat=\{0\} steps}" TextWrapping="Wrap"  />
@@ -766,29 +711,6 @@
                                         </Grid>
                                     </StackPanel>
                                 </Border>
-                                <Border x:Name="DeviceControls" Style="{DynamicResource PanelBorderStyle}" Grid.Row="1" VerticalAlignment="Top">
-                                    <StackPanel>
-                                        <Border Style="{DynamicResource PanelTitleBorderStyle}">
-                                            <Label Content="Controls" Foreground="{DynamicResource PanelTitleForeground}" FontSize="{DynamicResource PanelTitleFontSize}" />
-                                        </Border>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <Button Content="Sync Device Time" Margin="{DynamicResource PanelItemMargin}" Command="{Binding SyncDeviceTimeCommand, Mode=OneWay}"/>
-                                            <engineer:Button Content="Set Device to Firmware Update Mode" Margin="{DynamicResource PanelItemMargin}" Command="{Binding SetDeviceToFirmwareUpdateModeCommand, Mode=OneWay}" Grid.Row="1" Style="{DynamicResource AlertButton}"/>
-                                            <engineer:Button Content="Erase Internal Logs" Margin="{DynamicResource PanelItemMargin}" Command="{Binding EraseDeviceLogsCommand, Mode=OneWay}" Grid.Row="2" Style="{DynamicResource AlertButton}"/>
-                                            <engineer:Button Content="Save Factory Defaults" Command="{Binding SaveDeviceFactoryDefaultsCommand, Mode=OneWay}" Margin="{DynamicResource PanelItemMargin}" Style="{DynamicResource AlertButton}" Grid.Row="3"/>
-                                            <Button Content="Reset to Factory Defaults" Command="{Binding ResetDeviceToFactoryDefaultsCommand, Mode=OneWay}" Margin="{DynamicResource PanelItemMargin}" Style="{DynamicResource AlertButton}" Grid.Row="4"/>
-                                            <Button Content="Reset Device" Margin="{DynamicResource PanelItemMargin}" Command="{Binding ResetDeviceCommand, Mode=OneWay}" Grid.Row="5" Style="{DynamicResource AlertButton}"/>
-                                        </Grid>
-                                    </StackPanel>
-                                </Border>
                             </Grid>
                             <Border x:Name="DeviceAlertSettings" Style="{DynamicResource PanelBorderStyle}" Grid.Column="2">
                                 <StackPanel>
@@ -813,7 +735,7 @@
                                                 <Style TargetType="{x:Type Control}">
                                                     <Style.Resources>
                                                         <ControlTemplate x:Key="EditTemplate">
-                                                            <ComboBox ItemsSource="{Binding Source={local:EnumList {x:Type hardwareData:DeviceAlertTypes}}}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.AlertType, Mode=TwoWay}"/>
+                                                            <ComboBox ItemsSource="{Binding Source={local:EnumList {x:Type hardwareData:DeviceAlertTypes}}}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.AlertType, Mode=TwoWay}" IsEnabled="{Binding IsAdminMode}"/>
                                                         </ControlTemplate>
                                                         <ControlTemplate x:Key="NormalTemplate">
                                                             <TextBlock Text="{Binding Device.DeviceSettings.AlertSettings.AlertType}" TextWrapping="Wrap"  />
@@ -834,7 +756,7 @@
                                                 <Style TargetType="{x:Type Control}">
                                                     <Style.Resources>
                                                         <ControlTemplate x:Key="EditTemplate">
-                                                            <ComboBox ItemsSource="{Binding Source={local:EnumList {x:Type hardwareData:DisplayModes}}}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.DisplayMode, Mode=TwoWay}"/>
+                                                            <ComboBox ItemsSource="{Binding Source={local:EnumList {x:Type hardwareData:DisplayModes}}}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.DisplayMode, Mode=TwoWay}" IsEnabled="{Binding IsAdminMode}"/>
                                                         </ControlTemplate>
                                                         <ControlTemplate x:Key="NormalTemplate">
                                                             <TextBlock Text="{Binding Device.DeviceSettings.AlertSettings.DisplayMode}" TextWrapping="Wrap"  />
@@ -855,7 +777,7 @@
                                                 <Style TargetType="{x:Type Control}">
                                                     <Style.Resources>
                                                         <ControlTemplate x:Key="EditTemplate">
-                                                            <ComboBox ItemsSource="{Binding Source={local:EnumList {x:Type hardwareData:SystemModes}}}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.SystemMode, Mode=TwoWay}"/>
+                                                            <ComboBox ItemsSource="{Binding Source={local:EnumList {x:Type hardwareData:SystemModes}}}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.SystemMode, Mode=TwoWay}" IsEnabled="{Binding IsAdminMode}"/>
                                                         </ControlTemplate>
                                                         <ControlTemplate x:Key="NormalTemplate">
                                                             <TextBlock Text="{Binding Device.DeviceSettings.AlertSettings.SystemMode, Converter={StaticResource EnumToEnumDescriptionConverter}}" TextWrapping="Wrap"/>
@@ -876,7 +798,7 @@
                                                 <Style TargetType="{x:Type Control}">
                                                     <Style.Resources>
                                                         <ControlTemplate x:Key="EditTemplate">
-                                                            <ComboBox ItemsSource="{Binding DeviceLowBatteryAlertChoices}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.LowBatteryAlertLevel, Mode=TwoWay}"/>
+                                                            <ComboBox ItemsSource="{Binding DeviceLowBatteryAlertChoices}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.LowBatteryAlertLevel, Mode=TwoWay}" IsEnabled="{Binding IsAdminMode}"/>
                                                         </ControlTemplate>
                                                         <ControlTemplate x:Key="NormalTemplate">
                                                             <TextBlock Text="{Binding Device.DeviceSettings.AlertSettings.LowBatteryAlertLevel, StringFormat=\{0\} minutes}" TextWrapping="Wrap"  />
@@ -897,7 +819,7 @@
                                                 <Style TargetType="{x:Type Control}">
                                                     <Style.Resources>
                                                         <ControlTemplate x:Key="EditTemplate">
-                                                            <ComboBox ItemsSource="{Binding DeviceLowBatteryAlertIntervalChoices}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.LowBatteryAlertInterval, Mode=TwoWay}"/>
+                                                            <ComboBox ItemsSource="{Binding DeviceLowBatteryAlertIntervalChoices}" SelectedItem="{Binding Device.DeviceSettings.AlertSettings.LowBatteryAlertInterval, Mode=TwoWay}" IsEnabled="{Binding IsAdminMode}"/>
                                                         </ControlTemplate>
                                                         <ControlTemplate x:Key="NormalTemplate">
                                                             <TextBlock Text="{Binding Device.DeviceSettings.AlertSettings.LowBatteryAlertInterval, StringFormat=\{0\} seconds}" TextWrapping="Wrap"  />
@@ -974,7 +896,6 @@
                                 </StackPanel>
                             </Border>
                         </Grid>
-                        </ScrollViewer>
                         <local:BusyIndicator IsBusy="{Binding IsBusy}" Grid.RowSpan="2" d:IsHidden="True"/>
                 </Grid>
             </TabItem>
@@ -985,21 +906,20 @@
                         <TextBlock Text="Batteries" FontSize="{DynamicResource PageTitleFontSize}"/>
                     </StackPanel>
                 </TabItem.Header>
-                <ItemsControl ItemsSource="{Binding Batteries}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                <ItemsControl ItemsSource="{Binding Batteries}" ClipToBounds="True">
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="ClipToBounds" Value="True"/>
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <UniformGrid Rows="1"/>
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemContainerStyle>
-                            <Style TargetType="ContentPresenter">
-                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
-                                <Setter Property="VerticalAlignment" Value="Stretch"/>
-                            </Style>
-                        </ItemsControl.ItemContainerStyle>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type vm:BatteryInformationViewModel}">
-                                <local:BatteryInformation DataContext="{Binding}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                <local:BatteryInformation DataContext="{Binding}"/>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                 </ItemsControl>

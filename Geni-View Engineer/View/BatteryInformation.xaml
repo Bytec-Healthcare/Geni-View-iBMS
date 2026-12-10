@@ -15,6 +15,9 @@
              mc:Ignorable="d engineer user"
              mc:ProcessContent="engineer:* user:*"
     
+             ClipToBounds="True"
+             HorizontalAlignment="Stretch"
+             VerticalAlignment="Stretch"
              d:DesignHeight="800" d:DesignWidth="700" 
              d:DataContext="{Binding Source={StaticResource ViewModelLocator}, Path=BatteryInformationViewModel}">
     <UserControl.Resources>
@@ -22,10 +25,11 @@
         <local:EnumToEnumDescriptionConverter x:Key="EnumToEnumDescriptionConverter"/>
         <local:BooleanToBooleanConverter x:Key="InverseBooleanConverter" TrueValue="False" FalseValue="True"/>
         <local:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" FalseValue="Collapsed"/>
+        <local:BooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" TrueValue="Collapsed" FalseValue="Visible"/>
         <local:BooleanToStringConverter x:Key="BooleanToYesNoConverter" FalseValue="No" TrueValue="Yes" NullValue="Unknown"/>
     </UserControl.Resources>
     <AdornerDecorator>
-        <Grid x:Name="LayoutRoot">
+        <Grid x:Name="LayoutRoot" ClipToBounds="True">
             <VisualStateManager.CustomVisualStateManager>
                 <ei:ExtendedVisualStateManager/>
             </VisualStateManager.CustomVisualStateManager>
@@ -56,7 +60,7 @@
                     </VisualState>
                 </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" ClipToBounds="True" Visibility="{Binding IsDeviceBayEmpty, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
             <Grid x:Name="BatteryInfo" Grid.IsSharedSizeScope="True" VerticalAlignment="Top">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -117,50 +121,12 @@
                             <TextBlock Text="Serial Number" Grid.Row="0" Margin="{DynamicResource PanelItemMargin}" />
                             <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding DeviceBay.Battery.SerialNumber}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" />
                             <TextBlock Text="Serial Number Code" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
-                            <Control Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1">
-                                <Control.Style>
-                                    <Style TargetType="{x:Type Control}">
-                                        <Style.Resources>
-                                            <ControlTemplate x:Key="EditTemplate">
-                                                <TextBox Text="{Binding DeviceBay.Battery.SerialNumberCode, Converter={StaticResource NumberToHexStringConverter}, Mode=TwoWay, StringFormat=\{0:X8\}}" TextWrapping="Wrap" />
-                                            </ControlTemplate>
-                                            <ControlTemplate x:Key="NormalTemplate">
-                                                <TextBlock Text="{Binding DeviceBay.Battery.SerialNumberCode, StringFormat=\{0:X8\}}" TextWrapping="Wrap"  />
-                                            </ControlTemplate>
-                                        </Style.Resources>
-                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
-                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Control.Style>
-                            </Control>
+                            <TextBlock Text="{Binding DeviceBay.Battery.SerialNumberCode, StringFormat=\{0:X8\}}" TextWrapping="Wrap" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="1" />
 
                             <TextBlock Text="Firmware Version" Grid.Row="2" Margin="{DynamicResource PanelItemMargin}" />
                             <TextBlock Text="{Binding DeviceBay.Battery.FirmwareVersion}" TextWrapping="Wrap" Grid.Column="1" Margin="{DynamicResource PanelItemMargin}" Grid.Row="2" />
                             <TextBlock Text="OEM Identifier" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
-                            <Control Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}">
-                                <Control.Style>
-                                    <Style TargetType="{x:Type Control}">
-                                        <Style.Resources>
-                                            <ControlTemplate x:Key="EditTemplate">
-                                                <TextBox Text="{Binding DeviceBay.Battery.BatterySettings.OemIdentifier, Converter={StaticResource NumberToHexStringConverter}, Mode=TwoWay, StringFormat=\{0:X4\}}" TextWrapping="Wrap" />
-                                            </ControlTemplate>
-                                            <ControlTemplate x:Key="NormalTemplate">
-                                                <TextBlock Text="{Binding DeviceBay.Battery.BatterySettings.OemIdentifier, StringFormat=\{0:X4\}}" TextWrapping="Wrap"  />
-                                            </ControlTemplate>
-                                        </Style.Resources>
-                                        <Setter Property="Template" Value="{StaticResource NormalTemplate}"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsInEditMode}" Value="True">
-                                                <Setter Property="Template" Value="{StaticResource EditTemplate}"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Control.Style>
-                            </Control>
+                            <TextBlock Text="{Binding DeviceBay.Battery.BatterySettings.OemIdentifier, StringFormat=\{0:X4\}}" TextWrapping="Wrap" Grid.Column="1" Grid.Row="3" Margin="{DynamicResource PanelItemMargin}" />
 
                             <TextBlock Grid.Row="4" Text="{Binding DeviceBay.Battery.AgentBatteryLog.TimeEstimate.EstimateDescription, FallbackValue=Calculating time estimates...}" TextWrapping="Wrap" Margin="{DynamicResource PanelItemMargin}" Grid.ColumnSpan="2" />
                         </Grid>
@@ -275,7 +241,7 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Button Content="Reset Service Counter" Margin="{DynamicResource PanelItemMargin}" Grid.ColumnSpan="2" Command="{Binding ResetBatteryServiceSettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}" IsEnabled="{Binding Device.IsOpen}"  />
+                            <Button Content="Reset Service Counter" Margin="{DynamicResource PanelItemMargin}" Grid.ColumnSpan="2" Command="{Binding ResetBatteryServiceSettingsCommand, Mode=OneWay}" Style="{DynamicResource AlertButton}" IsEnabled="{Binding IsAdminMode}"  />
                             <engineer:Button Content="Erase Internal Logs" Margin="{DynamicResource PanelItemMargin}" Command="{Binding EraseBatteryLogsCommand, Mode=OneWay}" Grid.Row="1" Grid.ColumnSpan="2" Style="{DynamicResource AlertButton}"  />
                         </Grid>
                     </StackPanel>
@@ -421,8 +387,8 @@
                     </StackPanel>
                 </Border>
             </Grid>
-            </ScrollViewer>
-            <Border x:Name="EmptyBayIndicator"  Visibility="{Binding IsDeviceBayEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" Style="{DynamicResource PanelBorderStyle}" Margin="{DynamicResource PanelOverlayMargin}" d:IsHidden="True">
+            </Viewbox>
+            <Border x:Name="EmptyBayIndicator" Panel.ZIndex="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Visibility="{Binding IsDeviceBayEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource MainBorderBrush}" BorderThickness="1" CornerRadius="14" Margin="0" d:IsHidden="True">
                 <TextBlock Text="Bay is empty" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18.667" FontWeight="Bold"/>
             </Border>
             <local:BusyIndicator IsBusy="{Binding IsBusy}" d:IsHidden="True"/>

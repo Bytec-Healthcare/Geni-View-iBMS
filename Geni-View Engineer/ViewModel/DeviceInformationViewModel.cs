@@ -740,7 +740,8 @@ namespace GeniView.Engineer.ViewModel
 
             set
             {
-                if (_isInEditMode == value)
+                // Service does not edit device settings. Reject any attempt to turn edit mode on.
+                if (value || _isInEditMode == value)
                 {
                     return;
                 }

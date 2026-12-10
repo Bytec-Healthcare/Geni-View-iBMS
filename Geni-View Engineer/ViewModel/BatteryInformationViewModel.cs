@@ -1,6 +1,5 @@
 ﻿using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.CommandWpf;
-using GeniView.Data;
 using GeniView.Data.Hardware;
 using GeniView.Engineer.Model;
 using NLog;
@@ -129,34 +128,9 @@ namespace GeniView.Engineer.ViewModel
                         try
                         { // Check for overlows in casting to unsigned for SN and OEM No. We use int for code first db creation (unsigned not supported).
 
-                            bool serialChanged = DeviceBay.Battery.SerialNumberCode != _originalData.Battery.SerialNumberCode;
-                            bool oemChanged = DeviceBay.Battery.BatterySettings.OemIdentifier != _originalData.Battery.BatterySettings.OemIdentifier;
-                            bool serviceChanged = DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceInterval != _originalData.Battery.BatterySettings.ServiceSettings.ServiceInterval;
-
-                            if (serialChanged || oemChanged || serviceChanged)
+                            if (DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceInterval != _originalData.Battery.BatterySettings.ServiceSettings.ServiceInterval)
                             {
-                                if (serialChanged)
-                                {
-                                    long? code = DeviceBay.Battery.SerialNumberCode;
-                                    if (code == null || code < 0 || code > uint.MaxValue)
-                                        throw new ArgumentException("Serial number code must be a hex value up to 8 digits.");
-
-                                    uint serial = (uint)code.Value;
-                                    _serviceManager.SafeExecute(x => x.SetBatterySerialNumber(DeviceSecurityTokens.SetBatterySerialNumber, Device, Bay.Value, serial));
-                                    DeviceBay.Battery.SerialNumber = DataHelpers.BatterySerialNumberCodeToSerialNumber(serial);
-                                }
-
-                                if (oemChanged)
-                                {
-                                    int oem = DeviceBay.Battery.BatterySettings.OemIdentifier;
-                                    if (oem < 0 || oem > ushort.MaxValue)
-                                        throw new ArgumentException("OEM identifier must be a hex value up to 4 digits.");
-
-                                    _serviceManager.SafeExecute(x => x.SetBatteryOemIdentifier(DeviceSecurityTokens.SetBatteryOemIdentifier, Device, Bay.Value, (ushort)oem));
-                                }
-
-                                if (serviceChanged)
-                                    _serviceManager.SafeExecute(x => x.SetBatteryServiceSettings(Device, Bay.Value, DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceInterval));
+                                _serviceManager.SafeExecute(x => x.SetBatteryServiceSettings(Device, Bay.Value, DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceInterval));
 
                                 IsInEditMode = false;
 

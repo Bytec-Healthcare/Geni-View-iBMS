@@ -21,6 +21,7 @@ namespace GeniView.Hardware.Service
         private static volatile DeviceLogRetrieveService instance;
         private static object syncRoot = new Object();
         private readonly object _retrieveLock = new object();
+        private bool _catchingUp;
 
         private DeviceLogRetrieveService() { }
 
@@ -75,7 +76,10 @@ namespace GeniView.Hardware.Service
                         RetrieveDeviceLogs(cancellationToken, null, null, 0, false);
                     }
 
-                    await Task.Delay(TimeSpan.FromMinutes(AgentSettingsManager.GetSettings().InternalDeviceLogRetrievalIntervalMinutes), cancellationToken);
+                    TimeSpan wait = _catchingUp
+                        ? TimeSpan.FromSeconds(20)
+                        : TimeSpan.FromMinutes(AgentSettingsManager.GetSettings().InternalDeviceLogRetrievalIntervalMinutes);
+                    await Task.Delay(wait, cancellationToken);
 
                     // Check for cancellation.
                     cancellationToken.ThrowIfCancellationRequested();
@@ -92,6 +96,7 @@ namespace GeniView.Hardware.Service
                 try
                 {
                     _logger.Info("Retrieving Device internal logs has started.");
+                    _catchingUp = false;
 
                     // Check if already canceled.
                     cancellationToken.ThrowIfCancellationRequested();
@@ -215,9 +220,14 @@ namespace GeniView.Hardware.Service
                                         }
                                     }
 
-                                    // A date-range export stops at the selected start date. Filling every
-                                    // older gap would ignore that range and read the dock's whole memory.
-                                    if (savedLogs == 0 && oldestInclusive.HasValue == false && maxLogs <= 0 && dli.LogCount > logsInDbQuery.Count())
+                                    // New logs are saved from the newest index down. Older onboard
+                                    // history still has to be copied, including when the dock added
+                                    // a new log during this cycle. A date-range export stops at the
+                                    // selected start date and does not walk the rest of the memory.
+                                    long gapStart = savedLogs > 0
+                                        ? newLogsStartIndex - 1
+                                        : (endIndexInDb ?? dli.EndIndex);
+                                    if (oldestInclusive.HasValue == false && maxLogs <= 0 && gapStart >= dli.StartIndex && dli.LogCount > logsInDbQuery.Count())
                                     {
                                         _logger.Warn("Missing Device internal logs in repository, trying to retrieve individually by Index.");
 
@@ -226,7 +236,7 @@ namespace GeniView.Hardware.Service
                                         int dataPage = 1;
                                         int gapReads = 0;
 
-                                        for (long i = dli.EndIndex; i >= dli.StartIndex && gapReads < readsPerCycle; i--)
+                                        for (long i = gapStart; i >= dli.StartIndex && gapReads < readsPerCycle; i--)
                                         {
                                             // Check for cancellation.
                                             cancellationToken.ThrowIfCancellationRequested();
@@ -262,6 +272,9 @@ namespace GeniView.Hardware.Service
                                             }
                                         }
                                     }
+
+                                    if (logsInDbQuery.Count() + savedLogs < dli.LogCount)
+                                        _catchingUp = true;
 
                                     endIndexInDb = logsInDbQuery.Count() > 0 ? logsInDbQuery.OrderByDescending(x => x.LogIndex).First().LogIndex : (long?)null;
                                     // Last() does not work in EF SQL (there is TOP query, but no BOTTOM). So we solve by reordering and selecting First().

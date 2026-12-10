@@ -997,6 +997,20 @@ namespace GeniView.Hardware.Service.Repository
                                 data.ChartSeries.Add(displayTemperatureSeries);
                             }
                         }
+
+                        AddSavedOnboardReadings(db, originalDevice.SerialNumber, from, to, page, data);
+
+                        foreach (ChartSeries series in data.ChartSeries)
+                        {
+                            if (series.Data == null || series.Data.Count < 2)
+                                continue;
+                            series.Data.Sort((left, right) =>
+                            {
+                                DateTime leftTime = left.X is DateTime leftValue ? leftValue : DateTime.MinValue;
+                                DateTime rightTime = right.X is DateTime rightValue ? rightValue : DateTime.MinValue;
+                                return leftTime.CompareTo(rightTime);
+                            });
+                        }
                     }
 
                     // Return null if no more data.
@@ -1012,6 +1026,90 @@ namespace GeniView.Hardware.Service.Repository
                 _logger.Error(ex, message);
                 throw new Exception(message, ex);
             }
+        }
+
+        private static void AddSavedOnboardReadings(GeniViewDataRepository db, string serialNumber, DateTime from, DateTime to, int page, DeviceChartDataModel data)
+        {
+            if (string.IsNullOrWhiteSpace(serialNumber))
+                return;
+
+            List<InternalDeviceLog> deviceLogs = db.InternalDeviceLogs.AsNoTracking()
+                .Where(x => x.DeviceSerialNumber == serialNumber && x.Timestamp >= from && x.Timestamp <= to)
+                .OrderBy(x => x.Timestamp)
+                .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
+                .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
+                .ToList();
+
+            foreach (InternalDeviceLog log in deviceLogs)
+            {
+                double power = 0;
+                if (log.PowerOutput != null)
+                    power = log.PowerOutput.Voltage * log.PowerOutput.Current;
+                int temperature = log.Status == null ? 0 : log.Status.Temperature;
+                AddChartPoint(data, "Output Power (W)", log.Timestamp, power);
+                AddChartPoint(data, "Device Temperature (°C)", log.Timestamp, temperature);
+            }
+
+            Dictionary<string, int> bayBySerial = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            var bayRows = db.AgentBatteryLogs.AsNoTracking()
+                .Where(x => x.DeviceSerialNumber == serialNumber && x.Bay >= 1 && x.Bay <= 8)
+                .OrderByDescending(x => x.Timestamp)
+                .Select(x => new { BatteryId = EF.Property<long?>(x, "BatteryID"), x.Bay })
+                .Take(2000)
+                .ToList();
+            if (bayRows.Count > 0)
+            {
+                Dictionary<long, string> serialById = db.Batteries.AsNoTracking()
+                    .Select(b => new { b.ID, b.SerialNumber })
+                    .ToList()
+                    .Where(b => !string.IsNullOrWhiteSpace(b.SerialNumber))
+                    .ToDictionary(b => b.ID, b => b.SerialNumber);
+                foreach (var row in bayRows)
+                {
+                    if (row.BatteryId.HasValue == false)
+                        continue;
+                    if (!serialById.TryGetValue(row.BatteryId.Value, out string batterySerial))
+                        continue;
+                    if (!bayBySerial.ContainsKey(batterySerial))
+                        bayBySerial[batterySerial] = row.Bay;
+                }
+            }
+
+            List<InternalBatteryLog> batteryLogs = db.InternalBatteryLogs.AsNoTracking()
+                .Where(x => x.DeviceSerialNumber == serialNumber && x.Timestamp >= from && x.Timestamp <= to)
+                .OrderBy(x => x.Timestamp)
+                .Skip((page - 1) * DEVICE_DATA_LOCAL_PAGE_SIZE)
+                .Take(DEVICE_DATA_LOCAL_PAGE_SIZE)
+                .ToList();
+
+            foreach (InternalBatteryLog log in batteryLogs)
+            {
+                int bay = log.Bay;
+                if ((bay < 1 || bay > 8) && !string.IsNullOrWhiteSpace(log.BatterySerialNumber))
+                    bayBySerial.TryGetValue(log.BatterySerialNumber, out bay);
+                if (bay < 1 || bay > 8)
+                    continue;
+
+                string prefix = "Bay " + bay + " ";
+                AddChartPoint(data, prefix + "Voltage (V)", log.Timestamp, log.Voltage);
+                AddChartPoint(data, prefix + "Current (A)", log.Timestamp, log.Current);
+                AddChartPoint(data, prefix + "Charge Level (%)", log.Timestamp, log.RelativeStateOfCharge);
+                AddChartPoint(data, prefix + "Internal Temperature (°C)", log.Timestamp, log.Temperature);
+            }
+        }
+
+        private static void AddChartPoint(DeviceChartDataModel data, string title, DateTime timestamp, double value)
+        {
+            ChartSeries series = data.ChartSeries.FirstOrDefault(x => x.Title == title);
+            if (series == null)
+            {
+                series = new ChartSeries { Title = title, Data = new List<ChartSeries.ChartDataPoint>() };
+                data.ChartSeries.Add(series);
+            }
+            if (series.Data.Any(point => point.X is DateTime existing && existing == timestamp))
+                return;
+
+            series.Data.Add(new ChartSeries.ChartDataPoint { X = timestamp, Y = value });
         }
     }
 }
