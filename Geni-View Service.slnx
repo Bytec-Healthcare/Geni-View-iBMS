@@ -5,4 +5,5 @@
   <Project Path="Geni-View Widget Host/Geni-View Widget Host.csproj" />
   <Project Path="Geni-View Agent/Geni-View Agent.csproj" />
   <Project Path="Geni-View Engineer/Geni-View Engineer.csproj" />
+  <Project Path="Geni-View Lite/Geni-View Lite.csproj" />
 </Solution>

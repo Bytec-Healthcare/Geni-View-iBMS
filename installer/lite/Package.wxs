@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Geni-View Lite"
+           Manufacturer="Bytec"
+           Version="2.0.0.0"
+           UpgradeCode="b1445b14-4869-45a4-a13a-df88977767e7"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <SummaryInformation Description="Geni-View Lite" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Geni-View Lite is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="icon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="icon.ico" />
+
+    <Launch Condition="VersionNT64" Message="Geni-View Lite requires 64-bit Windows 10 or later." />
+
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="AppFolder" />
+
+    <Feature Id="Main" Title="Geni-View Lite" Level="1">
+      <ComponentGroupRef Id="PublishedFiles" />
+      <ComponentRef Id="ApplicationShortcut" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="CompanyFolder" Name="Bytec">
+        <Directory Id="AppFolder" Name="Geni-View Lite" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Geni-View Lite" />
+    </StandardDirectory>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="PublishedFiles" Directory="AppFolder">
+      <Files Include="$(var.PublishDir)**">
+        <Exclude Files="*.pdb" />
+        <Exclude Files="GeniView.Application.exe" />
+      </Files>
+    </ComponentGroup>
+
+    <Component Id="ApplicationShortcut" Directory="ApplicationProgramsFolder" Guid="c3e602e2-8eea-4786-a2b3-288a6b1187b3">
+      <Shortcut Id="ApplicationStartMenuShortcut"
+                Name="Geni-View Lite"
+                Description="Geni-View Lite"
+                Target="[AppFolder]GeniView.Lite.exe"
+                WorkingDirectory="AppFolder"
+                Icon="icon.ico" />
+      <RemoveFolder Id="RemoveShortcutFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKLM"
+                     Key="Software\Bytec\Geni-View Lite"
+                     Name="Installed"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+  </Fragment>
+</Wix>

@@ -1,0 +1,114 @@
+<UserControl x:Class="GeniView.Lite.BatteryCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:GeniView.Engineer.View;assembly=GeniView.Application"
+             ClipToBounds="True"
+             VerticalAlignment="Stretch"
+             HorizontalAlignment="Stretch">
+    <UserControl.Resources>
+        <conv:BooleanToVisibilityConverter x:Key="ShowWhenEmpty" TrueValue="Visible" FalseValue="Collapsed"/>
+        <conv:BooleanToVisibilityConverter x:Key="HideWhenEmpty" TrueValue="Collapsed" FalseValue="Visible"/>
+        <conv:BooleanToVisibilityConverter x:Key="ShowWhenEditing" TrueValue="Visible" FalseValue="Collapsed"/>
+        <conv:BooleanToVisibilityConverter x:Key="HideWhenEditing" TrueValue="Collapsed" FalseValue="Visible"/>
+    </UserControl.Resources>
+    <Border Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource MainBorderBrush}" BorderThickness="1" CornerRadius="14" Margin="6,3" ClipToBounds="True">
+        <Grid ClipToBounds="True">
+            <DockPanel VerticalAlignment="Top" Visibility="{Binding IsDeviceBayEmpty, Converter={StaticResource HideWhenEmpty}}">
+                <Border DockPanel.Dock="Top" Background="{DynamicResource PanelTitleBackground}" CornerRadius="13,13,0,0" Padding="12,4">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE83E;" FontFamily="Segoe MDL2 Assets" Foreground="White" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center">
+                                <Run Text="Battery"/>
+                                <Run Text="{Binding Bay, Mode=OneWay}"/>
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button Content="Edit" Style="{StaticResource SecondaryButton}" Padding="12,2" MinWidth="72" Margin="4,0,0,0" VerticalAlignment="Center" Click="Edit_Click" Visibility="{Binding IsInEditMode, Converter={StaticResource HideWhenEditing}}"/>
+                            <Button Content="Cancel" Style="{StaticResource SecondaryButton}" Padding="12,2" MinWidth="72" Margin="4,0,0,0" VerticalAlignment="Center" Command="{Binding CancelEditCommand}" Visibility="{Binding IsInEditMode, Converter={StaticResource ShowWhenEditing}}"/>
+                            <Button Content="Save" Style="{DynamicResource AlertButton}" Padding="12,2" MinWidth="72" Margin="4,0,0,0" VerticalAlignment="Center" Command="{Binding SaveBatterySettingsCommand}" Visibility="{Binding IsInEditMode, Converter={StaticResource ShowWhenEditing}}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Grid Margin="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Border Style="{StaticResource SectionCard}">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Style="{StaticResource SectionHead}">
+                                <TextBlock Text="General Information" Foreground="White" FontWeight="SemiBold"/>
+                            </Border>
+                            <StackPanel Margin="10,6">
+                                <DockPanel Style="{StaticResource FieldRow}"><TextBlock DockPanel.Dock="Right" Style="{StaticResource FieldValue}" Text="{Binding DeviceBay.Battery.SerialNumber}"/><TextBlock Style="{StaticResource FieldLabel}" Text="Serial Number"/></DockPanel>
+                                <DockPanel Style="{StaticResource FieldRow}"><TextBlock DockPanel.Dock="Right" Style="{StaticResource FieldValue}" Text="{Binding DeviceBay.Battery.SerialNumberCode, StringFormat={}{0:X8}}"/><TextBlock Style="{StaticResource FieldLabel}" Text="Serial Number Code"/></DockPanel>
+                                <DockPanel Style="{StaticResource FieldRow}"><TextBlock DockPanel.Dock="Right" Style="{StaticResource FieldValue}" Text="{Binding DeviceBay.Battery.FirmwareVersion}"/><TextBlock Style="{StaticResource FieldLabel}" Text="Firmware Version"/></DockPanel>
+                                <DockPanel Style="{StaticResource FieldRow}"><TextBlock DockPanel.Dock="Right" Style="{StaticResource FieldValue}" Text="{Binding DeviceBay.Battery.BatterySettings.OemIdentifier, StringFormat={}{0:X4}}"/><TextBlock Style="{StaticResource FieldLabel}" Text="OEM Identifier"/></DockPanel>
+                                <DockPanel Style="{StaticResource FieldRow}"><TextBlock DockPanel.Dock="Right" Style="{StaticResource FieldValue}" Text="{Binding DeviceBay.Battery.BatterySettings.DateOfManufacture, StringFormat={}{0:d}}"/><TextBlock Style="{StaticResource FieldLabel}" Text="Date of Manufacture"/></DockPanel>
+                                <TextBlock Margin="0,4,0,0" TextWrapping="Wrap" Text="{Binding DeviceBay.Battery.AgentBatteryLog.TimeEstimate.EstimateDescription}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource SectionCard}">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Style="{StaticResource SectionHead}">
+                                <TextBlock Text="Parameters" Foreground="White" FontWeight="SemiBold"/>
+                            </Border>
+                            <StackPanel Margin="10,6">
+                                <DockPanel Style="{StaticResource FieldRow}"><TextBlock DockPanel.Dock="Right" Style="{StaticResource FieldValue}" Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.Voltage, StringFormat={}{0:F3} V}"/><TextBlock Style="{StaticResource FieldLabel}" Text="Voltage"/></DockPanel>
+                                <DockPanel Style="{StaticResource FieldRow}"><TextBlock DockPanel.Dock="Right" Style="{StaticResource FieldValue}" Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.Current, StringFormat={}{0:F3} A}"/><TextBlock Style="{StaticResource FieldLabel}" Text="Current"/></DockPanel>
+                                <DockPanel Style="{StaticResource FieldRow}"><TextBlock DockPanel.Dock="Right" Style="{StaticResource FieldValue}" Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.AverageCurrent, StringFormat={}{0:F3} A}"/><TextBlock Style="{StaticResource FieldLabel}" Text="Average Current"/></DockPanel>
+                                <DockPanel Style="{StaticResource FieldRow}"><TextBlock DockPanel.Dock="Right" Style="{StaticResource FieldValue}" Text="{Binding DeviceBay.Battery.AgentBatteryLog.OperatingData.CycleCount}"/><TextBlock Style="{StaticResource FieldLabel}" Text="Cycle Count"/></DockPanel>
+                                <DockPanel Style="{StaticResource FieldRow}"><TextBlock DockPanel.Dock="Right" Style="{StaticResource FieldValue}" Text="{Binding DeviceBay.Battery.AgentBatteryLog.SlowChangingDataB.BatteryInternalTemperature, StringFormat={}{0}°C}"/><TextBlock Style="{StaticResource FieldLabel}" Text="Internal Temperature"/></DockPanel>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Grid.Row="1" Style="{StaticResource SectionCard}">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Style="{StaticResource SectionHead}">
+                                <TextBlock Text="Service Settings" Foreground="White" FontWeight="SemiBold"/>
+                            </Border>
+                            <StackPanel Margin="10,6">
+                                <DockPanel Style="{StaticResource FieldRow}">
+                                    <Border DockPanel.Dock="Right" BorderBrush="#FFD5DDE6" BorderThickness="1" CornerRadius="4" Padding="10,3" MinWidth="72" Background="White">
+                                        <Grid>
+                                            <TextBlock HorizontalAlignment="Right" Text="{Binding DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceInterval}" Visibility="{Binding IsInEditMode, Converter={StaticResource HideWhenEditing}}"/>
+                                            <TextBox Text="{Binding DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceInterval, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Right" Padding="0" Visibility="{Binding IsInEditMode, Converter={StaticResource ShowWhenEditing}}"/>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="Service Interval" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <DockPanel Style="{StaticResource FieldRow}">
+                                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource FieldValue}" Text="{Binding DeviceBay.Battery.BatterySettings.ServiceSettings.ServiceCycleCount}"/>
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="Service Cycle Count"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource SectionCard}">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Style="{StaticResource SectionHead}">
+                                <TextBlock Text="Controls" Foreground="White" FontWeight="SemiBold"/>
+                            </Border>
+                            <StackPanel Margin="10,8">
+                                <Button Content="Reset Service Counter" Style="{DynamicResource AlertButton}" HorizontalAlignment="Stretch" Command="{Binding ResetBatteryServiceSettingsCommand}" IsEnabled="{Binding IsInEditMode}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </DockPanel>
+            <Border Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource MainBorderBrush}" BorderThickness="1" CornerRadius="14" Visibility="{Binding IsDeviceBayEmpty, Converter={StaticResource ShowWhenEmpty}}">
+                <TextBlock Text="Bay is empty" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18.667" FontWeight="Bold"/>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

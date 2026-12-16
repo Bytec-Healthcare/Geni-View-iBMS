@@ -52,6 +52,7 @@ namespace GeniView.Engineer
         {
             // Create the container as usual.
             var container = new Container();
+            container.Options.EnableAutoVerification = false;
 
             SimpleInjectorServiceLocatorAdapter adapter = new SimpleInjectorServiceLocatorAdapter(container);
             ServiceLocator.SetLocatorProvider(() => adapter);
